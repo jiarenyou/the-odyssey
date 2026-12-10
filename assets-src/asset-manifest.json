@@ -1,0 +1,667 @@
+{
+  "schema_version": 1,
+  "art_direction_brief": "assets-src/art-direction-brief.md",
+  "contact_sheet": "assets-src/previews/m1-sheet.png",
+  "assets": [
+    {
+      "id": "scene_01_cyclops_cave",
+      "role": "M1 Ch1 Act 1 main scene (Seed-1)",
+      "path": "public/images/scenes/scene_01_cyclops_cave.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 392450,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-brushwork", "chiaroscuro-firelight", "6-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Seed-1 Cyclops cave 16:9 impasto oil panorama with 6 spatially separated hotspot zones (Polyphemus & hearth, sealing boulder, crushed shield, sheep flock, wineskin, 3 crouched sailors)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_authority",
+      "role": "M1 Ares skill portrait — Authority (Seed-2)",
+      "path": "public/images/skills/skill_authority.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 86388,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["ares-terracotta-#C84B31", "surreal-abstract-impasto", "no-realistic-face", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Seed-2 Authority surreal cracked molten Corinthian bronze helmet with blazing golden-red eye on terracotta vermilion (#C84B31) impasto ground"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "portrait_odysseus_war",
+      "role": "M1 protagonist portrait — Odysseus War-Weary (Seed-3)",
+      "path": "public/images/portraits/portrait_odysseus_war.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 85570,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["45-deg-chiaroscuro", "impasto-bust", "dark-ground", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Seed-3 Odysseus Troy-return 45-degree warm firelight chiaroscuro expressionist impasto half-length bust"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "scene_00_trojan_horse",
+      "role": "M1 Prologue main scene — Trojan Horse Belly",
+      "path": "public/images/scenes/scene_00_trojan_horse.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 454540,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Trojan Horse ribbed dark timber belly matching Seed-1 with 5 separated hotspots (firelight planks, Castor with bronze shield, Philon with chart & lamp, Elpenor with wineskin, overhead bronze hatch bolt)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "scene_02_cliff_deck",
+      "role": "M1 Ch1 Act 2 main scene — Storm Escape Deck",
+      "path": "public/images/scenes/scene_02_cliff_deck.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 448376,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Stormy Aegean escape ship deck matching Seed-1 with 5 separated hotspots (blazing prow torch, Philon on blood-wrapped oar, one-armed Castor with sword, Elpenor on rigging, exploding sea plume & cliff Cyclops)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_halflife",
+      "role": "M1 Ares skill portrait — Half-Light",
+      "path": "public/images/skills/skill_halflife.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 83846,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "ares-terracotta-#C84B31", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-impasto-composite",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy impasto painterly composite derived from M1 AI masters (skill_authority, scene_01, scene_02, scene_00)",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil masters)",
+        "attribution": "Derived from M1 AI impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved homologous impasto composite combining real hearth/torch flame strokes, storm lightning fissure, crimson palette-knife gashes, and shattered bronze spearhead in ARES #C84B31 palette; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_rhetoric",
+      "role": "M1 Metis skill portrait — Rhetoric",
+      "path": "public/images/skills/skill_rhetoric.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 82696,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "metis-teal-#2E7D87", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-impasto-composite",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy impasto painterly composite derived from M1 AI masters (skill_logic, skill_inland, skill_electrochem, scene_00, scene_01, scene_02)",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil masters)",
+        "attribution": "Derived from M1 AI impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved homologous impasto composite fusing hammered bronze shield textures, oxidized verdigris teal brushwork, dual-tone mask, coiling serpents, and tilted gilded balance scales in METIS #2E7D87 palette; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_logic",
+      "role": "M1 Metis skill portrait — Logic",
+      "path": "public/images/skills/skill_logic.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 82548,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "metis-teal-#2E7D87", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-2) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Logic Cretan geometric labyrinth monolith with cold luminous astrolabe eye in METIS #2E7D87 palette matching Seed-2"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_electrochem",
+      "role": "M1 Soma skill portrait — Electrochemistry",
+      "path": "public/images/skills/skill_electrochem.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 88034,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "soma-amber-#D8963A", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-2) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Electrochemistry tilted cracked golden chalice overflowing with honey wine in SOMA #D8963A palette matching Seed-2"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_endurance",
+      "role": "M1 Soma skill portrait — Endurance",
+      "path": "public/images/skills/skill_endurance.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 88308,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "soma-amber-#D8963A", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-2) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Endurance cracked coastal reef stone torso lashed in salt-crusted hemp ship ropes in SOMA #D8963A palette matching Seed-2"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_inland",
+      "role": "M1 Nostos skill portrait — Inland Empire",
+      "path": "public/images/skills/skill_inland.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 89914,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "nostos-indigo-#7C6BA6", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-2) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Inland Empire solitary silver-olive leaf floating above star-mist Aegean ripples in NOSTOS #7C6BA6 palette matching Seed-2"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "skill_empathy",
+      "role": "M1 Nostos skill portrait — Empathy",
+      "path": "public/images/skills/skill_empathy.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 85340,
+        "max_bytes": 92160,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-2-style-lock", "nostos-indigo-#7C6BA6", "surreal-abstract-impasto", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (gemini-nano-banana-3, style-locked to Seed-2) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Empathy warm-white impasto touching palms cradling a luminous teardrop over muted violet-olive ground in NOSTOS #7C6BA6 palette matching Seed-2"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "npc_philon",
+      "role": "M1 NPC portrait — Old Helmsman Philon",
+      "path": "public/images/portraits/npc_philon.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 94036,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-extraction",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy precision portrait extraction from scene_02_cliff_deck master + Seed-3 dark smoky oil vignette & canvas grain match",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Derived from scene_02_cliff_deck master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved homologous half-length extraction of white-bearded helmsman Philon gripping his blood-wrapped oar from scene_02_cliff_deck; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "npc_castor",
+      "role": "M1 NPC portrait — One-Armed Veteran Castor",
+      "path": "public/images/portraits/npc_castor.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 77228,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-extraction",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy precision portrait extraction from scene_02_cliff_deck master + Seed-3 dark smoky oil vignette & canvas grain match",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Derived from scene_02_cliff_deck master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved homologous half-length extraction of one-armed veteran Castor (empty left sleeve visible) from scene_02_cliff_deck; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "npc_elpenor",
+      "role": "M1 NPC portrait — Young Sailor Elpenor",
+      "path": "public/images/portraits/npc_elpenor.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 95014,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-extraction",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy precision portrait extraction from scene_02_cliff_deck master + Seed-3 dark smoky oil vignette & canvas grain match",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Derived from scene_02_cliff_deck master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved homologous half-length extraction of young sailor Elpenor clutching rigging ropes from scene_02_cliff_deck; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "npc_polyphemus",
+      "role": "M1 NPC portrait — Cyclops Polyphemus",
+      "path": "public/images/portraits/npc_polyphemus.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 93278,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-extraction",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy precision portrait extraction from scene_01_cyclops_cave master + Seed-3 dark smoky oil vignette & canvas grain match",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Derived from scene_01_cyclops_cave master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved homologous half-length extraction of firelit Cyclops Polyphemus (single huge eye, wine-stained beard) from scene_01_cyclops_cave; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "item_flat_shield",
+      "role": "M1 equippable item icon — Crushed Bronze Shield",
+      "path": "public/images/items/item_flat_shield.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 14808,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-alpha-cutout",
+        "url_or_tool": "Python OpenCV GrabCut + Pillow/NumPy edge color-bleed de-fringe alpha matte from scene_01_cyclops_cave master",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Extracted from scene_01_cyclops_cave master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved true-alpha cutout of crushed Trojan round bronze shield from scene_01_cyclops_cave lower-left; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "item_blistered_oar",
+      "role": "M1 equippable item icon — Blood-Wrapped Old Oar",
+      "path": "public/images/items/item_blistered_oar.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 21699,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-alpha-cutout",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy extraction, wood-shaft restoration across hand grips, 42-deg diagonal placement & de-fringe RGBA matte from scene_02_cliff_deck master",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Extracted from scene_02_cliff_deck master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved true-alpha extraction of Philon's weathered wooden oar with blood-soaked linen wrap from scene_02_cliff_deck; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "item_wineskin",
+      "role": "M1 equippable item icon — Maron Strong Wineskin",
+      "path": "public/images/items/item_wineskin.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 12035,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-alpha-cutout",
+        "url_or_tool": "Python OpenCV GrabCut + Pillow/NumPy edge color-bleed de-fringe alpha matte from scene_01_cyclops_cave master",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil master)",
+        "attribution": "Extracted from scene_01_cyclops_cave master for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved true-alpha cutout of bulging leather Maron wineskin with bronze spout from scene_01_cyclops_cave foreground; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "item_olive_ring",
+      "role": "M1 equippable item icon — Worn Olive-Wood Wedding Ring",
+      "path": "public/images/items/item_olive_ring.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 12876,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python NumPy/OpenCV/Pillow 3x supersampled SDF band sculpt textured with real firelit oak-wood impasto sampled from scene_00_trojan_horse + Seed-3 oil canvas grain",
+        "creator": "Track A Art Worker",
+        "created_at": "2026-12-10",
+        "license": "Project Proprietary (derived from M1 AI-generated impasto oil masters)",
+        "attribution": "Crafted from scene_00_trojan_horse wood impasto textures for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Coordinator-approved true-alpha olive-wood wedding ring textured with real warm oak/firelight impasto from scene_00_trojan_horse, with clean inner & outer transparent alpha; verified with asset_report.py --require-alpha; eligible for standalone AI redraw after quota reset if desired"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    }
+  ]
+}
