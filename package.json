@@ -1,0 +1,34 @@
+{
+  "name": "the-odyssey",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "compile:ink": "tsx scripts/compile-ink.ts",
+    "lint:content": "tsx scripts/lint-content.ts",
+    "verify:story": "tsx scripts/verify-story.ts",
+    "check:all": "npm run compile:ink && npm run lint:content && npm run verify:story && npm run typecheck && npm run test && npm run build"
+  },
+  "dependencies": {
+    "inkjs": "^2.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.24.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,319 @@
+import type {
+  AttributeDef,
+  AttributeId,
+  CameraFocus,
+  DifficultyTier,
+  EquipSlot,
+  GameSettings,
+  SaveSlotId,
+  SkillDef,
+  SkillId,
+} from '../kernel/types';
+
+// ============================================================================
+// 存档与持久化常量
+// ============================================================================
+
+export const SCHEMA_VERSION = 4 as const;
+export const SAVE_KEY_PREFIX = 'odyssey_v4_slot_' as const;
+export const META_STORAGE_KEY = 'odyssey_v4_meta' as const;
+export const SAVE_SLOT_IDS = [
+  'autosave',
+  'slot1',
+  'slot2',
+  'slot3',
+] as const satisfies readonly SaveSlotId[];
+
+// ============================================================================
+// CRPG 数值与舞台常量
+// ============================================================================
+
+export const XP_PER_SKILL_POINT = 100;
+export const MAX_SKILL_RANK = 6;
+export const MAX_EQUIP_SLOTS = 4;
+export const MAX_THOUGHT_SLOTS = 4;
+export const DEFAULT_THOUGHT_STEPS = 4;
+export const VITAL_DANGER_DURATION_MS = 3500;
+export const MAX_DIALOGUE_LOG = 60;
+export const STAGE_DESIGN_WIDTH = 1920;
+export const STAGE_DESIGN_HEIGHT = 1080;
+
+export const DEFAULT_CAMERA: Readonly<CameraFocus> = {
+  x: 0.5,
+  y: 0.5,
+  zoom: 1.0,
+};
+
+export const DEFAULT_SETTINGS: Readonly<GameSettings> = {
+  masterVolume: 0.85,
+  musicVolume: 0.75,
+  ambienceVolume: 0.8,
+  sfxVolume: 0.85,
+  fontScale: 'md',
+  calmMode: false,
+  typewriterSpeed: 'fast',
+};
+
+export const EQUIP_SLOT_IDS = [
+  'hand',
+  'worn',
+  'cloak',
+  'keepsake',
+] as const satisfies readonly EquipSlot[];
+
+export const EQUIP_SLOT_LABELS: Readonly<Record<EquipSlot, string>> = {
+  hand: '持握',
+  worn: '佩戴',
+  cloak: '披挂',
+  keepsake: '随身',
+};
+
+// ============================================================================
+// 四大属性与 8 大内心技能声部元数据（GDD v4.0 §3.1）
+// ============================================================================
+
+export const ATTRIBUTE_IDS = [
+  'ares',
+  'metis',
+  'soma',
+  'nostos',
+] as const satisfies readonly AttributeId[];
+
+export const SKILL_IDS = [
+  'authority',
+  'halflife',
+  'rhetoric',
+  'logic',
+  'electrochem',
+  'endurance',
+  'inland',
+  'empathy',
+] as const satisfies readonly SkillId[];
+
+export const ATTRIBUTES: Readonly<Record<AttributeId, AttributeDef>> = {
+  ares: {
+    id: 'ares',
+    name: '战神',
+    englishName: 'ARES',
+    color: '#C84B31',
+    description: '特洛伊十年血火留下的王者尊严与野兽应激，威压与冲动的源泉。',
+    skills: ['authority', 'halflife'],
+  },
+  metis: {
+    id: 'metis',
+    name: '谋士',
+    englishName: 'METIS',
+    color: '#2E7D87',
+    description: '设局、巧舌、海图推演与冷静拆解盲区的智识锋刃。',
+    skills: ['rhetoric', 'logic'],
+  },
+  soma: {
+    id: 'soma',
+    name: '凡躯',
+    englishName: 'SOMA',
+    color: '#D8963A',
+    description: '诚实呼喊饥渴、酒香、痛觉与硬骨头的血肉之躯。',
+    skills: ['electrochem', 'endurance'],
+  },
+  nostos: {
+    id: 'nostos',
+    name: '归人',
+    englishName: 'NOSTOS',
+    color: '#7C6BA6',
+    description: '跨越海雾与生死的思念、梦兆与守住凡人温度的归乡之心。',
+    skills: ['inland', 'empathy'],
+  },
+};
+
+export const SKILLS: Readonly<Record<SkillId, SkillDef>> = {
+  authority: {
+    id: 'authority',
+    attribute: 'ares',
+    name: '权威',
+    englishName: 'Authority',
+    color: '#C84B31',
+    portrait: 'images/skills/skill_authority.webp',
+    tagline: '傲慢、命令、王者尊严；容不得羞辱，逼你挺直腰杆。',
+    description: '主宰威压检定与王者台词；能震慑众军，也能招来神罚。',
+  },
+  halflife: {
+    id: 'halflife',
+    attribute: 'ares',
+    name: '血勇',
+    englishName: 'Half-Light',
+    color: '#C84B31',
+    portrait: 'images/skills/skill_halflife.webp',
+    tagline: '战后应激与野兽直觉；嗅出杀机、肾上腺素飙升。',
+    description: '主宰危机预警与冲动红骰；让你先拔剑一步，也可能彻底夺舍你的理智。',
+  },
+  rhetoric: {
+    id: 'rhetoric',
+    attribute: 'metis',
+    name: '诡辩',
+    englishName: 'Rhetoric',
+    color: '#2E7D87',
+    portrait: 'images/skills/skill_rhetoric.webp',
+    tagline: '巧舌、设局、文字陷阱（“无名 Outis”）、拆穿话术漏洞。',
+    description: '主宰骗局、说服与破话术；把名字本身变成机关。',
+  },
+  logic: {
+    id: 'logic',
+    attribute: 'metis',
+    name: '洞察',
+    englishName: 'Logic',
+    color: '#2E7D87',
+    portrait: 'images/skills/skill_logic.webp',
+    tagline: '冷静观察、海图推演、算计得失与现场盲区。',
+    description: '主宰现场推理与调查修正；看破机关，也可能滑向冷酷算计。',
+  },
+  electrochem: {
+    id: 'electrochem',
+    attribute: 'soma',
+    name: '食髓',
+    englishName: 'Electrochemistry',
+    color: '#D8963A',
+    portrait: 'images/skills/skill_electrochem.webp',
+    tagline: '贪恋美酒、热汤、温暖与遗忘；诚实暴露肉身疲惫与欲望。',
+    description: '主宰享乐诱惑与感官敏锐；提醒你肉身已疲惫不堪。',
+  },
+  endurance: {
+    id: 'endurance',
+    attribute: 'soma',
+    name: '忍耐',
+    englishName: 'Endurance',
+    color: '#D8963A',
+    portrait: 'images/skills/skill_endurance.webp',
+    tagline: '十年血战磨出的硬骨头与痛觉阈值；扛住海浪与屈辱。',
+    description: '决定体格（Health）格槽上限；帮你在重压与创伤下咬牙撑住。',
+    governsVital: 'health',
+  },
+  inland: {
+    id: 'inland',
+    attribute: 'nostos',
+    name: '内陆海',
+    englishName: 'Inland Empire',
+    color: '#7C6BA6',
+    portrait: 'images/skills/skill_inland.webp',
+    tagline: '梦境、神谕、与亡灵及旧物的灵魂低语。',
+    description: '主宰亡灵共鸣与异象预感；听见非人之物与器物残留的悲欢。',
+  },
+  empathy: {
+    id: 'empathy',
+    attribute: 'nostos',
+    name: '共情',
+    englishName: 'Empathy',
+    color: '#7C6BA6',
+    portrait: 'images/skills/skill_empathy.webp',
+    tagline: '读懂船员恐惧、母亲思念、老狗忠诚与妻子戒备。',
+    description: '决定定神（Morale）格槽上限；守住凡人温度，稳住同船人心。',
+    governsVital: 'morale',
+  },
+};
+
+// ============================================================================
+// 2d6 难度等级表（GDD v4.0 §3.2）
+// ============================================================================
+
+export interface DifficultyTierMeta {
+  tier: DifficultyTier;
+  dc: number;
+  label: string;
+  englishLabel: string;
+}
+
+export const DIFFICULTY_TIERS: Readonly<
+  Record<DifficultyTier, DifficultyTierMeta>
+> = {
+  trivial: { tier: 'trivial', dc: 6, label: '极易', englishLabel: 'Trivial' },
+  easy: { tier: 'easy', dc: 8, label: '简单', englishLabel: 'Easy' },
+  medium: { tier: 'medium', dc: 10, label: '中等', englishLabel: 'Medium' },
+  challenging: {
+    tier: 'challenging',
+    dc: 12,
+    label: '挑战',
+    englishLabel: 'Challenging',
+  },
+  formidable: {
+    tier: 'formidable',
+    dc: 14,
+    label: '困难',
+    englishLabel: 'Formidable',
+  },
+  legendary: {
+    tier: 'legendary',
+    dc: 16,
+    label: '传奇',
+    englishLabel: 'Legendary',
+  },
+};
+
+// ============================================================================
+// M1 权威逻辑 ID 与生产美术资产路径映射（对齐 tech-architecture-v4.md §6）
+// ============================================================================
+
+export const M1_SCENE_IDS = {
+  TROJAN_HORSE: 'scene_00_trojan_horse',
+  CYCLOPS_CAVE: 'scene_01_cyclops_cave',
+  CLIFF_DECK: 'scene_02_cliff_deck',
+} as const;
+
+export type M1SceneId = (typeof M1_SCENE_IDS)[keyof typeof M1_SCENE_IDS];
+
+export const SCENE_IMAGE_PATHS: Readonly<Record<M1SceneId, string>> = {
+  scene_00_trojan_horse: 'images/scenes/scene_00_trojan_horse.webp',
+  scene_01_cyclops_cave: 'images/scenes/scene_01_cyclops_cave.webp',
+  scene_02_cliff_deck: 'images/scenes/scene_02_cliff_deck.webp',
+};
+
+export const M1_PORTRAIT_IDS = {
+  ODYSSEUS: 'odysseus',
+  PHILON: 'philon',
+  CASTOR: 'castor',
+  ELPENOR: 'elpenor',
+  POLYPHEMUS: 'polyphemus',
+} as const;
+
+export type M1PortraitId =
+  (typeof M1_PORTRAIT_IDS)[keyof typeof M1_PORTRAIT_IDS];
+
+export const PORTRAIT_IMAGE_PATHS: Readonly<Record<M1PortraitId, string>> = {
+  odysseus: 'images/portraits/portrait_odysseus_war.webp',
+  philon: 'images/portraits/npc_philon.webp',
+  castor: 'images/portraits/npc_castor.webp',
+  elpenor: 'images/portraits/npc_elpenor.webp',
+  polyphemus: 'images/portraits/npc_polyphemus.webp',
+};
+
+export const M1_ITEM_IDS = {
+  FLAT_SHIELD: 'item_flat_shield',
+  BLISTERED_OAR: 'item_blistered_oar',
+  WINESKIN: 'item_wineskin',
+  OLIVE_RING: 'item_olive_ring',
+} as const;
+
+export type M1ItemId = (typeof M1_ITEM_IDS)[keyof typeof M1_ITEM_IDS];
+
+export const ITEM_IMAGE_PATHS: Readonly<Record<M1ItemId, string>> = {
+  item_flat_shield: 'images/items/item_flat_shield.png',
+  item_blistered_oar: 'images/items/item_blistered_oar.png',
+  item_wineskin: 'images/items/item_wineskin.png',
+  item_olive_ring: 'images/items/item_olive_ring.png',
+};
+
+export const M1_THOUGHT_IDS = {
+  OUTIS: 'th_outis',
+  CITY_BREAKER_CURSE: 'th_city_breaker_curse',
+  SWALLOWED_SALT: 'th_swallowed_salt',
+  UNRULY_TONGUE: 'th_unruly_tongue',
+} as const;
+
+export type M1ThoughtId = (typeof M1_THOUGHT_IDS)[keyof typeof M1_THOUGHT_IDS];
+
+export const M1_ARCHETYPE_IDS = {
+  CITY_BREAKER: 'arch_city_breaker',
+  CUNNING_CAPTAIN: 'arch_cunning_captain',
+  HOMESICK_MORTAL: 'arch_homesick_mortal',
+} as const;
+
+export type M1ArchetypeId =
+  (typeof M1_ARCHETYPE_IDS)[keyof typeof M1_ARCHETYPE_IDS];
