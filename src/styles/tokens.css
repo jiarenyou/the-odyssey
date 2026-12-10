@@ -1,0 +1,282 @@
+/* ============================================================================
+ * 《奥德赛：无名之舟》v4.0 — 极乐迪斯科 × 古希腊厚涂油墨视觉令牌（T1.C1）
+ * ============================================================================ */
+
+:root {
+  /* 油墨深色胶卷与画布表面 */
+  --bg-void: #0a0a0c;
+  --bg-stage: #0d0d10;
+  --bg-tape: #121316;
+  --bg-tape-glass: rgba(18, 19, 22, 0.94);
+  --bg-surface: #18171a;
+  --bg-surface-elevated: #211f21;
+  --bg-surface-hover: #292522;
+  --bg-inset: #0e0e11;
+
+  /* 羊皮纸文字谱系 */
+  --ink-primary: #e8dfce;
+  --ink-bright: #f5efe3;
+  --ink-secondary: #c4b8a6;
+  --ink-read: #8c8476;
+  --ink-muted: #665f55;
+  --ink-dark: #151412;
+
+  /* 古铜金与油画描边 */
+  --bronze-main: #c99a49;
+  --bronze-bright: #e3a857;
+  --bronze-dim: #7f6130;
+  --border-ink: #2a2621;
+  --border-bronze: #3e3428;
+  --border-bronze-strong: rgba(201, 154, 73, 0.45);
+
+  /* 四大属性色系（对齐 GDD v4.0 §3.1 & constants.ts） */
+  --attr-ares: #c84b31;
+  --attr-ares-soft: rgba(200, 75, 49, 0.16);
+  --attr-metis: #2e7d87;
+  --attr-metis-soft: rgba(46, 125, 135, 0.18);
+  --attr-soma: #d8963a;
+  --attr-soma-soft: rgba(216, 150, 58, 0.16);
+  --attr-nostos: #7c6ba6;
+  --attr-nostos-soft: rgba(124, 107, 166, 0.18);
+
+  /* 生存双槽（体格 / 定神） */
+  --vital-health: #c84b31;
+  --vital-health-glow: rgba(200, 75, 49, 0.5);
+  --vital-morale: #4a6ea9;
+  --vital-morale-glow: rgba(74, 110, 169, 0.5);
+
+  /* 2d6 检定状态色 */
+  --check-white-bg: #ebe3d3;
+  --check-white-ink: #161412;
+  --check-white-retry: #5cbec9;
+  --check-red-bg: rgba(120, 26, 20, 0.46);
+  --check-red-border: #cf4c35;
+  --check-red-ink: #f7dfd8;
+  --outcome-crit-success: #f3c65f;
+  --outcome-success: #5ba182;
+  --outcome-fail: #9a8d82;
+  --outcome-crit-fail: #d94c38;
+  --outcome-shattered: #9bb0c4;
+
+  /* 字体栈 */
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cinzel', 'Noto Serif SC', Georgia, serif;
+
+  /* 动态字号缩放（由 [data-font-scale] 控制） */
+  --font-scale: 1;
+  --text-xs: calc(11.5px * var(--font-scale));
+  --text-sm: calc(13px * var(--font-scale));
+  --text-base: calc(15px * var(--font-scale));
+  --text-md: calc(16px * var(--font-scale));
+  --text-lg: calc(19px * var(--font-scale));
+  --text-xl: calc(26px * var(--font-scale));
+
+  /* 72/28 经典比例与层级 */
+  --tape-width: clamp(360px, 28vw, 480px);
+  --z-stage: 1;
+  --z-particles: 2;
+  --z-hotspots: 3;
+  --z-stage-fx: 4;
+  --z-hud: 20;
+  --z-tape: 25;
+  --z-tooltip: 40;
+  --z-dice: 50;
+  --z-drawer: 60;
+  --z-transition: 70;
+  --z-modal: 80;
+  --z-toast: 90;
+
+  /* 动效曲线 */
+  --ease-camera: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-camera: 450ms;
+}
+
+[data-font-scale='sm'] {
+  --font-scale: 0.9;
+}
+
+[data-font-scale='md'] {
+  --font-scale: 1;
+}
+
+[data-font-scale='lg'] {
+  --font-scale: 1.14;
+}
+
+[data-calm-mode='true'] {
+  --duration-camera: 0ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--bronze-bright);
+  outline-offset: 2px;
+}
+
+/* 细窄古铜滚条（仅允许内部局部容器滚动，严禁整页滚动） */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 12, 0.65);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 154, 73, 0.3);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(227, 168, 87, 0.55);
+}
+
+/* ============================================================================
+ * 通用厚涂纹理与关键帧动效
+ * ============================================================================ */
+
+@keyframes odyssey-fade-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes odyssey-hotspot-pulse {
+  0%,
+  100% {
+    stroke-opacity: 0.95;
+    filter: drop-shadow(0 0 6px rgba(227, 168, 87, 0.7));
+  }
+  50% {
+    stroke-opacity: 0.5;
+    filter: drop-shadow(0 0 12px rgba(227, 168, 87, 0.95));
+  }
+}
+
+@keyframes odyssey-retry-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(92, 190, 201, 0.5), 0 0 12px rgba(92, 190, 201, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(227, 168, 87, 0.8), 0 0 18px rgba(92, 190, 201, 0.52);
+  }
+}
+
+@keyframes odyssey-danger-pulse {
+  0%,
+  100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes odyssey-dice-tumble {
+  0% {
+    transform: rotate(-14deg) scale(1.06);
+  }
+  25% {
+    transform: rotate(12deg) scale(0.95);
+  }
+  50% {
+    transform: rotate(-8deg) scale(1.04);
+  }
+  75% {
+    transform: rotate(9deg) scale(0.98);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes odyssey-dice-shatter-left {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-3px, -4px) rotate(-6deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-38px, 28px) rotate(-34deg) scale(0.62);
+    opacity: 0.18;
+  }
+}
+
+@keyframes odyssey-dice-shatter-right {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(3px, -5px) rotate(7deg) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(42px, 32px) rotate(38deg) scale(0.58);
+    opacity: 0.16;
+  }
+}
+
+@keyframes odyssey-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+[data-calm-mode='true'] *,
+[data-calm-mode='true'] *::before,
+[data-calm-mode='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+}

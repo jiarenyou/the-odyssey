@@ -1,0 +1,201 @@
+import { STAGE_DESIGN_HEIGHT, STAGE_DESIGN_WIDTH } from '../../config/constants';
+import type {
+  HotspotDef,
+  HotspotKind,
+  HotspotStatus,
+  RunState,
+} from '../../kernel/types';
+
+interface HotspotOverlayProps {
+  hotspots: HotspotDef[];
+  run: RunState;
+  tabHighlight: boolean;
+  hoveredHotspotId: string | null;
+  keyboardFocusId: string | null;
+  onSelectHotspot: (hotspot: HotspotDef) => void;
+  onHoverHotspot: (hotspotId: string | null) => void;
+}
+
+const KIND_LABELS: Record<HotspotKind, string> = {
+  talk: '对话',
+  inspect: '调查',
+  travel: '前往',
+};
+
+/**
+ * 判断热点在当前周目中的视觉状态：
+ * - white_check_open: 关联白色检定已重新解锁可重掷
+ * - visited: 曾交互且无待重掷白骰
+ * - unvisited: 未探索
+ */
+export function resolveHotspotStatus(
+  hotspot: HotspotDef,
+  run: RunState,
+): HotspotStatus {
+  const associated = hotspot.associatedCheckIds ?? [];
+  if (associated.length > 0) {
+    const hasUnlockedChoice = run.currentChoices.some(
+      (c) =>
+        c.check &&
+        associated.includes(c.check.checkId) &&
+        c.check.isUnlockedRetry,
+    );
+    const hasUnlockedFlag = associated.some((id) =>
+      Boolean(run.storyFlags[`white_unlocked_${id}`]),
+    );
+    if (hasUnlockedChoice || hasUnlockedFlag) {
+      return 'white_check_open';
+    }
+  }
+
+  if (run.visitedHotspots.includes(hotspot.id)) {
+    return 'visited';
+  }
+  return 'unvisited';
+}
+
+export function filterVisibleHotspots(
+  hotspots: HotspotDef[],
+  storyFlags: RunState['storyFlags'],
+): HotspotDef[] {
+  return hotspots.filter((hs) => {
+    if (!hs.conditionVar) return true;
+    return Boolean(storyFlags[hs.conditionVar]);
+  });
+}
+
+export function HotspotOverlay({
+  hotspots,
+  run,
+  tabHighlight,
+  hoveredHotspotId,
+  keyboardFocusId,
+  onSelectHotspot,
+  onHoverHotspot,
+}: HotspotOverlayProps) {
+  const visibleHotspots = filterVisibleHotspots(hotspots, run.storyFlags);
+
+  return (
+    <svg
+      className="hotspot-overlay-svg"
+      viewBox={`0 0 ${STAGE_DESIGN_WIDTH} ${STAGE_DESIGN_HEIGHT}`}
+      preserveAspectRatio="none"
+      role="group"
+      aria-label="场景交互热点"
+    >
+      {visibleHotspots.map((hs) => {
+        const status = resolveHotspotStatus(hs, run);
+        const isHovered = hoveredHotspotId === hs.id;
+        const isActive = run.activeHotspotId === hs.id;
+        const isKeyboardFocused = keyboardFocusId === hs.id;
+        const showLabel =
+          tabHighlight || isHovered || isKeyboardFocused || isActive;
+
+        let polyClass = 'hotspot-polygon';
+        if (isActive) {
+          polyClass += ' hotspot-polygon--active';
+        } else if (isHovered || isKeyboardFocused) {
+          polyClass += ' hotspot-polygon--hovered';
+        } else if (tabHighlight) {
+          if (status === 'white_check_open') {
+            polyClass += ' hotspot-polygon--tab-white-open';
+          } else if (status === 'visited') {
+            polyClass += ' hotspot-polygon--tab-visited';
+          } else {
+            polyClass += ' hotspot-polygon--tab-unvisited';
+          }
+        }
+
+        const kindTag =
+          status === 'white_check_open'
+            ? '白骰可重掷'
+            : status === 'visited'
+              ? `${KIND_LABELS[hs.kind]}·已查`
+              : KIND_LABELS[hs.kind];
+
+        // 估算标签宽度并钳制在 1920x1080 安全范围内避免裁切
+        const estWidth = Math.max(
+          168,
+          Math.min(420, hs.label.length * 24 + kindTag.length * 16 + 52),
+        );
+        const boxHeight = 44;
+        const anchorX = Math.max(
+          estWidth / 2 + 24,
+          Math.min(STAGE_DESIGN_WIDTH - estWidth / 2 - 24, hs.labelAnchor.x),
+        );
+        const anchorY = Math.max(
+          boxHeight / 2 + 24,
+          Math.min(STAGE_DESIGN_HEIGHT - boxHeight / 2 - 24, hs.labelAnchor.y),
+        );
+
+        const boxClass =
+          status === 'white_check_open'
+            ? 'hotspot-label-box hotspot-label-box--white-open'
+            : status === 'visited' && !isHovered && !isActive
+              ? 'hotspot-label-box hotspot-label-box--visited'
+              : 'hotspot-label-box';
+
+        const kindClass =
+          status === 'white_check_open'
+            ? 'hotspot-label-kind hotspot-label-kind--white-open'
+            : status === 'visited' && !isHovered && !isActive
+              ? 'hotspot-label-kind hotspot-label-kind--visited'
+              : 'hotspot-label-kind';
+
+        const textClass =
+          status === 'visited' && !isHovered && !isActive
+            ? 'hotspot-label-text hotspot-label-text--visited'
+            : 'hotspot-label-text';
+
+        return (
+          <g key={hs.id}>
+            <polygon
+              points={hs.polygon}
+              className={polyClass}
+              role="button"
+              tabIndex={-1}
+              aria-label={`${KIND_LABELS[hs.kind]}：${hs.label}`}
+              onMouseEnter={() => onHoverHotspot(hs.id)}
+              onMouseLeave={() => onHoverHotspot(null)}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectHotspot(hs);
+              }}
+            />
+
+            {showLabel && (
+              <g
+                className="hotspot-label-group"
+                transform={`translate(${anchorX - estWidth / 2}, ${anchorY - boxHeight / 2})`}
+                onMouseEnter={() => onHoverHotspot(hs.id)}
+                onMouseLeave={() => onHoverHotspot(null)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectHotspot(hs);
+                }}
+              >
+                <rect
+                  x={0}
+                  y={0}
+                  width={estWidth}
+                  height={boxHeight}
+                  className={boxClass}
+                />
+                <text x={14} y={28} className={kindClass}>
+                  [{kindTag}]
+                </text>
+                <text
+                  x={14 + (kindTag.length + 2) * 15}
+                  y={29}
+                  className={textClass}
+                >
+                  {hs.label}
+                </text>
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
