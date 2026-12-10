@@ -1,0 +1,132 @@
+{
+  "id": "scene_01_cyclops_cave",
+  "chapter": 1,
+  "chapterLabel": "第一章 · 独眼巨人之岛",
+  "title": "独眼巨人洞穴",
+  "subtitle": "十人合抱的巨石封死了洞口，篝火映着羊膻、血泥与半眯的独眼。",
+  "image": "images/scenes/scene_01_cyclops_cave.webp",
+  "ambience": "amb_cave_fire",
+  "particlePreset": "embers_smoke",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch1_cave_entry",
+  "hotspots": [
+    {
+      "id": "hs_cave_boulder",
+      "kind": "inspect",
+      "label": "堵死的封洞巨石",
+      "subtitle": "沉重如山崖切块，堵住了唯一的生路",
+      "polygon": "1500,160 1860,190 1890,820 1480,790",
+      "labelAnchor": {
+        "x": 1680,
+        "y": 460
+      },
+      "focusCamera": {
+        "x": 0.85,
+        "y": 0.46,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch1_cave_hs_boulder",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_cave_polyphemus",
+      "kind": "talk",
+      "label": "独眼巨人 · 波吕斐摩斯",
+      "subtitle": "倚石嚼骨，浑浊独眼在烟火后打量你",
+      "polygon": "830,140 1370,150 1410,760 800,740",
+      "labelAnchor": {
+        "x": 1100,
+        "y": 310
+      },
+      "focusCamera": {
+        "x": 0.57,
+        "y": 0.42,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch1_cave_hs_polyphemus",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_cave_outis"
+      ]
+    },
+    {
+      "id": "hs_cave_sheep",
+      "kind": "inspect",
+      "label": "蜷缩的粗毛绵羊群",
+      "subtitle": "挤在石壁阴影下喘着浑浊热气",
+      "polygon": "120,300 660,290 690,620 110,630",
+      "labelAnchor": {
+        "x": 390,
+        "y": 450
+      },
+      "focusCamera": {
+        "x": 0.22,
+        "y": 0.44,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch1_cave_hs_sheep",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_cave_flat_shield",
+      "kind": "inspect",
+      "label": "被踩扁的青铜盾",
+      "subtitle": "像薄锡片般弯折在血泥与战友残骸边",
+      "polygon": "100,690 470,680 510,980 90,990",
+      "labelAnchor": {
+        "x": 290,
+        "y": 820
+      },
+      "focusCamera": {
+        "x": 0.18,
+        "y": 0.77,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch1_cave_hs_flat_shield",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_cave_wineskin",
+      "kind": "inspect",
+      "label": "烈酒羊皮囊",
+      "subtitle": "伊斯马罗斯的马拉昂红酒，烈如熔铜",
+      "polygon": "540,775 780,770 795,1000 530,1005",
+      "labelAnchor": {
+        "x": 665,
+        "y": 885
+      },
+      "focusCamera": {
+        "x": 0.35,
+        "y": 0.81,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch1_cave_hs_wineskin",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_cave_crew",
+      "kind": "talk",
+      "label": "蜷在岩壁下的船员们",
+      "subtitle": "菲隆、卡斯托与埃尔佩诺尔紧贴阴冷岩缝",
+      "polygon": "910,790 1440,790 1460,1030 890,1030",
+      "labelAnchor": {
+        "x": 1175,
+        "y": 900
+      },
+      "focusCamera": {
+        "x": 0.61,
+        "y": 0.82,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch1_cave_hs_crew",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_cave_calm_crew"
+      ]
+    }
+  ]
+}

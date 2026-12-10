@@ -1,0 +1,70 @@
+[
+  {
+    "id": "th_outis",
+    "name": "无名之身 Outis",
+    "englishName": "Nobody (Outis)",
+    "problemText": "你把伊塔卡之王、拉厄耳忒斯之子、特洛伊破城者全塞进了那句轻飘飘的“无名”里。骗局奏效了，巨兽在洞里嚎叫着无人害他——可你摸了摸自己的喉咙：要是哪天连你自己都忘了怎么念真名，这个空壳还能带谁回家？",
+    "solutionText": "名字不过是贴在陶罐上的标签。陶罐装的是酒还是毒药，要等倒出来才知道。你终于学会把荣耀当成一件随时能脱下来的外衣：在巨兽和风暴面前缩成一团影子，反而比亮出王冠活得更久。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "rhetoric": 2,
+      "logic": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：诡辩 +2，洞察 +1；解锁冷静设局的新视角。",
+    "chapter": 1
+  },
+  {
+    "id": "th_city_breaker_curse",
+    "name": "破城者的诅咒",
+    "englishName": "Curse of the City-Breaker",
+    "problemText": "那一嗓子吼出去的时候，全船老兵的欢呼像特洛伊陷落那夜一样滚烫，烫得你差点忘了天上有双海神之眼正在黑云里睁开。你赢回了一口气，也把一整个爱琴海的怒涛拴在了船尾。",
+    "solutionText": "算了吧，别假装自己是个温顺的渔夫了。你就是那个烧毁特洛伊的人，骨头里全是烟灰与不肯低头的铜锈。既然海神已经记下了你的姓氏，那就别指望风平浪静——把下巴抬起来，让下一道浪自己撞碎在船头上。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "empathy": -1
+    },
+    "internalizedModifiers": {
+      "authority": 2,
+      "halflife": 1
+    },
+    "effectSummary": "研究期：共情 -1｜定型后：权威 +2，血勇 +1；强化王者威压与战意。",
+    "chapter": 1
+  },
+  {
+    "id": "th_swallowed_salt",
+    "name": "咽下的盐",
+    "englishName": "Swallowed Salt",
+    "problemText": "悬崖上的辱骂像滚烫的铁钉往你耳朵里钻。你张了三次嘴，最后却把真名连同一口咸涩的海水一起咽回胃里。胃像被礁石划开似的疼，可你看了一眼菲隆渗血的双手——没人再因为你的面子死在今晚了。",
+    "solutionText": "英雄把屈辱喊成史诗，活人把屈辱嚼成盐粒咽进肚里。盐很苦，会蛰痛伤口，却也能防腐。今晚你失去了一段让吟游诗人传唱的狠话，换回了一条还能继续划向伊塔卡的木船。这笔账，你算得过来。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "endurance": 2,
+      "empathy": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：忍耐 +2，共情 +1；体格与定神上限获得扎实支撑。",
+    "chapter": 1
+  },
+  {
+    "id": "th_unruly_tongue",
+    "name": "失控的舌头",
+    "englishName": "The Unruly Tongue",
+    "problemText": "你明明知道闭嘴就能活命。你的脑子、你的手、甚至你的膝盖都已经决定低头划桨了——偏偏你的喉咙背叛了你，像一头被关了十年的野狼挣断缰绳，替你冲着悬崖嚎出了那个要命的真名。",
+    "solutionText": "原来你身体里住着的不止一个船长。每当你以为理智已经锁死了甲板，血肉深处那头从特洛伊火海里逃出来的野兽就会一把抢过舵轮。看清它、听见它在齿缝间磨牙，至少下次它要咬断绳索前，你能提前攥紧拳头。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "rhetoric": -1
+    },
+    "internalizedModifiers": {
+      "halflife": 1,
+      "inland": 2
+    },
+    "effectSummary": "研究期：诡辩 -1｜定型后：血勇 +1，内陆海 +2；直面内心失控的暗潮。",
+    "chapter": 1
+  }
+]
