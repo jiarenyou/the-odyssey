@@ -1,0 +1,283 @@
+[
+  {
+    "id": "chk_horse_inland_listen",
+    "kind": "white",
+    "skill": "inland",
+    "tier": "easy",
+    "dc": 8,
+    "title": "贴近木缝，倾听特洛伊火光深处的声音",
+    "modifiers": [
+      {
+        "id": "mod_horse_inland_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_horse_inland_castor",
+        "label": "察觉卡斯托攥盾时的颤抖",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_castor_fear"
+      },
+      {
+        "id": "mod_horse_inland_philon",
+        "label": "听菲隆说起归乡潮汐",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_philon_tide"
+      }
+    ],
+    "xpOnSuccess": 15,
+    "xpOnFail": 5
+  },
+  {
+    "id": "chk_horse_kick_hatch",
+    "kind": "red",
+    "skill": "authority",
+    "tier": "trivial",
+    "dc": 6,
+    "title": "踹开木马舱门，让特洛伊记住你的名字",
+    "modifiers": [
+      {
+        "id": "mod_horse_hatch_scout",
+        "label": "透过木缝看清城内火势",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_fire_watch"
+      },
+      {
+        "id": "mod_horse_hatch_tide",
+        "label": "与菲隆核对好海滩潮汐",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_philon_tide"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 15
+  },
+  {
+    "id": "chk_cave_calm_crew",
+    "kind": "white",
+    "skill": "empathy",
+    "tier": "medium",
+    "dc": 10,
+    "title": "稳住蜷在岩壁下的船员",
+    "modifiers": [
+      {
+        "id": "mod_cave_calm_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_cave_calm_boulder",
+        "label": "摸清封洞巨石的出路思路",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_boulder"
+      },
+      {
+        "id": "mod_cave_calm_wine",
+        "label": "手握伊斯马罗斯烈酒囊",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_wineskin"
+      },
+      {
+        "id": "mod_cave_calm_sheep",
+        "label": "察觉绵羊群可作掩护",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_sheep"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 5
+  },
+  {
+    "id": "chk_cave_outis",
+    "kind": "white",
+    "skill": "rhetoric",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "微笑举杯：“我的名字叫无名（Outis）。”",
+    "modifiers": [
+      {
+        "id": "mod_outis_boulder",
+        "label": "调查过封洞巨石（绝不能硬杀巨人）",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_cave_boulder"
+      },
+      {
+        "id": "mod_outis_shield",
+        "label": "调查过被踩扁的青铜盾（看清蛮力死路）",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_cave_flat_shield"
+      },
+      {
+        "id": "mod_outis_sheep",
+        "label": "调查过粗毛绵羊群（留好脱身暗道）",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_sheep"
+      },
+      {
+        "id": "mod_outis_wine",
+        "label": "随身携带伊斯马罗斯烈酒囊",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_wineskin"
+      },
+      {
+        "id": "mod_outis_crew",
+        "label": "已稳住岩壁下的船员",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_crew_steady"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_deck_steady_castor",
+    "kind": "white",
+    "skill": "authority",
+    "tier": "medium",
+    "dc": 10,
+    "title": "喝住双目通红的卡斯托",
+    "modifiers": [
+      {
+        "id": "mod_castor_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_castor_splash",
+        "label": "测算过船尾巨石落点",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_splash"
+      },
+      {
+        "id": "mod_castor_philon",
+        "label": "见过菲隆磨出血泡的双手",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_philon_oar"
+      },
+      {
+        "id": "mod_castor_elpenor",
+        "label": "读懂埃尔佩诺尔发抖的眼泪",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_elpenor_fear"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 5
+  },
+  {
+    "id": "chk_deck_silent_row",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "empathy",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "咬紧牙关，低头沉默划桨",
+    "modifiers": [
+      {
+        "id": "mod_silent_philon_oar",
+        "label": "调查过菲隆磨出血泡的船桨",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_deck_philon_oar"
+      },
+      {
+        "id": "mod_silent_elpenor",
+        "label": "安抚过发抖的埃尔佩诺尔",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_elpenor_fear"
+      },
+      {
+        "id": "mod_silent_castor",
+        "label": "已稳住卡斯托的军心",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_castor_steady"
+      },
+      {
+        "id": "mod_silent_crew_cave",
+        "label": "洞穴里结下的同舟默契",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_crew_steady"
+      },
+      {
+        "id": "mod_silent_shield_penalty",
+        "label": "装备：踩扁的青铜盾（战神傲气反噬）",
+        "delta": -1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_silent_outis_thought",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_deck_sea_chantey",
+    "kind": "red",
+    "skill": "rhetoric",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "喊起船工号子，用全船怒吼淹没咒骂",
+    "modifiers": [
+      {
+        "id": "mod_chantey_splash",
+        "label": "摸清船尾浪柱节奏与海风方向",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_deck_splash"
+      },
+      {
+        "id": "mod_chantey_castor",
+        "label": "压住卡斯托，让全船听你起拍",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_castor_steady"
+      },
+      {
+        "id": "mod_chantey_crew",
+        "label": "洞穴里攒下的船员默契",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_crew_steady"
+      },
+      {
+        "id": "mod_chantey_wine",
+        "label": "随身携带伊斯马罗斯烈酒囊",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_wineskin"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "authority",
+    "attribute": "ares",
+    "name": "权威",
+    "englishName": "Authority",
+    "color": "#C84B31",
+    "portrait": "images/skills/skill_authority.webp",
+    "tagline": "傲慢、命令、王者尊严；容不得羞辱，逼你挺直腰杆。",
+    "description": "主宰威压检定与王者台词；能震慑众军，也能招来神罚。"
+  },
+  {
+    "id": "halflife",
+    "attribute": "ares",
+    "name": "血勇",
+    "englishName": "Half-Light",
+    "color": "#C84B31",
+    "portrait": "images/skills/skill_halflife.webp",
+    "tagline": "战后应激与野兽直觉；嗅出杀机、肾上腺素飙升。",
+    "description": "主宰危机预警与冲动红骰；让你先拔剑一步，也可能彻底夺舍你的理智。"
+  },
+  {
+    "id": "rhetoric",
+    "attribute": "metis",
+    "name": "诡辩",
+    "englishName": "Rhetoric",
+    "color": "#2E7D87",
+    "portrait": "images/skills/skill_rhetoric.webp",
+    "tagline": "巧舌、设局、文字陷阱（“无名 Outis”）、拆穿话术漏洞。",
+    "description": "主宰骗局、说服与破话术；把名字本身变成机关。"
+  },
+  {
+    "id": "logic",
+    "attribute": "metis",
+    "name": "洞察",
+    "englishName": "Logic",
+    "color": "#2E7D87",
+    "portrait": "images/skills/skill_logic.webp",
+    "tagline": "冷静观察、海图推演、算计得失与现场盲区。",
+    "description": "主宰现场推理与调查修正；看破机关，也可能滑向冷酷算计。"
+  },
+  {
+    "id": "electrochem",
+    "attribute": "soma",
+    "name": "食髓",
+    "englishName": "Electrochemistry",
+    "color": "#D8963A",
+    "portrait": "images/skills/skill_electrochem.webp",
+    "tagline": "贪恋美酒、热汤、温暖与遗忘；诚实暴露肉身疲惫与欲望。",
+    "description": "主宰享乐诱惑与感官敏锐；提醒你肉身已疲惫不堪。"
+  },
+  {
+    "id": "endurance",
+    "attribute": "soma",
+    "name": "忍耐",
+    "englishName": "Endurance",
+    "color": "#D8963A",
+    "portrait": "images/skills/skill_endurance.webp",
+    "tagline": "十年血战磨出的硬骨头与痛觉阈值；扛住海浪与屈辱。",
+    "description": "决定体格（Health）格槽上限；帮你在重压与创伤下咬牙撑住。",
+    "governsVital": "health"
+  },
+  {
+    "id": "inland",
+    "attribute": "nostos",
+    "name": "内陆海",
+    "englishName": "Inland Empire",
+    "color": "#7C6BA6",
+    "portrait": "images/skills/skill_inland.webp",
+    "tagline": "梦境、神谕、与亡灵及旧物的灵魂低语。",
+    "description": "主宰亡灵共鸣与异象预感；听见非人之物与器物残留的悲欢。"
+  },
+  {
+    "id": "empathy",
+    "attribute": "nostos",
+    "name": "共情",
+    "englishName": "Empathy",
+    "color": "#7C6BA6",
+    "portrait": "images/skills/skill_empathy.webp",
+    "tagline": "读懂船员恐惧、母亲思念、老狗忠诚与妻子戒备。",
+    "description": "决定定神（Morale）格槽上限；守住凡人温度，稳住同船人心。",
+    "governsVital": "morale"
+  }
+]
