@@ -1,0 +1,57 @@
+[
+  {
+    "id": "item_olive_ring",
+    "name": "磨损的橄榄木婚戒",
+    "englishName": "Worn Olive-Wood Ring",
+    "slot": "worn",
+    "icon": "images/items/item_olive_ring.png",
+    "description": "老舵手菲隆替你妥善收了十年的伊塔卡橄榄木指环，内圈被汗水、海盐与岁月磨得温润发亮。",
+    "flavorText": "它不值半枚银币，戴在长满剑茧的无名指上还有点松。可只要指腹蹭到那道木纹，你就还能想起屋檐下的晚风。",
+    "skillModifiers": {
+      "empathy": 1
+    },
+    "grantsTag": "keepsake_ithaca"
+  },
+  {
+    "id": "item_flat_shield",
+    "name": "踩扁的青铜盾",
+    "englishName": "Crushed Bronze Shield",
+    "slot": "hand",
+    "icon": "images/items/item_flat_shield.png",
+    "description": "卡斯托从特洛伊背回来的圆盾，如今被独眼巨人一脚碾成了薄锡片般的波浪状，盾缘还沾着干涸的暗红血泥。",
+    "flavorText": "拎着它既挡不住巨石，也挡不住神怒，但它沉甸甸的铁锈味总在提醒你：你曾经攻陷过世上最坚固的城墙。",
+    "skillModifiers": {
+      "authority": 1,
+      "logic": -1
+    },
+    "grantsTag": "troy_pride"
+  },
+  {
+    "id": "item_wineskin",
+    "name": "伊斯马罗斯烈酒囊",
+    "englishName": "Ismaros Wineskin",
+    "slot": "keepsake",
+    "icon": "images/items/item_wineskin.png",
+    "description": "阿波罗祭司马拉昂赠出的陈年红酒皮囊。未经二十份清水稀释便烈如熔铜，拔开木塞三步之外就能闻见甘甜与焦灼。",
+    "flavorText": "既能灌倒一头吃人的独眼巨兽，也能把一个想家的船长灌得暂时忘记海上有多少暗礁。",
+    "skillModifiers": {
+      "electrochem": 1,
+      "rhetoric": 1
+    },
+    "grantsTag": "maron_wine"
+  },
+  {
+    "id": "item_blistered_oar",
+    "name": "血泡旧船桨",
+    "englishName": "Blistered Ash Oar",
+    "slot": "hand",
+    "icon": "images/items/item_blistered_oar.png",
+    "description": "菲隆递来的白蜡木旧桨，握柄处缠着浸透海盐与血痂的粗麻布，木身沉重，却比青铜剑更懂怎么把活人划出绝境。",
+    "flavorText": "没有吟游诗人会为一把磨烂虎口的船桨写赞歌。但此刻，它是这艘船上唯一还在推着大家回家的东西。",
+    "skillModifiers": {
+      "endurance": 1,
+      "empathy": 1
+    },
+    "grantsTag": "philon_vow"
+  }
+]

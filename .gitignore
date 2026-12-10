@@ -1,3 +1,13 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Raw uncurated asset generation scratch
+assets-src/raw/
+
 # macOS metadata & AppleDouble files
 .DS_Store
 ._*

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "arch_city_breaker",
+    "name": "破城英雄",
+    "englishName": "City-Breaker",
+    "tagline": "特洛伊的烟还没从你甲胄上散尽，你的腰杆绝不肯弯。",
+    "description": "十年围城把你锻成了一把滚烫的青铜短剑。你擅长以王者的威压和硬骨头镇住全船，但高涨的战神血气总想替你先拔剑、先咆哮——哪怕对面站着海神的儿子。",
+    "attributes": {
+      "ares": 4,
+      "metis": 2,
+      "soma": 4,
+      "nostos": 2
+    },
+    "startingItems": [],
+    "startingSupplies": {
+      "health": 1,
+      "morale": 1
+    },
+    "signatureSkill": "authority"
+  },
+  {
+    "id": "arch_cunning_captain",
+    "name": "诡计船长",
+    "englishName": "Cunning Captain",
+    "tagline": "刀剑劈不开的巨石，往往能被一句轻飘飘的谎话撬动。",
+    "description": "造出木马的人从不迷信蛮力。你习惯先摸清每一块石头的重量、每一杯酒的度数和每一张嘴的破绽，再把自己的名字叠成陷阱递给敌人——代价是你的肉身早被十年失眠掏空了大半。",
+    "attributes": {
+      "ares": 2,
+      "metis": 4,
+      "soma": 3,
+      "nostos": 3
+    },
+    "startingItems": [],
+    "startingSupplies": {
+      "health": 1,
+      "morale": 1
+    },
+    "signatureSkill": "rhetoric"
+  },
+  {
+    "id": "arch_homesick_mortal",
+    "name": "思乡凡人",
+    "englishName": "Homesick Mortal",
+    "tagline": "你早受够了史诗，只想把活着的船员和这副老骨头带回伊塔卡。",
+    "description": "在人人争抢青铜鼎和战利品的夜里，你满脑子只剩家门口那棵老橄榄树。你能听见火光背后最细微的哭声与战友的颤抖，定神极稳，但那点残存的凡人软肋，也最容易在风暴里刺痛你。",
+    "attributes": {
+      "ares": 2,
+      "metis": 3,
+      "soma": 3,
+      "nostos": 4
+    },
+    "startingItems": [],
+    "startingSupplies": {
+      "health": 1,
+      "morale": 1
+    },
+    "signatureSkill": "empathy"
+  }
+]

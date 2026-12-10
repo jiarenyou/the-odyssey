@@ -1,0 +1,418 @@
+/**
+ * Web Audio 程序化占位音效与氛围音景合成器（Track C · T1.C4）
+ * 遵循 audio-design 技能规范：小幅音高/音量微扰动，杜绝机关枪式单调重复。
+ */
+
+function jitter(base: number, ratio = 0.05): number {
+  return base * (1 + (Math.random() * 2 - 1) * ratio);
+}
+
+function createNoiseBuffer(
+  ctx: AudioContext,
+  durationSec: number,
+  color: 'white' | 'pink' | 'brown' = 'white',
+): AudioBuffer {
+  const sampleRate = ctx.sampleRate;
+  const length = Math.max(1, Math.floor(sampleRate * durationSec));
+  const buffer = ctx.createBuffer(1, length, sampleRate);
+  const data = buffer.getChannelData(0);
+
+  if (color === 'white') {
+    for (let i = 0; i < length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+  } else if (color === 'brown') {
+    let last = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.02 * white) / 1.02;
+      data[i] = Math.max(-1, Math.min(1, last * 3.4));
+    }
+  } else {
+    let b0 = 0;
+    let b1 = 0;
+    let b2 = 0;
+    for (let i = 0; i < length; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.99765 * b0 + white * 0.099046;
+      b1 = 0.963 * b1 + white * 0.2965164;
+      b2 = 0.57 * b2 + white * 1.0526913;
+      data[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + white * 0.1848) * 0.14));
+    }
+  }
+  return buffer;
+}
+
+export function playProceduralSfx(
+  ctx: AudioContext,
+  dest: AudioNode,
+  sfxId: string,
+  volume = 1,
+): void {
+  const now = ctx.currentTime;
+  const gainScale = Math.max(0, Math.min(1.5, volume)) * jitter(1, 0.08);
+
+  switch (sfxId) {
+    case 'dice_clatter':
+    case 'dice_roll': {
+      // 骨骰多段弹跳：6 次递减间距的清脆硬木/象牙撞击
+      const offsets = [0, 0.075, 0.15, 0.24, 0.35, 0.48];
+      offsets.forEach((off, idx) => {
+        const t = now + off;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(jitter(820 - idx * 65, 0.12), t);
+        osc.frequency.exponentialRampToValueAtTime(190, t + 0.045);
+
+        filter.type = 'bandpass';
+        filter.frequency.value = jitter(1400, 0.14);
+        filter.Q.value = 2.4;
+
+        const amp = (0.18 - idx * 0.02) * gainScale;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(Math.max(0.03, amp), t + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 0.06);
+
+        // 短促噪点骨响
+        const noise = ctx.createBufferSource();
+        noise.buffer = createNoiseBuffer(ctx, 0.035, 'white');
+        const nf = ctx.createBiquadFilter();
+        nf.type = 'highpass';
+        nf.frequency.value = 2100;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(Math.max(0.02, amp * 0.55), t);
+        ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+        noise.connect(nf);
+        nf.connect(ng);
+        ng.connect(dest);
+        noise.start(t);
+      });
+      return;
+    }
+
+    case 'dice_crit_success': {
+      // 古希腊竖琴泛音琶音（耀金大成功）
+      const freqs = [293.66, 440, 587.33, 739.99, 880];
+      freqs.forEach((f, idx) => {
+        const t = now + idx * 0.065;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(jitter(f, 0.008), t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.14 * gainScale, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 1.0);
+      });
+      return;
+    }
+
+    case 'dice_success': {
+      // 青铜清鸣双音
+      const freqs = [392, 523.25];
+      freqs.forEach((f, idx) => {
+        const t = now + idx * 0.07;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(jitter(f, 0.012), t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.12 * gainScale, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 0.48);
+      });
+      return;
+    }
+
+    case 'dice_fail': {
+      // 沉闷木击
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(jitter(165, 0.06), now);
+      osc.frequency.exponentialRampToValueAtTime(72, now + 0.24);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.2 * gainScale, now + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+      osc.connect(g);
+      g.connect(dest);
+      osc.start(now);
+      osc.stop(now + 0.3);
+      return;
+    }
+
+    case 'dice_crit_fail': {
+      // 沉重青铜裂响 + 不协和低鸣
+      const freqs = [110, 116.54];
+      freqs.forEach((f) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(jitter(f, 0.02), now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + 0.65);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 460;
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.16 * gainScale, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(dest);
+        osc.start(now);
+        osc.stop(now + 0.75);
+      });
+      return;
+    }
+
+    case 'dice_shatter': {
+      // 第 4 章海峡：脆裂碎石声 + 冰冷空洞回荡
+      const noise = ctx.createBufferSource();
+      noise.buffer = createNoiseBuffer(ctx, 0.45, 'white');
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(2600, now);
+      bp.frequency.exponentialRampToValueAtTime(480, now + 0.4);
+      bp.Q.value = 1.4;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.32 * gainScale, now);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.44);
+      noise.connect(bp);
+      bp.connect(ng);
+      ng.connect(dest);
+      noise.start(now);
+
+      const coldOsc = ctx.createOscillator();
+      const cg = ctx.createGain();
+      coldOsc.type = 'sine';
+      coldOsc.frequency.setValueAtTime(196, now + 0.04);
+      coldOsc.frequency.exponentialRampToValueAtTime(92, now + 0.9);
+      cg.gain.setValueAtTime(0.0001, now + 0.04);
+      cg.gain.linearRampToValueAtTime(0.14 * gainScale, now + 0.08);
+      cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.95);
+      coldOsc.connect(cg);
+      cg.connect(dest);
+      coldOsc.start(now + 0.04);
+      coldOsc.stop(now + 1.0);
+      return;
+    }
+
+    case 'page_turn':
+    case 'dialogue_advance': {
+      // 羊皮纸微翻
+      const noise = ctx.createBufferSource();
+      noise.buffer = createNoiseBuffer(ctx, 0.11, 'pink');
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = jitter(1750, 0.14);
+      filter.Q.value = 1.6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.09 * gainScale, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.1);
+      noise.connect(filter);
+      filter.connect(g);
+      g.connect(dest);
+      noise.start(now);
+      return;
+    }
+
+    case 'tab_scan': {
+      // 古铜扫描轻吟
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(jitter(540, 0.04), now);
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.16);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.07 * gainScale, now + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      osc.connect(g);
+      g.connect(dest);
+      osc.start(now);
+      osc.stop(now + 0.24);
+      return;
+    }
+
+    case 'vital_danger':
+    case 'vital_hurt': {
+      // 低频心跳重击
+      [0, 0.18].forEach((offset, idx) => {
+        const t = now + offset;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(idx === 0 ? 78 : 66, t);
+        osc.frequency.exponentialRampToValueAtTime(34, t + 0.15);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime((idx === 0 ? 0.28 : 0.2) * gainScale, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      });
+      return;
+    }
+
+    case 'vital_rescue':
+    case 'thought_unlock':
+    case 'thought_internalized': {
+      // 钵鸣/温润和弦
+      const notes =
+        sfxId === 'thought_internalized' ? [261.63, 392, 523.25] : [329.63, 493.88];
+      notes.forEach((f, idx) => {
+        const t = now + idx * 0.06;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(jitter(f, 0.01), t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.1 * gainScale, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 0.9);
+      });
+      return;
+    }
+
+    case 'hotspot_click':
+    case 'ui_click':
+    default: {
+      // 温润木扣轻叩
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(jitter(420, 0.08), now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.09 * gainScale, now + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+      osc.connect(g);
+      g.connect(dest);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+  }
+}
+
+export interface ProceduralAmbienceHandle {
+  stop: (fadeSec?: number) => void;
+}
+
+/**
+ * 合成轻量循环环境音景（木马低鸣 / 洞穴火塘噼啪 / 暴风海浪白噪）。
+ */
+export function startProceduralAmbience(
+  ctx: AudioContext,
+  dest: AudioNode,
+  ambienceId: string,
+  fadeSec = 0.8,
+): ProceduralAmbienceHandle {
+  const now = ctx.currentTime;
+  const masterGain = ctx.createGain();
+  masterGain.gain.setValueAtTime(0.0001, now);
+  masterGain.gain.linearRampToValueAtTime(0.22, now + Math.max(0.05, fadeSec));
+  masterGain.connect(dest);
+
+  const sources: AudioScheduledSourceNode[] = [];
+  let crackleTimer: number | null = null;
+
+  const isSea = ambienceId.includes('sea') || ambienceId.includes('storm');
+  const isFire = ambienceId.includes('fire') || ambienceId.includes('cave');
+
+  const baseNoise = ctx.createBufferSource();
+  baseNoise.buffer = createNoiseBuffer(ctx, 4.0, isSea ? 'pink' : 'brown');
+  baseNoise.loop = true;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = isSea ? 'bandpass' : 'lowpass';
+  filter.frequency.value = isSea ? 420 : isFire ? 280 : 190;
+  filter.Q.value = isSea ? 0.85 : 0.7;
+
+  // LFO 缓慢呼吸（海浪起伏 / 船舱木骨呼吸）
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  lfo.type = 'sine';
+  lfo.frequency.value = isSea ? 0.16 : 0.09;
+  lfoGain.gain.value = isSea ? 220 : 65;
+  lfo.connect(lfoGain);
+  lfoGain.connect(filter.frequency);
+
+  baseNoise.connect(filter);
+  filter.connect(masterGain);
+
+  baseNoise.start(now);
+  lfo.start(now);
+  sources.push(baseNoise, lfo);
+
+  // 火塘微粒噼啪（洞穴 / 木马）
+  if (isFire || ambienceId.includes('horse')) {
+    crackleTimer = window.setInterval(() => {
+      if (ctx.state !== 'running') return;
+      if (Math.random() > 0.42) return;
+      const t = ctx.currentTime;
+      const pop = ctx.createBufferSource();
+      pop.buffer = createNoiseBuffer(ctx, 0.025, 'white');
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.value = jitter(2400, 0.35);
+      hp.Q.value = 3.2;
+      const pg = ctx.createGain();
+      pg.gain.setValueAtTime(0.0001, t);
+      pg.gain.linearRampToValueAtTime(jitter(0.08, 0.4), t + 0.003);
+      pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.024);
+      pop.connect(hp);
+      hp.connect(pg);
+      pg.connect(masterGain);
+      pop.start(t);
+    }, 360);
+  }
+
+  return {
+    stop: (outFade = 0.6) => {
+      if (crackleTimer !== null) {
+        window.clearInterval(crackleTimer);
+        crackleTimer = null;
+      }
+      const t = ctx.currentTime;
+      try {
+        masterGain.gain.cancelScheduledValues(t);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), t);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.05, outFade));
+      } catch {
+        // ignore closed context
+      }
+      window.setTimeout(() => {
+        for (const s of sources) {
+          try {
+            s.stop();
+          } catch {
+            // already stopped
+          }
+        }
+        try {
+          masterGain.disconnect();
+        } catch {
+          // ignore
+        }
+      }, Math.ceil((outFade + 0.08) * 1000));
+    },
+  };
+}

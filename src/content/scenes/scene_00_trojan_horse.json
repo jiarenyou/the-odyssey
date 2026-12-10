@@ -1,0 +1,114 @@
+{
+  "id": "scene_00_trojan_horse",
+  "chapter": 0,
+  "chapterLabel": "序章 · 特洛伊之夜",
+  "title": "木马腹舱",
+  "subtitle": "十年围城的最后一刻，火光正从漆黑木缝里漏进来。",
+  "image": "images/scenes/scene_00_trojan_horse.webp",
+  "ambience": "amb_horse_creak",
+  "particlePreset": "dust_motes",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "prologue_horse_entry",
+  "hotspots": [
+    {
+      "id": "hs_horse_fire_slit",
+      "kind": "inspect",
+      "label": "木缝火光",
+      "subtitle": "窥探特洛伊城内的火势与人声",
+      "polygon": "220,305 395,295 420,465 405,685 180,710 150,480",
+      "labelAnchor": {
+        "x": 395,
+        "y": 345
+      },
+      "focusCamera": {
+        "x": 0.22,
+        "y": 0.48,
+        "zoom": 1.32
+      },
+      "inkKnot": "prologue_horse_hs_fire_slit",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_horse_inland_listen"
+      ]
+    },
+    {
+      "id": "hs_horse_hatch",
+      "kind": "travel",
+      "label": "头顶青铜舱门插销",
+      "subtitle": "踹开它，结束这十年血战",
+      "polygon": "895,70 1350,65 1345,255 1015,275 885,175",
+      "labelAnchor": {
+        "x": 1125,
+        "y": 295
+      },
+      "focusCamera": {
+        "x": 0.58,
+        "y": 0.2,
+        "zoom": 1.32
+      },
+      "inkKnot": "prologue_horse_hs_hatch",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_horse_kick_hatch"
+      ]
+    },
+    {
+      "id": "hs_horse_castor",
+      "kind": "talk",
+      "label": "独臂老兵 · 卡斯托",
+      "subtitle": "死死攥着崭新的青铜圆盾",
+      "polygon": "540,465 655,470 845,595 835,845 755,955 480,945 465,725",
+      "labelAnchor": {
+        "x": 665,
+        "y": 445
+      },
+      "focusCamera": {
+        "x": 0.35,
+        "y": 0.68,
+        "zoom": 1.3
+      },
+      "inkKnot": "prologue_horse_hs_castor",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_horse_philon",
+      "kind": "talk",
+      "label": "老舵手 · 菲隆",
+      "subtitle": "借着火缝微光低声核对潮汐",
+      "polygon": "1205,500 1320,505 1370,635 1485,845 1295,940 1080,920 1110,700",
+      "labelAnchor": {
+        "x": 1260,
+        "y": 465
+      },
+      "focusCamera": {
+        "x": 0.66,
+        "y": 0.68,
+        "zoom": 1.28
+      },
+      "inkKnot": "prologue_horse_hs_philon",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_horse_elpenor",
+      "kind": "talk",
+      "label": "年轻水手 · 埃尔佩诺尔",
+      "subtitle": "蜷在阴影里，怀中鼓囊囊地护着皮囊",
+      "polygon": "1645,545 1770,555 1840,685 1825,975 1530,995 1505,865 1575,695",
+      "labelAnchor": {
+        "x": 1465,
+        "y": 530
+      },
+      "focusCamera": {
+        "x": 0.85,
+        "y": 0.72,
+        "zoom": 1.32
+      },
+      "inkKnot": "prologue_horse_hs_elpenor",
+      "conditionVar": null
+    }
+  ]
+}
