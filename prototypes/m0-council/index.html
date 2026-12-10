@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《奥德赛：无名之舟》M0 白盒验证原型</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- 顶部实时调参 HUD（prototype-fast 必备） -->
+    <header id="debug-hud" class="debug-hud" aria-label="白盒调参控制台">
+      <div class="hud-brand">
+        <span class="hud-badge">M0 WHITEBOX</span>
+        <strong id="hud-scene-label">序章 · 木马之夜</strong>
+      </div>
+
+      <div class="hud-controls">
+        <label class="hud-field" for="input-oars-total">
+          <span>OARS_TOTAL</span>
+          <input id="input-oars-total" type="number" min="2" max="9" step="1" value="5" />
+        </label>
+
+        <label class="hud-field" for="input-free-wrong">
+          <span>免罚错连</span>
+          <input id="input-free-wrong" type="number" min="0" max="5" step="1" value="2" />
+        </label>
+
+        <button id="btn-restart" type="button" class="hud-btn hud-btn-warn">
+          一键重开
+        </button>
+
+        <button id="btn-export-log" type="button" class="hud-btn hud-btn-accent">
+          导出日志 JSON
+        </button>
+
+        <button id="btn-toggle-stats" type="button" class="hud-btn">
+          统计摘要
+        </button>
+      </div>
+
+      <div class="hud-metrics" id="hud-metrics" aria-live="polite">
+        <span id="metric-clicks">点击: 0</span>
+        <span id="metric-wrong">错连: 0 (免罚 0/2)</span>
+        <span id="metric-oars">桨数: —</span>
+        <span id="metric-shards">陶片: 4/5</span>
+        <span id="metric-focus">灯火: ◆◆</span>
+      </div>
+    </header>
+
+    <!-- 可展开的本局统计摘要面板（服务 T0.5 盲测记录） -->
+    <section id="stats-drawer" class="stats-drawer hidden" aria-label="本局试玩统计摘要">
+      <div class="stats-drawer-head">
+        <strong>本局试玩实时统计（T0.5 盲测记录源）</strong>
+        <button id="btn-close-stats" type="button" class="hud-btn">收起</button>
+      </div>
+      <div id="stats-summary-grid" class="stats-summary-grid"></div>
+      <details class="stats-log-details" open>
+        <summary>点击与交互事件序列（最近记录在底）</summary>
+        <ol id="stats-event-list" class="stats-event-list"></ol>
+      </details>
+    </section>
+
+    <!-- 主白盒舞台容器 -->
+    <main id="app-shell" class="app-shell">
+      <!-- 序章冷开场独立舞台 -->
+      <section id="prologue-stage" class="prologue-stage hidden" aria-label="序章舞台"></section>
+
+      <!-- 标准双栏白盒书页（左侧情境与证物 / 右侧议席、对话与裁决） -->
+      <section id="council-shell" class="council-shell hidden" aria-label="议席双栏白盒">
+        <aside class="left-stage" aria-label="情境与证物托盘">
+          <div class="status-strip">
+            <div class="objective-box">
+              <span class="meta-kicker">归乡目标</span>
+              <span id="objective-text" class="objective-text">回到伊塔卡，见到佩涅罗珀与儿子</span>
+            </div>
+            <div class="resource-box">
+              <div class="res-group" title="定神陶片（归零触发躁动接管）">
+                <span class="meta-kicker">陶片</span>
+                <span id="shards-visual" class="shards-visual"></span>
+              </div>
+              <div class="res-group" title="本议题专注灯火（成功照见消耗 1 盏）">
+                <span class="meta-kicker">灯火</span>
+                <span id="focus-visual" class="focus-visual"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.2 专属：离岸五桨压迫条 -->
+          <div id="oar-banner" class="oar-banner hidden" aria-live="polite">
+            <div class="oar-banner-top">
+              <span class="oar-label">距离出射程：还剩 <strong id="oar-remaining-num">5</strong> 桨</span>
+              <span id="oar-pressure-tag" class="oar-pressure-tag">压迫 0%</span>
+            </div>
+            <div id="oar-pips" class="oar-pips" aria-hidden="true"></div>
+            <div class="oar-banner-foot">
+              <span id="oar-hint">每次有效「照见」或再划一桨消耗 1 桨；战神未降温且桨数归零将强行接管。</span>
+              <button id="btn-pull-oar" type="button" class="oar-pull-btn">咬牙再划一桨</button>
+            </div>
+          </div>
+
+          <!-- 场景简报框 -->
+          <div id="scene-card" class="scene-card">
+            <div class="scene-card-head">
+              <span id="scene-chapter-tag" class="meta-kicker">第一章 · 无名</span>
+              <h1 id="scene-title" class="scene-title">洞穴献酒</h1>
+            </div>
+            <p id="scene-brief" class="scene-brief"></p>
+            <div id="facts-strip" class="facts-strip hidden"></div>
+          </div>
+
+          <!-- 证物托盘（纯排版文字卡片 + 4 种几何角标） -->
+          <div class="evidence-section">
+            <div class="section-head">
+              <h2>证物托盘</h2>
+              <span id="examine-instruction" class="section-hint">点选证物，再点右侧下划线断言进行「照见」</span>
+            </div>
+            <div id="evidence-grid" class="evidence-grid" role="list"></div>
+          </div>
+        </aside>
+
+        <section class="right-theatre" aria-label="内心议席与裁决">
+          <!-- 议席环（四道声音三态，无数字） -->
+          <div id="council-ring" class="council-ring" aria-label="四道内心声音"></div>
+
+          <!-- 照见反馈横幅 -->
+          <div id="examine-feedback" class="examine-feedback hidden" aria-live="assertive"></div>
+
+          <!-- 当前议题可照见断言区（常驻视野，不随对话滚出） -->
+          <div id="assertions-tray" class="assertions-tray hidden" aria-label="可照见的断言"></div>
+
+          <!-- 对话与余波滚轴 -->
+          <div id="dialogue-scroll" class="dialogue-scroll" aria-live="polite"></div>
+
+          <!-- 底部裁决坞 -->
+          <div id="verdict-dock" class="verdict-dock" aria-label="裁决区"></div>
+        </section>
+      </section>
+
+      <!-- 结局汇总反馈屏 -->
+      <section id="ending-stage" class="ending-stage hidden" aria-label="M0 试玩结局汇总"></section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

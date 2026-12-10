@@ -1,0 +1,272 @@
+{
+  "bannedWords": [
+    "佛",
+    "禅",
+    "我执",
+    "业力",
+    "修行",
+    "觉悟",
+    "调伏",
+    "转识成智",
+    "天道",
+    "因果"
+  ],
+  "defaults": {
+    "oarsTotal": 5,
+    "freeWrongLimit": 2,
+    "focusPerIssue": 2,
+    "maxShards": 5,
+    "initialShards": 4,
+    "maxBubbleChars": 45
+  },
+  "voices": {
+    "war": {
+      "id": "war",
+      "name": "战神",
+      "symbol": "▲",
+      "clearDesc": "守护之勇与绝境决断",
+      "agitatedDesc": "虚荣暴怒，催你亮出真名",
+      "dormantDesc": "气息微弱，退居暗处"
+    },
+    "flesh": {
+      "id": "flesh",
+      "name": "凡躯",
+      "symbol": "●",
+      "clearDesc": "人间温热与趋生直觉",
+      "agitatedDesc": "贪逸狂喜，急于求安",
+      "dormantDesc": "倦怠沉睡，不再作声"
+    },
+    "strategist": {
+      "id": "strategist",
+      "name": "谋士",
+      "symbol": "◆",
+      "clearDesc": "审势破局的冷静眼力",
+      "agitatedDesc": "冷酷多疑，只算筹码",
+      "dormantDesc": "失察退场，不再提醒"
+    },
+    "homecomer": {
+      "id": "homecomer",
+      "name": "归人",
+      "symbol": "◇",
+      "clearDesc": "平静觉知，直面眼前事实",
+      "agitatedDesc": "过度忘我，易露破绽",
+      "dormantDesc": "尚未苏醒，隐在风声里"
+    }
+  },
+  "evidence": {
+    "ev_flat_shield": {
+      "id": "ev_flat_shield",
+      "title": "踩扁的青铜盾",
+      "badge": "weapon",
+      "badgeLabel": "器",
+      "desc": "特洛伊旧盾凹进半掌深，连巨人一脚都撑不住。"
+    },
+    "ev_crew_remains": {
+      "id": "ev_crew_remains",
+      "title": "洞角的船员残骸",
+      "badge": "omen",
+      "badgeLabel": "兆",
+      "desc": "洞角散落碎骨与血渍，他吃饱了还要抓活人。"
+    },
+    "ev_sealed_boulder": {
+      "id": "ev_sealed_boulder",
+      "title": "只能从内推开的封洞巨石",
+      "badge": "relic",
+      "badgeLabel": "物",
+      "desc": "二十匹马都拉不动，杀了他我们也会困死洞中。"
+    },
+    "ev_blistered_oar": {
+      "id": "ev_blistered_oar",
+      "title": "磨出血泡的船桨",
+      "badge": "relic",
+      "badgeLabel": "物",
+      "desc": "菲隆掌心血水浸透桨柄，他只在乎划出射程。"
+    },
+    "ev_wave_pillar": {
+      "id": "ev_wave_pillar",
+      "title": "船尾十步外炸开的浪柱",
+      "badge": "omen",
+      "badgeLabel": "兆",
+      "desc": "巨石砸起三丈白浪，轰鸣几乎盖过悬崖人声。"
+    },
+    "ev_empty_wineskin": {
+      "id": "ev_empty_wineskin",
+      "title": "空酒囊",
+      "badge": "oath",
+      "badgeLabel": "契",
+      "desc": "埃尔佩诺尔早喝空了，晃起来只剩咸风。"
+    }
+  },
+  "steles": {
+    "stele_true_name": {
+      "id": "stele_true_name",
+      "title": "〈真名〉",
+      "voice": "war",
+      "toneLabel": "战神·冲动",
+      "consequence": "shoutedName = true；第 2 章开场遭海神风暴，陶片 -2。"
+    },
+    "stele_outis": {
+      "id": "stele_outis",
+      "title": "〈无名〉",
+      "voice": "homecomer",
+      "toneLabel": "归人·克制",
+      "consequence": "shoutedName = false；归人稳固清明，第 2 章船员冷淡疏离。"
+    },
+    "stele_chant": {
+      "id": "stele_chant",
+      "title": "〈号子〉",
+      "voice": "flesh",
+      "toneLabel": "凡躯·克制",
+      "consequence": "shoutedName = false；陶片 +1，但凡躯升至躁动踏入第 2 章。"
+    }
+  },
+  "issues": {
+    "ch1_1_cave_wine": {
+      "id": "ch1_1_cave_wine",
+      "chapterTag": "第一章 · 无名",
+      "title": "1.1 洞穴献酒",
+      "brief": "巨石封死洞口。点选左侧证物，再点右侧下划线断言完成「照见」，看清局势后再做裁决。",
+      "focusLamps": 2,
+      "mutator": {
+        "kind": "none"
+      },
+      "evidenceIds": [
+        "ev_flat_shield",
+        "ev_crew_remains",
+        "ev_sealed_boulder"
+      ],
+      "assertions": [
+        {
+          "id": "a_ch1_1_war",
+          "voice": "war",
+          "truth": "lie",
+          "matchEvidence": "ev_flat_shield",
+          "outcome": "refute",
+          "coolVoice": true,
+          "setsInkVars": {
+            "ch1_1_probed": true
+          },
+          "successInkStitch": "ch1_1_react.refute_war",
+          "rebuttals": {
+            "ev_crew_remains": "那是无名水手，怎比得上破城者！",
+            "ev_sealed_boulder": "石头吓不住我，我劈开过特洛伊！",
+            "default": "拿这个压不住特洛伊英雄的骨气！"
+          }
+        },
+        {
+          "id": "a_ch1_1_flesh",
+          "voice": "flesh",
+          "truth": "lie",
+          "matchEvidence": "ev_crew_remains",
+          "outcome": "refute",
+          "coolVoice": false,
+          "setsInkVars": {
+            "ch1_1_probed": true
+          },
+          "successInkStitch": "ch1_1_react.refute_flesh",
+          "rebuttals": {
+            "ev_flat_shield": "盾都扁了，才更该拿财宝买命！",
+            "ev_sealed_boulder": "正因巨石堵门，才该用财宝求他挪开啊！",
+            "default": "活着最重要，干嘛不先试试拿钱买路？"
+          }
+        },
+        {
+          "id": "a_ch1_1_strat",
+          "voice": "strategist",
+          "truth": "truth",
+          "matchEvidence": "ev_sealed_boulder",
+          "outcome": "confirm",
+          "unlockFact": "fact_cave_trap",
+          "factLabel": "事实：独居陷阱（须留活口推石，以假名断其呼救）",
+          "setsInkVars": {
+            "fact_cave_trap": true,
+            "ch1_1_probed": true
+          },
+          "successInkStitch": "ch1_1_react.confirm_strat",
+          "rebuttals": {
+            "ev_flat_shield": "扁盾只证打不过，没解堵门难题。",
+            "ev_crew_remains": "残骸只说明他残暴，想想怎么推开洞门。",
+            "default": "先看看洞口那块巨石，再听我的算盘。"
+          }
+        }
+      ]
+    },
+    "ch1_2_five_oars": {
+      "id": "ch1_2_five_oars",
+      "chapterTag": "第一章 · 无名",
+      "title": "1.2 离岸五桨",
+      "brief": "瞎眼巨人砸下礁石咒骂。每做一次有效「照见」或再划一桨消耗 1 桨，冲动按钮随之膨胀。",
+      "focusLamps": 2,
+      "mutator": {
+        "kind": "oar_countdown",
+        "expireVerdict": "verdict_shout",
+        "taunts": [
+          "“跑啊！钻在羊屁股底下发抖的无名鼠辈！”",
+          "“连名都不敢报，特洛伊的狗也比你有种！”",
+          "“全船人都听见了——他们的王像老鼠一样夹尾逃命！”",
+          "“再划两桨你就逃远了，一辈子当个没人记得的影子吧！”",
+          "“最后一块礁石！敢不敢在死前喊出你究竟是谁！”"
+        ]
+      },
+      "evidenceIds": [
+        "ev_blistered_oar",
+        "ev_flat_shield",
+        "ev_wave_pillar",
+        "ev_empty_wineskin"
+      ],
+      "assertions": [
+        {
+          "id": "a_ch1_2_war",
+          "voice": "war",
+          "truth": "lie",
+          "matchEvidence": "ev_blistered_oar",
+          "outcome": "refute",
+          "coolVoice": true,
+          "setsInkVars": {},
+          "successInkStitch": "ch1_2_react.refute_war",
+          "rebuttals": {
+            "ev_flat_shield": "盾牌扁了，可破城者的脊梁没弯！",
+            "ev_wave_pillar": "几丈水花吓不住英雄，弟兄都在看！",
+            "ev_empty_wineskin": "晃空酒囊干嘛？别装傻，站上船头！",
+            "default": "拿这个堵不住弟兄们的嘴！"
+          }
+        },
+        {
+          "id": "a_ch1_2_strat",
+          "voice": "strategist",
+          "truth": "lie",
+          "matchEvidence": "ev_flat_shield",
+          "outcome": "refute",
+          "coolVoice": false,
+          "setsInkVars": {},
+          "successInkStitch": "ch1_2_react.refute_strat",
+          "rebuttals": {
+            "ev_blistered_oar": "血泡只证他们累，贵族仍轻慢懦夫。",
+            "ev_wave_pillar": "浪再大也冲不掉归乡后的流言蜚语。",
+            "ev_empty_wineskin": "空酒囊算什么？拿出真凭实据。",
+            "default": "那改变不了贵族只认威名的事实。"
+          }
+        },
+        {
+          "id": "a_ch1_2_flesh",
+          "voice": "flesh",
+          "truth": "truth",
+          "matchEvidence": "ev_wave_pillar",
+          "outcome": "confirm",
+          "unlockFact": "fact_wave_cover",
+          "factLabel": "事实：风急浪大，喊声可借浪掩盖",
+          "setsInkVars": {
+            "fact_wave_cover": true
+          },
+          "successInkStitch": "ch1_2_react.confirm_flesh",
+          "rebuttals": {
+            "ev_blistered_oar": "船桨都磨出血了，你还不看看船尾多险！",
+            "ev_flat_shield": "那面破盾挡不住下一块落石，往船尾看！",
+            "ev_empty_wineskin": "别看空酒囊了！石头快砸上船尾！",
+            "default": "别看了，水花已经溅到船尾了！"
+          }
+        }
+      ]
+    }
+  }
+}
