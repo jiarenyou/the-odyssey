@@ -1,0 +1,195 @@
+import { describe, expect, it } from 'vitest';
+import { sliderToBusGain } from '../../audio/AudioEngine';
+import { findBannedWords } from '../../config/banned-words';
+import { M1_ITEM_IDS, M1_SCENE_IDS, M1_THOUGHT_IDS } from '../../config/constants';
+import {
+  DIE_PIP_POSITIONS,
+  getDiceOutcomePresentation,
+} from '../../feel/diceAnimator';
+import { stepTraumaShake } from '../../feel/traumaShake';
+import type { HotspotDef } from '../../kernel/types';
+import { createInitialRunState } from '../../state/store';
+import {
+  buildUIContentCatalog,
+  computeSkillBreakdown,
+  resolveAssetUrl,
+} from '../data/uiContentCatalog';
+import {
+  computeClampedCameraPercent,
+  computeStageCameraMetrics,
+} from '../stage/cameraMath';
+import {
+  filterVisibleHotspots,
+  resolveHotspotStatus,
+} from '../stage/HotspotOverlay';
+
+describe('resolveAssetUrl (itch.io relative path hygiene)', () => {
+  it('normalizes relative and leading-slash asset paths to ./ prefix', () => {
+    expect(resolveAssetUrl('images/scenes/scene_01_cyclops_cave.webp')).toBe(
+      './images/scenes/scene_01_cyclops_cave.webp',
+    );
+    expect(resolveAssetUrl('/images/skills/skill_authority.webp')).toBe(
+      './images/skills/skill_authority.webp',
+    );
+    expect(resolveAssetUrl('./images/items/item_flat_shield.png')).toBe(
+      './images/items/item_flat_shield.png',
+    );
+  });
+
+  it('preserves external/data URLs and handles empty values safely', () => {
+    expect(resolveAssetUrl('')).toBe('');
+    expect(resolveAssetUrl(null)).toBe('');
+    expect(resolveAssetUrl('https://example.com/art.webp')).toBe(
+      'https://example.com/art.webp',
+    );
+  });
+});
+
+describe('buildUIContentCatalog & computeSkillBreakdown', () => {
+  it('provides complete M1 fallbacks when Track D JSONs are not yet merged', () => {
+    const catalog = buildUIContentCatalog({ contentFiles: {}, sceneFiles: {} });
+    expect(catalog.archetypes).toHaveLength(3);
+    expect(Object.keys(catalog.skills)).toHaveLength(8);
+    expect(catalog.scenes[M1_SCENE_IDS.TROJAN_HORSE]?.hotspots.length).toBe(5);
+    expect(catalog.scenes[M1_SCENE_IDS.CYCLOPS_CAVE]?.hotspots.length).toBe(6);
+    expect(catalog.scenes[M1_SCENE_IDS.CLIFF_DECK]?.hotspots.length).toBe(5);
+  });
+
+  it('merges Track D JSON overrides seamlessly (both array and wrapped formats)', () => {
+    const catalog = buildUIContentCatalog({
+      contentFiles: {
+        'items.json': {
+          items: [
+            {
+              id: 'item_custom_spear',
+              name: '断矛',
+              slot: 'hand',
+              icon: 'images/items/custom.png',
+              description: '测试器物',
+              skillModifiers: { halflife: 2 },
+            },
+          ],
+        },
+      },
+      sceneFiles: {},
+    });
+    expect(catalog.items.item_custom_spear?.name).toBe('断矛');
+    expect(catalog.items[M1_ITEM_IDS.FLAT_SHIELD]).toBeDefined();
+  });
+
+  it('aggregates base skill, equipped items, thoughts, and Circe stay penalties', () => {
+    const catalog = buildUIContentCatalog({ contentFiles: {}, sceneFiles: {} });
+    const run = createInitialRunState();
+    run.skillRanks.authority = 3;
+    run.equipped.hand = M1_ITEM_IDS.FLAT_SHIELD; // authority +1, logic -1
+    run.thoughtSlots = [M1_THOUGHT_IDS.OUTIS]; // researching: authority -1
+    run.thoughts[M1_THOUGHT_IDS.OUTIS] = {
+      thoughtId: M1_THOUGHT_IDS.OUTIS,
+      status: 'researching',
+      stepsDone: 2,
+      stepsRequired: 4,
+    };
+
+    const auth = computeSkillBreakdown(run, 'authority', catalog);
+    expect(auth.base).toBe(3);
+    expect(auth.effective).toBe(3); // 3 + 1 - 1
+    expect(auth.modifiers).toHaveLength(2);
+
+    // Internalizing Outis removes -1 authority and grants +1 rhetoric, +1 logic
+    run.thoughts[M1_THOUGHT_IDS.OUTIS].status = 'internalized';
+    run.presentation.circeStayStage = 2; // -2 to non-soma skills
+    const logic = computeSkillBreakdown(run, 'logic', catalog);
+    // base 3 + shield (-1) + internalized Outis (+1) + Circe (-2) = 1
+    expect(logic.effective).toBe(1);
+  });
+});
+
+describe('computeStageCameraMetrics (zero-drift 16:9 & boundary clamp)', () => {
+  it('maintains exact 16:9 cover canvas and never exposes black bars on corner focus', () => {
+    // 1280x720 shell -> left 72% stage is ~920x720
+    const m = computeStageCameraMetrics({ x: 0.0, y: 1.0, zoom: 1.35 }, 920, 720);
+    expect(m.canvasWidth / m.canvasHeight).toBeCloseTo(16 / 9, 5);
+    expect(m.canvasWidth).toBeGreaterThanOrEqual(920);
+    expect(m.canvasHeight).toBeGreaterThanOrEqual(720);
+
+    const maxOffsetX = (m.canvasWidth * m.zoom - 920) / 2;
+    const maxOffsetY = (m.canvasHeight * m.zoom - 720) / 2;
+    expect(Math.abs(m.translateX)).toBeLessThanOrEqual(maxOffsetX + 0.001);
+    expect(Math.abs(m.translateY)).toBeLessThanOrEqual(maxOffsetY + 0.001);
+  });
+
+  it('clamps percentage camera transform within ±(zoom - 1) * 50%', () => {
+    const clamped = computeClampedCameraPercent({ x: 1, y: 0, zoom: 1.3 });
+    expect(clamped.txPercent).toBeCloseTo(-15, 5);
+    expect(clamped.tyPercent).toBeCloseTo(15, 5);
+  });
+});
+
+describe('Trauma shake, dice animator, audio gain & hotspot state helpers', () => {
+  it('decays trauma cleanly to exact zero and disables motion in Calm Mode', () => {
+    const calm = stepTraumaShake(0.9, 0, 0.016, true);
+    expect(calm.nextTrauma).toBe(0);
+    expect(calm.offset.x).toBe(0);
+
+    let trauma = 0.88;
+    let t = 0;
+    for (let i = 0; i < 80; i++) {
+      const s = stepTraumaShake(trauma, t, 0.016, false);
+      trauma = s.nextTrauma;
+      t = s.nextTime;
+    }
+    expect(trauma).toBe(0);
+  });
+
+  it('maps audio sliders with squared curve and true silence at 0', () => {
+    expect(sliderToBusGain(0)).toBe(0);
+    expect(sliderToBusGain(0.5)).toBeCloseTo(0.25, 5);
+    expect(sliderToBusGain(1)).toBe(1);
+    expect(sliderToBusGain(-0.2)).toBe(0);
+  });
+
+  it('defines exact pip counts for all 6 faces and Ch.4 shattered copy', () => {
+    for (const face of [1, 2, 3, 4, 5, 6] as const) {
+      expect(DIE_PIP_POSITIONS[face]).toHaveLength(face);
+    }
+    const shattered = getDiceOutcomePresentation('shattered');
+    expect(shattered.subtitle).toContain('此处无解');
+  });
+
+  it('resolves hotspot visibility and white-check retry highlight status', () => {
+    const run = createInitialRunState();
+    const hs: HotspotDef = {
+      id: 'hs_test',
+      kind: 'talk',
+      label: '测试热点',
+      polygon: '0,0 100,0 100,100 0,100',
+      labelAnchor: { x: 50, y: 50 },
+      focusCamera: { x: 0.5, y: 0.5, zoom: 1.25 },
+      inkKnot: 'test_knot',
+      conditionVar: 'unlocked_secret',
+      associatedCheckIds: ['chk_cave_outis'],
+    };
+
+    expect(filterVisibleHotspots([hs], run.storyFlags)).toHaveLength(0);
+    run.storyFlags.unlocked_secret = true;
+    expect(filterVisibleHotspots([hs], run.storyFlags)).toHaveLength(1);
+
+    expect(resolveHotspotStatus(hs, run)).toBe('unvisited');
+    run.visitedHotspots.push('hs_test');
+    expect(resolveHotspotStatus(hs, run)).toBe('visited');
+
+    run.storyFlags.white_unlocked_chk_cave_outis = true;
+    expect(resolveHotspotStatus(hs, run)).toBe('white_check_open');
+  });
+
+  it('contains zero forbidden words across fallback UI content catalog', () => {
+    const catalog = buildUIContentCatalog({ contentFiles: {}, sceneFiles: {} });
+    const serialized = JSON.stringify({
+      archetypes: catalog.archetypes,
+      items: catalog.items,
+      thoughts: catalog.thoughts,
+      scenes: catalog.scenes,
+    });
+    expect(findBannedWords(serialized)).toEqual([]);
+  });
+});
