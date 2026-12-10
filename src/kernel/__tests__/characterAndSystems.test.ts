@@ -63,13 +63,13 @@ describe('characterEngine, inventoryEngine, thoughtEngine & schema', () => {
     run = startThoughtResearch(run, M1_THOUGHT_IDS.OUTIS, content).run;
     expect(getEffectiveSkillLevel(run, 'authority', content)).toBe(2);
 
-    // 内在化完成后转为永久修正（rhetoric +1, logic +1，阵痛消失）
+    // 内在化完成后转为永久修正（rhetoric +2, logic +1，阵痛消失）
     const done = advanceResearchStep(run, content, 4);
     run = done.run;
     expect(done.newlyInternalized).toHaveLength(1);
     expect(done.newlyInternalized[0].thoughtId).toBe(M1_THOUGHT_IDS.OUTIS);
     expect(getEffectiveSkillLevel(run, 'authority', content)).toBe(3);
-    expect(getEffectiveSkillLevel(run, 'rhetoric', content)).toBe(5);
+    expect(getEffectiveSkillLevel(run, 'rhetoric', content)).toBe(6);
     expect(getEffectiveSkillLevel(run, 'logic', content)).toBe(4);
 
     // 第 2 章喀耳刻温水留宿阶段 2：非凡躯技能临时 -2，凡躯（食髓/忍耐）不受影响
@@ -77,7 +77,7 @@ describe('characterEngine, inventoryEngine, thoughtEngine & schema', () => {
       ...run,
       presentation: { ...run.presentation, circeStayStage: 2 },
     };
-    expect(getEffectiveSkillLevel(run, 'rhetoric', content)).toBe(3);
+    expect(getEffectiveSkillLevel(run, 'rhetoric', content)).toBe(4);
     expect(getEffectiveSkillLevel(run, 'endurance', content)).toBe(3);
   });
 

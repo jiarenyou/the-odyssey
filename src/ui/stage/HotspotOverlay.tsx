@@ -1,4 +1,6 @@
 import { STAGE_DESIGN_HEIGHT, STAGE_DESIGN_WIDTH } from '../../config/constants';
+import { getHotspotStatus } from '../../kernel/checkEngine';
+import { getContentBundle } from '../../kernel/contentRegistry';
 import type {
   HotspotDef,
   HotspotKind,
@@ -44,6 +46,9 @@ export function resolveHotspotStatus(
       Boolean(run.storyFlags[`white_unlocked_${id}`]),
     );
     if (hasUnlockedChoice || hasUnlockedFlag) {
+      return 'white_check_open';
+    }
+    if (getHotspotStatus(hotspot, run, getContentBundle()) === 'white_check_open') {
       return 'white_check_open';
     }
   }

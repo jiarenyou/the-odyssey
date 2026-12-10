@@ -114,7 +114,7 @@ export const DEFAULT_THOUGHTS: Readonly<Record<string, ThoughtDef>> = {
     solutionText: '没有名字的人最难被诅咒击中，也最容易在镜子里认不出自己。',
     stepsRequired: DEFAULT_THOUGHT_STEPS,
     researchModifiers: { authority: -1 },
-    internalizedModifiers: { rhetoric: 1, logic: 1 },
+    internalizedModifiers: { rhetoric: 2, logic: 1 },
   },
   [M1_THOUGHT_IDS.CITY_BREAKER_CURSE]: {
     id: M1_THOUGHT_IDS.CITY_BREAKER_CURSE,

@@ -52,6 +52,12 @@ export function SceneStage({
     setEventCamera(null);
   }, [imageUrl, scene.id]);
 
+  useEffect(() => {
+    if (run.activeHotspotId === null) {
+      setEventCamera(null);
+    }
+  }, [run.activeHotspotId, run.camera.x, run.camera.y, run.camera.zoom]);
+
   // 监测舞台容器真实尺寸，保障 16:9 画布与 1920x1080 SVG 0px 漂移
   useEffect(() => {
     const el = viewportRef.current;

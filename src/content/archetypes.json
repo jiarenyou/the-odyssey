@@ -8,7 +8,7 @@
     "attributes": {
       "ares": 4,
       "metis": 2,
-      "soma": 3,
+      "soma": 4,
       "nostos": 2
     },
     "startingItems": [],
@@ -27,7 +27,7 @@
     "attributes": {
       "ares": 2,
       "metis": 4,
-      "soma": 2,
+      "soma": 3,
       "nostos": 3
     },
     "startingItems": [],
@@ -45,7 +45,7 @@
     "description": "在人人争抢青铜鼎和战利品的夜里，你满脑子只剩家门口那棵老橄榄树。你能听见火光背后最细微的哭声与战友的颤抖，定神极稳，但那点残存的凡人软肋，也最容易在风暴里刺痛你。",
     "attributes": {
       "ares": 2,
-      "metis": 2,
+      "metis": 3,
       "soma": 3,
       "nostos": 4
     },

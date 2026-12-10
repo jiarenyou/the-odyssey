@@ -81,6 +81,7 @@ describe('buildUIContentCatalog & computeSkillBreakdown', () => {
     const catalog = buildUIContentCatalog({ contentFiles: {}, sceneFiles: {} });
     const run = createInitialRunState();
     run.skillRanks.authority = 3;
+    run.skillRanks.logic = 3;
     run.equipped.hand = M1_ITEM_IDS.FLAT_SHIELD; // authority +1, logic -1
     run.thoughtSlots = [M1_THOUGHT_IDS.OUTIS]; // researching: authority -1
     run.thoughts[M1_THOUGHT_IDS.OUTIS] = {

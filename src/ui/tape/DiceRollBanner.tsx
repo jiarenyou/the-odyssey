@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import {
   DIE_PIP_POSITIONS,
@@ -56,6 +56,7 @@ export function DiceRollBanner({
     result: DiceRollResult;
     checkTitle: string;
   } | null>(null);
+  const hadActiveRollRef = useRef(false);
 
   useEffect(() => {
     return eventBus.on('dice:rolled', (payload) => {
@@ -63,9 +64,18 @@ export function DiceRollBanner({
     });
   }, []);
 
-  // 如果外部 Store 关闭了 activeDiceRoll，同步清理本地事件缓存
+  // 如果外部 Store 主动关闭了 activeDiceRoll（如按 Esc / 点击收起），立即同步清理本地事件缓存
   useEffect(() => {
-    if (!activeDiceRoll && busRoll) {
+    if (activeDiceRoll) {
+      hadActiveRollRef.current = true;
+      return undefined;
+    }
+    if (hadActiveRollRef.current) {
+      hadActiveRollRef.current = false;
+      setBusRoll(null);
+      return undefined;
+    }
+    if (busRoll) {
       const timer = window.setTimeout(() => setBusRoll(null), 4500);
       return () => window.clearTimeout(timer);
     }
@@ -121,14 +131,33 @@ export function DiceRollBanner({
     ? ` dice-banner-card--${result.outcome}`
     : '';
 
+  const handleDismiss = () => {
+    setBusRoll(null);
+    onDismiss();
+  };
+
   return (
     <div
       className="dice-banner-backdrop"
       role="status"
       aria-live="assertive"
       aria-label="2d6 双骰检定演出"
+      onClick={() => {
+        if (frame.revealVerdict) {
+          handleDismiss();
+        }
+      }}
     >
-      <div className={`dice-banner-card${cardOutcomeClass}`}>
+      <div
+        className={`dice-banner-card${cardOutcomeClass}`}
+        onClick={(e) => {
+          if (frame.revealVerdict) {
+            handleDismiss();
+          } else {
+            e.stopPropagation();
+          }
+        }}
+      >
         <div className="dice-banner-top">
           <div>
             <div
@@ -147,12 +176,12 @@ export function DiceRollBanner({
           <button
             type="button"
             className="dice-banner-close"
-            onClick={() => {
-              setBusRoll(null);
-              onDismiss();
+            onClick={(e) => {
+              e.stopPropagation();
+              handleDismiss();
             }}
           >
-            收起
+            {frame.revealVerdict ? '继续 (Esc)' : '收起'}
           </button>
         </div>
 

@@ -18,23 +18,30 @@ export function SceneTransition({
   banner,
   calmMode,
 }: SceneTransitionProps) {
-  const prevSceneIdRef = useRef(scene.id);
+  const bannerKey = banner
+    ? `${scene.id}:${banner.chapterLabel}:${banner.sceneTitle}`
+    : scene.id;
+  const prevKeyRef = useRef<string | null>(null);
   const [localVisible, setLocalVisible] = useState(false);
 
   useEffect(() => {
-    if (prevSceneIdRef.current !== scene.id) {
-      prevSceneIdRef.current = scene.id;
-      if (calmMode) return;
-      setLocalVisible(true);
-      const timer = window.setTimeout(() => {
-        setLocalVisible(false);
-      }, 950);
-      return () => window.clearTimeout(timer);
+    if (prevKeyRef.current === bannerKey) {
+      return undefined;
     }
-    return undefined;
-  }, [scene.id, calmMode]);
+    const isInitial = prevKeyRef.current === null;
+    prevKeyRef.current = bannerKey;
+    if (calmMode) {
+      setLocalVisible(false);
+      return undefined;
+    }
+    setLocalVisible(true);
+    const timer = window.setTimeout(() => {
+      setLocalVisible(false);
+    }, isInitial ? 750 : 950);
+    return () => window.clearTimeout(timer);
+  }, [bannerKey, calmMode]);
 
-  const visible = isTransitioning || Boolean(banner) || localVisible;
+  const visible = isTransitioning || localVisible;
   const chapterText =
     banner?.chapterLabel ?? scene.chapterLabel ?? `第 ${scene.chapter} 章`;
   const titleText = banner?.sceneTitle ?? scene.title;
