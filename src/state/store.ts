@@ -351,6 +351,7 @@ export function createGameStore(
         ephemeral: {
           ...state.ephemeral,
           systemNotice: null,
+          toastMessage: null,
         },
       }));
     },

@@ -76,6 +76,18 @@ export function DiscoShell() {
     );
   }, [scene.id, scene.ambience, run.presentation.ambienceId]);
 
+  // Toast / System Notice 自动淡出（无条件重建定时器，100% 兼容 React 18 StrictMode）
+  const activeNoticeText = ephemeral.systemNotice ?? ephemeral.toastMessage;
+  useEffect(() => {
+    if (!activeNoticeText) {
+      return undefined;
+    }
+    const timer = window.setTimeout(() => {
+      clearSystemNotice();
+    }, 1400);
+    return () => window.clearTimeout(timer);
+  }, [activeNoticeText, clearSystemNotice]);
+
   const handleSelectHotspot = useCallback(
     (hs: HotspotDef) => {
       setKeyboardFocusId(hs.id);

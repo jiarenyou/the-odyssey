@@ -201,6 +201,7 @@ class OdysseyAudioEngine {
       this.activeAmbience.stop(0.05);
       this.activeAmbience = null;
     }
+    this.currentAmbienceId = null;
     for (const unsub of this.unsubscribers) {
       unsub();
     }
