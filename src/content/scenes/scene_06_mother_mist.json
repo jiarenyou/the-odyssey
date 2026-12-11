@@ -1,0 +1,97 @@
+{
+  "id": "scene_06_mother_mist",
+  "chapter": 3,
+  "chapterLabel": "第三章 · 冥河尽头",
+  "title": "亡母冷雾岸",
+  "subtitle": "铅灰水面浮着细碎薄冰，白发母亲抱着一件没织完的暗红毛衣站在水雾中，盲眼先知在礁石边拄杖等候。",
+  "image": "images/scenes/scene_06_mother_mist.webp",
+  "ambience": "amb_underworld_wind",
+  "particlePreset": "cold_mist",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch3_mother_entry",
+  "hotspots": [
+    {
+      "id": "hs_mist_mother",
+      "kind": "talk",
+      "label": "怀抱旧毛衣的白发母亲",
+      "subtitle": "安提克勒亚微微偏头望向你，灰白雾气正从她单薄的肩骨间缓缓穿过",
+      "polygon": "605,215 975,215 1010,540 975,865 610,870 575,540",
+      "labelAnchor": {
+        "x": 790,
+        "y": 190
+      },
+      "focusCamera": {
+        "x": 0.42,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch3_mother_hs_mother",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_mist_mother_listen",
+        "chk_mist_mother_grasp"
+      ]
+    },
+    {
+      "id": "hs_mist_tiresias",
+      "kind": "talk",
+      "label": "盲眼先知 · 特瑞西阿斯",
+      "subtitle": "枯槁老者立在黑礁石上，双手压着一根泛出暗哑微光的黄金路引木杖",
+      "polygon": "1315,195 1745,195 1780,535 1745,875 1320,875 1290,535",
+      "labelAnchor": {
+        "x": 1530,
+        "y": 170
+      },
+      "focusCamera": {
+        "x": 0.79,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch3_mother_hs_tiresias",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_mist_tiresias_oracle"
+      ]
+    },
+    {
+      "id": "hs_mist_reeds",
+      "kind": "inspect",
+      "label": "结霜芦苇与冥河浮冰",
+      "subtitle": "岸边僵硬的灰白芦苇挂满细霜，黑水里飘着薄如旧羊皮纸的冰片",
+      "polygon": "125,685 550,680 585,860 555,1035 125,1035 95,860",
+      "labelAnchor": {
+        "x": 340,
+        "y": 660
+      },
+      "focusCamera": {
+        "x": 0.19,
+        "y": 0.82,
+        "zoom": 1.35
+      },
+      "inkKnot": "ch3_mother_hs_reeds",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_mist_ship",
+      "kind": "travel",
+      "label": "远景等待返航的黑船灯火",
+      "subtitle": "浓雾外一豆摇曳的松脂暖黄火光，那是还在替你守着缆绳的活人们",
+      "polygon": "135,175 490,175 515,330 490,485 135,485 110,330",
+      "labelAnchor": {
+        "x": 310,
+        "y": 150
+      },
+      "focusCamera": {
+        "x": 0.18,
+        "y": 0.32,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch3_mother_hs_ship",
+      "conditionVar": null
+    }
+  ]
+}

@@ -66,5 +66,56 @@
     },
     "effectSummary": "研究期：诡辩 -1｜定型后：血勇 +1，内陆海 +2；直面内心失控的暗潮。",
     "chapter": 1
+  },
+  {
+    "id": "th_warm_nest",
+    "name": "温柔乡的余温",
+    "englishName": "Afterglow of the Warm Nest",
+    "problemText": "你在艾艾亚岛的软榻上多睡了几个不知今夕的黄昏。壁炉暖得像永不熄灭的夏夜，蜂蜜酒顺着喉咙滑下去，连特洛伊的烟灰和伊塔卡的冷礁都跟着一起化开了。直到船锚长满藤壶、少年摔死在泥瓦檐下，你才发觉最致命的刀从来不是铁打的，而是温水。",
+    "solutionText": "别急着痛骂那段懒散的日子——你之所以差点沉进去，是因为这具破损的肉身真的累到骨缝里了。承认自己贪恋过一口热汤和一夜安眠，并不丢人；记牢那份甜得发腻的代价，往后再听见海上的软语歌声，你才分得清什么是归宿，什么是陷阱。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "electrochem": 1,
+      "empathy": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：食髓 +1，共情 +1；诚实直面肉身倦意与温水代价。",
+    "chapter": 2
+  },
+  {
+    "id": "th_half_sweater",
+    "name": "半截旧毛衣",
+    "englishName": "Half-Knitted Wool",
+    "problemText": "在冥河冷雾里，你终于没有再去死命抓她的衣袖。你站在原地，听她絮叨完那件领口拆了三次的暗红毛衣，听她说老父亲如今只肯睡在葡萄园的落叶堆里。等她退进灰雾时，你胸口像被人掏空了一块，却奇异地没有碎掉。",
+    "solutionText": "活人总以为抓得越紧越算爱，其实有些告别只能摊开空手去接。母亲没有等到你凯旋，但她留下的不是责骂，而是领口一圈怕扎着你的细软线头。把那半截没织完的暖意揣进胸口——剩下的路，你得带着它走回伊塔卡。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "halflife": -1
+    },
+    "internalizedModifiers": {
+      "empathy": 2,
+      "endurance": 1
+    },
+    "effectSummary": "研究期：血勇 -1｜定型后：共情 +2，忍耐 +1；以温柔松手承接无法挽回的别离。",
+    "chapter": 3
+  },
+  {
+    "id": "th_ungraspable_ash",
+    "name": "抓不住的灰",
+    "englishName": "Ungraspable Ash",
+    "problemText": "你扑空了三次，还是不信邪地伸出了第四次手。指尖穿过她单薄的肩头，母亲整个人像被冥风吹散的灶灰一样在你掌心炸裂成片。你的指甲缝里只剩下一点潮冷的灰白，连半缕羊毛的温度都没留住。",
+    "solutionText": "死人国不认你的眼泪，也不认伊塔卡之王的敕令。那一把抓空的冷灰彻底敲碎了你最后的侥幸：错过的十年就是十年，熄掉的灶火再也拨不燃。既然亡者留不住，就把眼睛擦干，盯紧海面上还喘着气的活人吧。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "empathy": -1
+    },
+    "internalizedModifiers": {
+      "inland": 2,
+      "logic": 1
+    },
+    "effectSummary": "研究期：共情 -1｜定型后：内陆海 +2，洞察 +1；在失去的冷灰中淬炼清醒视线。",
+    "chapter": 3
   }
 ]

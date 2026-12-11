@@ -1,0 +1,114 @@
+{
+  "id": "scene_05_underworld_pit",
+  "chapter": 3,
+  "chapterLabel": "第三章 · 冥河尽头",
+  "title": "冥河祭血坑",
+  "subtitle": "苍白冷雾封死天际，焦黑冻土中央唯有一方猩红祭血坑，无数无声亡魂正贴着剑锋外围聚拢。",
+  "image": "images/scenes/scene_05_underworld_pit.webp",
+  "ambience": "amb_underworld_wind",
+  "particlePreset": "cold_mist",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch3_pit_entry",
+  "hotspots": [
+    {
+      "id": "hs_pit_trench",
+      "kind": "inspect",
+      "label": "猩红祭血坑与青铜剑",
+      "subtitle": "长一肘的冻土浅坑注满温热黑羊血，你的青铜剑横架坑沿，将饥渴群魂拦在三步之外",
+      "polygon": "660,675 1275,670 1320,845 1265,1025 665,1025 620,850",
+      "labelAnchor": {
+        "x": 965,
+        "y": 645
+      },
+      "focusCamera": {
+        "x": 0.5,
+        "y": 0.8,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch3_pit_hs_trench",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_pit_achilles",
+      "kind": "talk",
+      "label": "英雄亡魂 · 阿喀琉斯",
+      "subtitle": "半透明的宽阔甲胄渗出冷灰，那双曾令特洛伊发抖的手正虚虚垂向血坑",
+      "polygon": "315,215 655,220 685,480 655,735 320,740 285,470",
+      "labelAnchor": {
+        "x": 490,
+        "y": 190
+      },
+      "focusCamera": {
+        "x": 0.26,
+        "y": 0.46,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch3_pit_hs_achilles",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_pit_achilles_reply"
+      ]
+    },
+    {
+      "id": "hs_pit_shade",
+      "kind": "talk",
+      "label": "血坑侧畔的故人亡魂",
+      "subtitle": "一抹尚未彻底冷透的熟悉身影在灰雾里焦灼徘徊，嘴唇无声地翕动着你的名字",
+      "polygon": "1165,245 1525,245 1555,505 1530,765 1175,770 1140,505",
+      "labelAnchor": {
+        "x": 1350,
+        "y": 220
+      },
+      "focusCamera": {
+        "x": 0.7,
+        "y": 0.48,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch3_pit_hs_shade",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_pit_shade_steady"
+      ]
+    },
+    {
+      "id": "hs_pit_offering",
+      "kind": "inspect",
+      "label": "黑羊祭碗与灰烬",
+      "subtitle": "盛过蜜奶、清酒与大麦粉的陶碗旁，散着一把驱动生者神智的干苦草祭香",
+      "polygon": "115,735 455,730 495,885 460,1035 120,1035 90,880",
+      "labelAnchor": {
+        "x": 290,
+        "y": 710
+      },
+      "focusCamera": {
+        "x": 0.16,
+        "y": 0.84,
+        "zoom": 1.35
+      },
+      "inkKnot": "ch3_pit_hs_offering",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_pit_mist_path",
+      "kind": "travel",
+      "label": "通往亡母冷雾岸的惨白雾径",
+      "subtitle": "雾墙深处传来铅灰水流拍岸的回响，一道佝偻而熟悉的小巧剪影正静静伫立水边",
+      "polygon": "1515,135 1845,140 1875,355 1850,565 1525,565 1490,345",
+      "labelAnchor": {
+        "x": 1680,
+        "y": 115
+      },
+      "focusCamera": {
+        "x": 0.86,
+        "y": 0.34,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch3_pit_hs_mist_path",
+      "conditionVar": null
+    }
+  ]
+}
