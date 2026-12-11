@@ -53,5 +53,61 @@
       "empathy": 1
     },
     "grantsTag": "philon_vow"
+  },
+  {
+    "id": "item_moly_herb",
+    "name": "黑根白花草",
+    "englishName": "Moly Herb",
+    "slot": "keepsake",
+    "icon": "images/items/item_moly_herb.png",
+    "description": "从艾艾亚岛大理石墙缝里硬扯出的奇异草茎。根须乌黑如烧焦的铁丝，顶端却开着一朵牛奶般冰冷洁白的小花，掐断时渗出呛人的苦汁。",
+    "flavorText": "凡人单靠蛮力拔不净它的黑根。把它贴身收着，每当蜂蜜酒和软榻让你眼皮发沉时，那股钻鼻的清苦就会狠狠掐你一把。",
+    "skillModifiers": {
+      "inland": 1,
+      "logic": 1
+    },
+    "grantsTag": "moly_antidote"
+  },
+  {
+    "id": "item_golden_cup",
+    "name": "喀耳刻的蜜酒金杯",
+    "englishName": "Circe's Honeyed Chalice",
+    "slot": "hand",
+    "icon": "images/items/item_golden_cup.png",
+    "description": "艾艾亚女巫亲手斟满过的宽口金爵。杯壁錾着舒展的葡萄藤与盘卧狮群，哪怕倒空了，凑近唇边仍能嗅到普拉姆诺斯烈酒、白奶酪与金黄蜂蜜的余甜。",
+    "flavorText": "端着它的时候，全世界的风浪都矮了半截。可你的骨头也跟着一点点变软，软得快握不住粗糙的船桨。",
+    "skillModifiers": {
+      "electrochem": 2,
+      "endurance": -1
+    },
+    "grantsTag": "circe_chalice"
+  },
+  {
+    "id": "item_half_sweater",
+    "name": "织了一半的旧毛衣",
+    "englishName": "Half-Knitted Wool Tunic",
+    "slot": "cloak",
+    "icon": "images/items/item_half_sweater.png",
+    "description": "你在冥河冷雾岸边记住的那件暗红粗羊毛衣的残影与念想。领口拆了三次重织，只怕粗毛线扎疼儿子的后颈，右袖却永远停在了半截。",
+    "flavorText": "披上它压根挡不住王侯间的刀剑，也撑不起破城者的威风。但它让你的肩背终于记起，这副皮囊曾经也是一个母亲的孩子。",
+    "skillModifiers": {
+      "empathy": 2,
+      "authority": -1
+    },
+    "grantsTag": "mother_warmth"
+  },
+  {
+    "id": "item_golden_staff",
+    "name": "先知的黄金路引木杖",
+    "englishName": "Tiresias's Golden Staff",
+    "slot": "hand",
+    "icon": "images/items/item_golden_staff.png",
+    "description": "忒拜盲眼先知特瑞西阿斯在冥河尽头留下的手杖。枯老的橄榄木心外包着暗哑黄金，杖头冰凉，握在掌心时隐约有潮水拍击礁石的低频震颤。",
+    "flavorText": "它不会替你劈开塞壬的黑海，也不会替你省掉海峡的血债。它只是冷冷地戳在甲板上提醒你：前方每一步都是明码标价。",
+    "skillModifiers": {
+      "inland": 1,
+      "logic": 1
+    },
+    "grantsTag": "tiresias_oracle"
   }
 ]

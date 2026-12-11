@@ -1,0 +1,115 @@
+{
+  "id": "scene_04_circe_banquet",
+  "chapter": 2,
+  "chapterLabel": "第二章 · 艾艾亚岛",
+  "title": "黄金晚宴长厅",
+  "subtitle": "蜜糖琥珀柔光漫过长桌与厚羊毛软榻，壁炉噼啪作响，窗外黑船的铁锚却正悄悄生满藤壶。",
+  "image": "images/scenes/scene_04_circe_banquet.webp",
+  "ambience": "amb_circe_hearth",
+  "particlePreset": "dust_motes",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch2_banquet_entry",
+  "hotspots": [
+    {
+      "id": "hs_banquet_table",
+      "kind": "inspect",
+      "label": "蜜酒黄金长桌与软榻",
+      "subtitle": "烤羊腿、无花果与滚烫蜂蜜酒永不枯竭，羊毛软榻陷下去便不想起身",
+      "polygon": "725,560 1265,555 1310,765 1275,965 715,970 685,755",
+      "labelAnchor": {
+        "x": 995,
+        "y": 535
+      },
+      "focusCamera": {
+        "x": 0.52,
+        "y": 0.72,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch2_banquet_hs_table",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_banquet_circe",
+      "kind": "talk",
+      "label": "长厅中左抚琴的喀耳刻",
+      "subtitle": "垂眼拨动镀金竖琴，笑意像温热琥珀缓缓流过你的肩头",
+      "polygon": "395,280 695,285 725,565 700,855 400,860 365,575",
+      "labelAnchor": {
+        "x": 545,
+        "y": 255
+      },
+      "focusCamera": {
+        "x": 0.3,
+        "y": 0.52,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch2_banquet_hs_circe",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_banquet_suitors_intel"
+      ]
+    },
+    {
+      "id": "hs_banquet_hearth",
+      "kind": "inspect",
+      "label": "催眠甜香火盆",
+      "subtitle": "紫红炭火吐出松脂、月桂与某种令眼皮发沉的微苦甜烟",
+      "polygon": "1365,445 1745,450 1785,695 1750,945 1370,945 1340,685",
+      "labelAnchor": {
+        "x": 1560,
+        "y": 420
+      },
+      "focusCamera": {
+        "x": 0.81,
+        "y": 0.66,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch2_banquet_hs_hearth",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_banquet_elpenor",
+      "kind": "talk",
+      "label": "露台屋檐醉酒的埃尔佩诺尔",
+      "subtitle": "抱着大陶罐歪斜靠在露台低矮檐口，在暖风里哼着走调的故乡小曲",
+      "polygon": "1340,85 1780,90 1810,250 1785,395 1350,395 1320,235",
+      "labelAnchor": {
+        "x": 1560,
+        "y": 70
+      },
+      "focusCamera": {
+        "x": 0.81,
+        "y": 0.24,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch2_banquet_hs_elpenor",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_banquet_anchor",
+      "kind": "travel",
+      "label": "窗外生藤壶的黑船铁锚",
+      "subtitle": "浅湾里停泊的黑船正被寂静海潮一点点锈住，那是唯一通往伊塔卡与冥海的方向",
+      "polygon": "95,165 375,165 405,395 380,625 100,625 75,385",
+      "labelAnchor": {
+        "x": 240,
+        "y": 145
+      },
+      "focusCamera": {
+        "x": 0.14,
+        "y": 0.38,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch2_banquet_hs_anchor",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_banquet_weigh_anchor",
+        "chk_banquet_break_spell"
+      ]
+    }
+  ]
+}

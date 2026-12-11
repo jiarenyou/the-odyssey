@@ -279,5 +279,443 @@
     ],
     "xpOnSuccess": 25,
     "xpOnFail": 20
+  },
+  {
+    "id": "chk_circe_cup_see_through",
+    "kind": "white",
+    "skill": "logic",
+    "secondarySkill": "rhetoric",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "盯住金杯里反常的蜜泡与她指尖药粉，当场戳穿魔药",
+    "modifiers": [
+      {
+        "id": "mod_circe_cup_ring",
+        "label": "调查过肥猪脚踝上的特洛伊青铜脚环",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_pig_bronze_ring"
+      },
+      {
+        "id": "mod_circe_cup_moly",
+        "label": "拔取并嗅辨过黑根白花草的解毒苦香",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_moly_antidote"
+      },
+      {
+        "id": "mod_circe_cup_crew",
+        "label": "听取过菲隆与卡斯托对失踪先遣队的复盘",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_courtyard_crew_warn"
+      },
+      {
+        "id": "mod_circe_cup_herb_inv",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_circe_cup_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_circe_oath_blade",
+    "kind": "red",
+    "skill": "authority",
+    "secondarySkill": "halflife",
+    "tier": "medium",
+    "dc": 10,
+    "title": "寒光抵喉，逼喀耳刻以诸神之名起誓归还船员人形",
+    "modifiers": [
+      {
+        "id": "mod_circe_oath_pigs",
+        "label": "亲眼认出猪圈里的特洛伊老兵",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pig_bronze_ring"
+      },
+      {
+        "id": "mod_circe_oath_moly",
+        "label": "口含黑根白花草压住了魔药甜毒",
+        "delta": 2,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_circe_oath_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_circe_oath_curse",
+        "label": "已内在化：《破城者的诅咒》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_city_breaker_curse"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 15
+  },
+  {
+    "id": "chk_banquet_suitors_intel",
+    "kind": "white",
+    "skill": "rhetoric",
+    "secondarySkill": "logic",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "借敬酒话锋套出喀耳刻隐瞒的伊塔卡宫殿近况",
+    "modifiers": [
+      {
+        "id": "mod_suitors_hearth",
+        "label": "识破火盆甜烟里掺着的紫杉迷粉",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_hearth_smoke"
+      },
+      {
+        "id": "mod_suitors_circe",
+        "label": "察觉女神绵长岁月里的孤寂",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_circe_loneliness"
+      },
+      {
+        "id": "mod_suitors_moly",
+        "label": "随身佩戴：黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_suitors_cup_pen",
+        "label": "持握：喀耳刻的蜜酒金杯（酒气松懈）",
+        "delta": -1,
+        "source": "item",
+        "requiresEquippedItem": "item_golden_cup"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_banquet_weigh_anchor",
+    "kind": "white",
+    "skill": "authority",
+    "secondarySkill": "empathy",
+    "tier": "medium",
+    "dc": 10,
+    "title": "压住恋栈温床的船员，立下起锚拔寨的军令",
+    "modifiers": [
+      {
+        "id": "mod_anchor_barnacles",
+        "label": "指给众人看铁锚上疯长的藤壶与锈斑",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_barnacles"
+      },
+      {
+        "id": "mod_anchor_elpenor",
+        "label": "见过露台屋檐上醉醺醺的埃尔佩诺尔",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_banquet_elpenor_roof"
+      },
+      {
+        "id": "mod_anchor_oar",
+        "label": "持握：血泡旧船桨",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_blistered_oar"
+      },
+      {
+        "id": "mod_anchor_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_anchor_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_banquet_break_spell",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "inland",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "咬破舌尖，在蜜酒温水淹过脖颈前硬生生砍断缆绳",
+    "modifiers": [
+      {
+        "id": "mod_break_barnacles",
+        "label": "铁锚藤壶刺醒了被温水泡麻的神经",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_barnacles"
+      },
+      {
+        "id": "mod_break_hearth",
+        "label": "认清火盆甜香不过是温柔的慢性毒药",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_banquet_hearth_smoke"
+      },
+      {
+        "id": "mod_break_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 2,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_break_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_break_cup_pen",
+        "label": "持握：喀耳刻的蜜酒金杯（余温牵绊）",
+        "delta": -1,
+        "source": "item",
+        "requiresEquippedItem": "item_golden_cup"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_pit_achilles_reply",
+    "kind": "red",
+    "skill": "authority",
+    "secondarySkill": "inland",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "迎着阿喀琉斯冰冷的嘲讽，直面自己胸口的英雄执念",
+    "modifiers": [
+      {
+        "id": "mod_achilles_trench",
+        "label": "在祭血坑前守住了生者与死者的界线",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_blood_trench"
+      },
+      {
+        "id": "mod_achilles_offering",
+        "label": "按古老仪轨献上了黑羊与大麦",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_black_sheep"
+      },
+      {
+        "id": "mod_achilles_curse",
+        "label": "已内在化：《破城者的诅咒》",
+        "delta": 2,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_city_breaker_curse"
+      },
+      {
+        "id": "mod_achilles_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      },
+      {
+        "id": "mod_achilles_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_pit_shade_steady",
+    "kind": "white",
+    "skill": "empathy",
+    "secondarySkill": "endurance",
+    "tier": "medium",
+    "dc": 10,
+    "title": "顶住冥河透骨寒意，接下故人亡魂血淋淋的嘱托",
+    "modifiers": [
+      {
+        "id": "mod_shade_trench",
+        "label": "稳住剑锋，未让死雾淹过脚踝",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_blood_trench"
+      },
+      {
+        "id": "mod_shade_offering",
+        "label": "带着黑羊祭碗旁的苦草祭香",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_black_sheep"
+      },
+      {
+        "id": "mod_shade_moly",
+        "label": "随身携带黑根白花草（苦味护心）",
+        "delta": 2,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_shade_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_mist_mother_listen",
+    "kind": "white",
+    "skill": "empathy",
+    "secondarySkill": "inland",
+    "tier": "medium",
+    "dc": 10,
+    "title": "按住急于伸出的双臂，静下呼吸听清她在冷雾里的轻声絮语",
+    "modifiers": [
+      {
+        "id": "mod_mother_reeds",
+        "label": "从结霜芦苇与浮冰读懂死雾留不住体温",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_mist_frost_reeds"
+      },
+      {
+        "id": "mod_mother_sweater",
+        "label": "认出她怀中那件织了一半的暗红旧毛衣",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_mist_sweater_stitch"
+      },
+      {
+        "id": "mod_mother_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_mother_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_mother_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_mist_mother_grasp",
+    "kind": "red",
+    "skill": "halflife",
+    "secondarySkill": "endurance",
+    "tier": "formidable",
+    "dc": 14,
+    "title": "不顾一切最后一次扑上去，死命抓向她的衣角！",
+    "modifiers": [
+      {
+        "id": "mod_grasp_reeds",
+        "label": "哪怕见过冥河浮冰，十指仍不肯信命",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_mist_frost_reeds"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_mist_tiresias_oracle",
+    "kind": "white",
+    "skill": "inland",
+    "secondarySkill": "logic",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "凝视盲眼先知背后的暗涌，记住归途与内陆船桨的神谕",
+    "modifiers": [
+      {
+        "id": "mod_oracle_trench",
+        "label": "见过血坑前亡魂聚散的古老规矩",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_blood_trench"
+      },
+      {
+        "id": "mod_oracle_reeds",
+        "label": "感受过冥河冷流渗过靴底的节律",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_mist_frost_reeds"
+      },
+      {
+        "id": "mod_oracle_suitors",
+        "label": "已从喀耳刻口中探得伊塔卡求婚者暗流",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_suitors_intel"
+      },
+      {
+        "id": "mod_oracle_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_oracle_sweater",
+        "label": "已内在化：《半截旧毛衣》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_half_sweater"
+      },
+      {
+        "id": "mod_oracle_ash",
+        "label": "已内在化：《抓不住的灰》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_ungraspable_ash"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
   }
 ]
