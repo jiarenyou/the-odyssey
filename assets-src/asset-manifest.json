@@ -2,6 +2,10 @@
   "schema_version": 1,
   "art_direction_brief": "assets-src/art-direction-brief.md",
   "contact_sheet": "assets-src/previews/m1-sheet.png",
+  "contact_sheets": [
+    "assets-src/previews/m1-sheet.png",
+    "assets-src/previews/m2-sheet.png"
+  ],
   "assets": [
     {
       "id": "scene_01_cyclops_cave",
@@ -661,6 +665,435 @@
         "in_engine_reviewed": false,
         "technical_checks_passed": true,
         "approved_by": "Track A Art Worker (2026-12-10)"
+      }
+    },
+    {
+      "id": "scene_03_circe_courtyard",
+      "role": "M2 Ch2 Act 1 main scene — Circe's Marble Courtyard & Pig Pen",
+      "path": "public/images/scenes/scene_03_circe_courtyard.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 419066,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "honey-amber-chiaroscuro", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow/OpenCV Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch2 Circe marble colonnade courtyard matching Seed-1 with 5 separated hotspots (barefoot Circe with golden chalice on steps, 3 pigs in stone pen with front pig wearing bronze Trojan anklet, Moly black-root white flower in lower-left flagstone crack, wary sailors Philon & one-armed Castor in right shadow, glowing warm banquet archway at rear)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "scene_04_circe_banquet",
+      "role": "M2 Ch2 Act 2 main scene — Circe's Golden Banquet Hall",
+      "path": "public/images/scenes/scene_04_circe_banquet.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 432552,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "honey-amber-chiaroscuro", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow/OpenCV Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch2 honey-amber golden banquet hall matching Seed-1 with 5 separated hotspots (central velvet banquet table & roast feast, reclining Circe plucking golden lyre center-left, crackling bronze incense brazier right, drunken Elpenor swaying on upper-right terrace balustrade, far-left arched window showing black ship & barnacle-encrusted iron anchor)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "scene_05_underworld_pit",
+      "role": "M2 Ch3 Act 1 main scene — Underworld Blood Pit",
+      "path": "public/images/scenes/scene_05_underworld_pit.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 419376,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "cold-mist-selective-crimson", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow/OpenCV Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 pale lead-grey cold mist Underworld blood pit matching Seed-1 with selective scarlet contrast and 5 separated hotspots (foreground scorched-earth scarlet blood pit & bronze sword, spectral armored Achilles reaching center-left, shrouded solitary conditional shade center-right, lower-left sacrificial black ram & clay bowl, upper-right pale fog shore path)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "scene_06_mother_mist",
+      "role": "M2 Ch3 Act 2 main scene — Misty Shore of the Dead Mother",
+      "path": "public/images/scenes/scene_06_mother_mist.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 438228,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "lead-grey-stygian-mist", "4-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow/OpenCV Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 Stygian lead-grey misty shore matching Seed-1 with 4 separated hotspots (center-left translucent silver-haired mother Antikleia cradling dark-crimson half-knitted sweater, right riverbank blind prophet Tiresias leaning on golden twin-serpent staff, lower-left frosted Stygian reeds & drifting ice, far-left waiting black ship with tiny amber prow lantern)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "npc_circe",
+      "role": "M2 NPC portrait — Sorceress Circe",
+      "path": "public/images/portraits/npc_circe.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 100168,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch2 Sorceress Circe 3:4 chest-up impasto oil portrait matching Seed-3 with honey-amber 45-degree chiaroscuro, enigmatic smiling eyes, plum-violet & gold shawl, holding gleaming golden honey-wine chalice"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "npc_achilles",
+      "role": "M2 NPC portrait — Shade of Achilles",
+      "path": "public/images/portraits/npc_achilles.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 94030,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 Shade of Achilles 3:4 chest-up impasto oil portrait matching Seed-3 in cold ghostly slate-blue and ash-pale mist brushwork, hollow-cheeked battle-weary hero longing for living sunlight, corroded bronze pauldron"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "npc_agamemnon",
+      "role": "M2 NPC portrait — Shade of King Agamemnon",
+      "path": "public/images/portraits/npc_agamemnon.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 100266,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 Shade of Agamemnon 3:4 chest-up impasto oil portrait matching Seed-3 with cracked crooked Mycenaean gold death crown, tattered crimson-ash royal cloak, and jagged crimson impasto chest wound"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "npc_antikleia",
+      "role": "M2 NPC portrait — Mother Antikleia",
+      "path": "public/images/portraits/npc_antikleia.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 95496,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 Mother Antikleia 3:4 chest-up impasto oil portrait matching Seed-3 with windswept silver hair, gentle deeply wrinkled sorrowful pale face, luminous pearl-mist brushstrokes, and frail hands cradling a dark-crimson knitted wool sweater"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "npc_tiresias",
+      "role": "M2 NPC portrait — Blind Prophet Tiresias",
+      "path": "public/images/portraits/npc_tiresias.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 94968,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 Blind Prophet Tiresias 3:4 chest-up impasto oil portrait matching Seed-3 with milky-white pupil-less blind eyes, gaunt furrowed ascetic face, long gnarled white beard, and bony hand gripping dark walnut & gilded twin-serpent staff head"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "item_moly_herb",
+      "role": "M2 equippable item icon — Moly Black-Root White-Flower Herb",
+      "path": "public/images/items/item_moly_herb.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 13005,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-scene-alpha-composite",
+        "url_or_tool": "Python OpenCV GrabCut extraction of Moly white blossoms & olive foliage from scene_03_circe_courtyard master fused with coiled charcoal-black roots textured from scene_05_underworld_pit impasto + edge color-bleed de-fringe RGBA matte",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (derived from M2 AI-generated impasto oil masters)",
+        "attribution": "Extracted and composited from M2 scene_03_circe_courtyard & scene_05_underworld_pit masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha cutout after image-gen API hit HTTP 429 quota window on final 3 items: real impasto white star blossoms & olive stem from scene_03_circe_courtyard lower-left combined with sculpted gnarled obsidian-black roots textured from scene_05 charred impasto; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "item_golden_cup",
+      "role": "M2 equippable item icon — Circe's Golden Honey-Wine Chalice",
+      "path": "public/images/items/item_golden_cup.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 12528,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy 3x supersampled Mycenaean kantharos chalice mapped with real hammered-gold goblet impasto from npc_circe master and glowing amber honey-wine impasto from scene_04_circe_banquet + edge color-bleed de-fringe alpha matte",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (derived from M2 AI-generated impasto oil masters)",
+        "attribution": "Crafted from M2 npc_circe & scene_04_circe_banquet gold impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha embossed Greek golden chalice after image-gen API hit HTTP 429 quota window on final 3 items: bowl textured directly from Circe's chalice in npc_circe with restored stem, pedestal, twin sweeping Greek handles, and amber honey-wine surface from scene_04_circe_banquet; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "item_half_sweater",
+      "role": "M2 equippable item icon — Mother's Half-Knitted Old Sweater",
+      "path": "public/images/items/item_half_sweater.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 14259,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy 3x supersampled half-knitted wool tunic textured with pure dark-crimson woven wool impasto from npc_antikleia & scene_04_circe_banquet, unbleached raw-linen shawl impasto from npc_antikleia, and warm olive-wood needle textured from scene_03_circe_courtyard + edge color-bleed de-fringe alpha matte",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (derived from M2 AI-generated impasto oil masters)",
+        "attribution": "Crafted from M2 npc_antikleia, scene_04_circe_banquet & scene_03_circe_courtyard impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha half-knitted dark-crimson & raw-linen old wool sweater with unfinished scalloped hem, coiled yarn tail, and threaded olive-wood bone needle after image-gen API hit HTTP 429 quota window on final 3 items; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "item_golden_staff",
+      "role": "M2 equippable item icon — Prophet Tiresias's Golden Twin-Serpent Staff",
+      "path": "public/images/items/item_golden_staff.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 23484,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master-chroma-key",
+        "url_or_tool": "Antigravity image-generator (standalone chroma-green impasto master) + Python OpenCV/Pillow/NumPy chroma-key alpha matte, green spill suppression & edge color-bleed de-fringe",
+        "creator": "Track A Art Worker (M2)",
+        "created_at": "2026-12-11",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch3 Prophet Tiresias gnarled dark walnut & tarnished antique gold twin-serpent staff head angled 42 degrees on flat #00FF00 chroma key, precision keyed to true 256x256 RGBA alpha; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-11)"
       }
     }
   ]
