@@ -248,7 +248,7 @@ export const DIFFICULTY_TIERS: Readonly<
 };
 
 // ============================================================================
-// M1 权威逻辑 ID 与生产美术资产路径映射（对齐 tech-architecture-v4.md §6）
+// M1 & M2 权威逻辑 ID 与生产美术资产路径映射（对齐 tech-architecture-v4.md §6）
 // ============================================================================
 
 export const M1_SCENE_IDS = {
@@ -259,10 +259,24 @@ export const M1_SCENE_IDS = {
 
 export type M1SceneId = (typeof M1_SCENE_IDS)[keyof typeof M1_SCENE_IDS];
 
-export const SCENE_IMAGE_PATHS: Readonly<Record<M1SceneId, string>> = {
+export const M2_SCENE_IDS = {
+  CIRCE_COURTYARD: 'scene_03_circe_courtyard',
+  CIRCE_BANQUET: 'scene_04_circe_banquet',
+  UNDERWORLD_PIT: 'scene_05_underworld_pit',
+  MOTHER_MIST: 'scene_06_mother_mist',
+} as const;
+
+export type M2SceneId = (typeof M2_SCENE_IDS)[keyof typeof M2_SCENE_IDS];
+export type KnownSceneId = M1SceneId | M2SceneId;
+
+export const SCENE_IMAGE_PATHS: Readonly<Record<KnownSceneId, string>> = {
   scene_00_trojan_horse: 'images/scenes/scene_00_trojan_horse.webp',
   scene_01_cyclops_cave: 'images/scenes/scene_01_cyclops_cave.webp',
   scene_02_cliff_deck: 'images/scenes/scene_02_cliff_deck.webp',
+  scene_03_circe_courtyard: 'images/scenes/scene_03_circe_courtyard.webp',
+  scene_04_circe_banquet: 'images/scenes/scene_04_circe_banquet.webp',
+  scene_05_underworld_pit: 'images/scenes/scene_05_underworld_pit.webp',
+  scene_06_mother_mist: 'images/scenes/scene_06_mother_mist.webp',
 };
 
 export const M1_PORTRAIT_IDS = {
@@ -276,12 +290,29 @@ export const M1_PORTRAIT_IDS = {
 export type M1PortraitId =
   (typeof M1_PORTRAIT_IDS)[keyof typeof M1_PORTRAIT_IDS];
 
-export const PORTRAIT_IMAGE_PATHS: Readonly<Record<M1PortraitId, string>> = {
+export const M2_PORTRAIT_IDS = {
+  CIRCE: 'circe',
+  ACHILLES: 'achilles',
+  AGAMEMNON: 'agamemnon',
+  ANTIKLEIA: 'antikleia',
+  TIRESIAS: 'tiresias',
+} as const;
+
+export type M2PortraitId =
+  (typeof M2_PORTRAIT_IDS)[keyof typeof M2_PORTRAIT_IDS];
+export type KnownPortraitId = M1PortraitId | M2PortraitId;
+
+export const PORTRAIT_IMAGE_PATHS: Readonly<Record<KnownPortraitId, string>> = {
   odysseus: 'images/portraits/portrait_odysseus_war.webp',
   philon: 'images/portraits/npc_philon.webp',
   castor: 'images/portraits/npc_castor.webp',
   elpenor: 'images/portraits/npc_elpenor.webp',
   polyphemus: 'images/portraits/npc_polyphemus.webp',
+  circe: 'images/portraits/npc_circe.webp',
+  achilles: 'images/portraits/npc_achilles.webp',
+  agamemnon: 'images/portraits/npc_agamemnon.webp',
+  antikleia: 'images/portraits/npc_antikleia.webp',
+  tiresias: 'images/portraits/npc_tiresias.webp',
 };
 
 export const M1_ITEM_IDS = {
@@ -293,11 +324,25 @@ export const M1_ITEM_IDS = {
 
 export type M1ItemId = (typeof M1_ITEM_IDS)[keyof typeof M1_ITEM_IDS];
 
-export const ITEM_IMAGE_PATHS: Readonly<Record<M1ItemId, string>> = {
+export const M2_ITEM_IDS = {
+  MOLY_HERB: 'item_moly_herb',
+  GOLDEN_CUP: 'item_golden_cup',
+  HALF_SWEATER: 'item_half_sweater',
+  GOLDEN_STAFF: 'item_golden_staff',
+} as const;
+
+export type M2ItemId = (typeof M2_ITEM_IDS)[keyof typeof M2_ITEM_IDS];
+export type KnownItemId = M1ItemId | M2ItemId;
+
+export const ITEM_IMAGE_PATHS: Readonly<Record<KnownItemId, string>> = {
   item_flat_shield: 'images/items/item_flat_shield.png',
   item_blistered_oar: 'images/items/item_blistered_oar.png',
   item_wineskin: 'images/items/item_wineskin.png',
   item_olive_ring: 'images/items/item_olive_ring.png',
+  item_moly_herb: 'images/items/item_moly_herb.png',
+  item_golden_cup: 'images/items/item_golden_cup.png',
+  item_half_sweater: 'images/items/item_half_sweater.png',
+  item_golden_staff: 'images/items/item_golden_staff.png',
 };
 
 export const M1_THOUGHT_IDS = {
@@ -308,6 +353,14 @@ export const M1_THOUGHT_IDS = {
 } as const;
 
 export type M1ThoughtId = (typeof M1_THOUGHT_IDS)[keyof typeof M1_THOUGHT_IDS];
+
+export const M2_THOUGHT_IDS = {
+  WARM_NEST: 'th_warm_nest',
+  HALF_SWEATER: 'th_half_sweater',
+  UNGRASPABLE_ASH: 'th_ungraspable_ash',
+} as const;
+
+export type M2ThoughtId = (typeof M2_THOUGHT_IDS)[keyof typeof M2_THOUGHT_IDS];
 
 export const M1_ARCHETYPE_IDS = {
   CITY_BREAKER: 'arch_city_breaker',

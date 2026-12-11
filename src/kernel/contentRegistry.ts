@@ -8,6 +8,9 @@ import {
   M1_ITEM_IDS,
   M1_SCENE_IDS,
   M1_THOUGHT_IDS,
+  M2_ITEM_IDS,
+  M2_SCENE_IDS,
+  M2_THOUGHT_IDS,
   SCENE_IMAGE_PATHS,
   SKILLS,
 } from '../config/constants';
@@ -104,6 +107,38 @@ export const DEFAULT_ITEMS: Readonly<Record<string, ItemDef>> = {
     description: '伊塔卡的旧木戒，边角早被海风与盐霜磨得发亮。',
     skillModifiers: { empathy: 1 },
   },
+  [M2_ITEM_IDS.MOLY_HERB]: {
+    id: M2_ITEM_IDS.MOLY_HERB,
+    name: '黑根白花草（莫吕）',
+    slot: 'worn',
+    icon: ITEM_IMAGE_PATHS.item_moly_herb,
+    description: '深黑如炭的根茎顶着乳白花瓣，入口极苦，能压住喀耳刻金杯中的迷药。',
+    skillModifiers: { logic: 1, endurance: 1 },
+  },
+  [M2_ITEM_IDS.GOLDEN_CUP]: {
+    id: M2_ITEM_IDS.GOLDEN_CUP,
+    name: '喀耳刻的金杯',
+    slot: 'hand',
+    icon: ITEM_IMAGE_PATHS.item_golden_cup,
+    description: '杯口残留着蜂蜜与药草的温热余香，握在手里令人不想再碰船桨。',
+    skillModifiers: { electrochem: 2, rhetoric: 1, empathy: -1 },
+  },
+  [M2_ITEM_IDS.HALF_SWEATER]: {
+    id: M2_ITEM_IDS.HALF_SWEATER,
+    name: '半截旧毛衣',
+    slot: 'cloak',
+    icon: ITEM_IMAGE_PATHS.item_half_sweater,
+    description: '冥雾里母亲怀中未织完的粗羊毛衫，针脚停在十年寒冬的某一夜。',
+    skillModifiers: { empathy: 1, inland: 1 },
+  },
+  [M2_ITEM_IDS.GOLDEN_STAFF]: {
+    id: M2_ITEM_IDS.GOLDEN_STAFF,
+    name: '盲眼先知的黄金拐杖',
+    slot: 'keepsake',
+    icon: ITEM_IMAGE_PATHS.item_golden_staff,
+    description: '特瑞西阿斯留在血坑边的暗金权杖，触手冰凉却映得出前路的暗礁。',
+    skillModifiers: { inland: 2, logic: 1 },
+  },
 };
 
 export const DEFAULT_THOUGHTS: Readonly<Record<string, ThoughtDef>> = {
@@ -143,6 +178,36 @@ export const DEFAULT_THOUGHTS: Readonly<Record<string, ThoughtDef>> = {
     researchModifiers: { logic: -1 },
     internalizedModifiers: { halflife: 1, inland: 1 },
   },
+  [M2_THOUGHT_IDS.WARM_NEST]: {
+    id: M2_THOUGHT_IDS.WARM_NEST,
+    name: '温柔乡的余温',
+    problemText: '壁炉的暖光、满格的体格与蜜酒香气让人几乎忘了铁锚正在窗外生满藤壶。',
+    solutionText: '你终于明白，最危险的陷阱从来不是刀剑，而是让你心甘情愿停下船桨的安逸。',
+    stepsRequired: DEFAULT_THOUGHT_STEPS,
+    researchModifiers: { logic: -1 },
+    internalizedModifiers: { electrochem: 1, endurance: 1 },
+    chapter: 2,
+  },
+  [M2_THOUGHT_IDS.HALF_SWEATER]: {
+    id: M2_THOUGHT_IDS.HALF_SWEATER,
+    name: '半截旧毛衣',
+    problemText: '你垂下双手，没有再伸向母亲的虚影，只是站着听完了她生前念叨的两件琐事。',
+    solutionText: '真正的告别不必把人拽回阳间；记着她未织完的袖口，就是带着她一同走完归途。',
+    stepsRequired: DEFAULT_THOUGHT_STEPS,
+    researchModifiers: { halflife: -1 },
+    internalizedModifiers: { empathy: 2, inland: 1 },
+    chapter: 3,
+  },
+  [M2_THOUGHT_IDS.UNGRASPABLE_ASH]: {
+    id: M2_THOUGHT_IDS.UNGRASPABLE_ASH,
+    name: '抓不住的灰',
+    problemText: '你第四次张开双臂去抓母亲的剪影，换来的只有漫天四散的苍白冷灰。',
+    solutionText: '有些错过连特洛伊的破城者也抢不回来。摊开空掌，才能腾出手握住剩下的桨。',
+    stepsRequired: DEFAULT_THOUGHT_STEPS,
+    researchModifiers: { empathy: -1 },
+    internalizedModifiers: { endurance: 1, inland: 2 },
+    chapter: 3,
+  },
 };
 
 export const DEFAULT_SCENES: Readonly<Record<string, SceneDef>> = {
@@ -176,6 +241,56 @@ export const DEFAULT_SCENES: Readonly<Record<string, SceneDef>> = {
     image: SCENE_IMAGE_PATHS.scene_02_cliff_deck,
     ambience: 'amb_storm_sea',
     particlePreset: 'sea_spray',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
+  },
+  [M2_SCENE_IDS.CIRCE_COURTYARD]: {
+    id: M2_SCENE_IDS.CIRCE_COURTYARD,
+    chapter: 2,
+    chapterLabel: '第 2 章 · 第一幕',
+    title: '喀耳刻庭院与猪圈',
+    subtitle: '温暖如春的大理石回廊，肥猪脚踝闪着青铜环，墙角生着黑根白花草。',
+    image: SCENE_IMAGE_PATHS.scene_03_circe_courtyard,
+    ambience: 'amb_circe_hearth',
+    particlePreset: 'dust_motes',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    entryKnot: 'ch2_courtyard_entry',
+    hotspots: [],
+  },
+  [M2_SCENE_IDS.CIRCE_BANQUET]: {
+    id: M2_SCENE_IDS.CIRCE_BANQUET,
+    chapter: 2,
+    chapterLabel: '第 2 章 · 第二幕',
+    title: '黄金晚宴长厅',
+    subtitle: '蜜糖琥珀柔光笼罩的宴厅与长榻，窗外生满藤壶的铁锚静静沉睡。',
+    image: SCENE_IMAGE_PATHS.scene_04_circe_banquet,
+    ambience: 'amb_circe_hearth',
+    particlePreset: 'dust_motes',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
+  },
+  [M2_SCENE_IDS.UNDERWORLD_PIT]: {
+    id: M2_SCENE_IDS.UNDERWORLD_PIT,
+    chapter: 3,
+    chapterLabel: '第 3 章 · 第一幕',
+    title: '冥河血坑',
+    subtitle: '苍白冷雾笼罩的焦黑冻土，与坑中唯一一抹猩红祭血。',
+    image: SCENE_IMAGE_PATHS.scene_05_underworld_pit,
+    ambience: 'amb_underworld_wind',
+    particlePreset: 'cold_mist',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    entryKnot: 'ch3_pit_entry',
+    hotspots: [],
+  },
+  [M2_SCENE_IDS.MOTHER_MIST]: {
+    id: M2_SCENE_IDS.MOTHER_MIST,
+    chapter: 3,
+    chapterLabel: '第 3 章 · 第二幕',
+    title: '亡母冷雾岸',
+    subtitle: '铅灰水面与孤零白发母亲剪影，怀中留着织了一半的旧毛衣。',
+    image: SCENE_IMAGE_PATHS.scene_06_mother_mist,
+    ambience: 'amb_underworld_wind',
+    particlePreset: 'cold_mist',
     defaultCamera: { ...DEFAULT_CAMERA },
     hotspots: [],
   },
@@ -334,17 +449,19 @@ export function buildContentBundleFromSources(params: {
     findModuleByBasename(contentModules, 'items.json'),
     ['items'],
   );
-  const items: Record<string, ItemDef> =
-    Object.keys(loadedItems).length > 0 ? loadedItems : { ...DEFAULT_ITEMS };
+  const items: Record<string, ItemDef> = {
+    ...DEFAULT_ITEMS,
+    ...loadedItems,
+  };
 
   const loadedThoughts = normalizeCollectionById<ThoughtDef>(
     findModuleByBasename(contentModules, 'thoughts.json'),
     ['thoughts'],
   );
-  const thoughts: Record<string, ThoughtDef> =
-    Object.keys(loadedThoughts).length > 0
-      ? loadedThoughts
-      : { ...DEFAULT_THOUGHTS };
+  const thoughts: Record<string, ThoughtDef> = {
+    ...DEFAULT_THOUGHTS,
+    ...loadedThoughts,
+  };
 
   const checks = normalizeCollectionById<ActiveCheckDef>(
     findModuleByBasename(contentModules, 'checks.json'),

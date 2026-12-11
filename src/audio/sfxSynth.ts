@@ -292,6 +292,74 @@ export function playProceduralSfx(
       return;
     }
 
+    case 'mist_dissipate': {
+      // 第 3 章亡母冷雾消散：轻柔冷雾叹息 + 银白高音渐逝
+      const noise = ctx.createBufferSource();
+      noise.buffer = createNoiseBuffer(ctx, 0.72, 'pink');
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(jitter(1450, 0.08), now);
+      bp.frequency.exponentialRampToValueAtTime(340, now + 0.68);
+      bp.Q.value = 1.8;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.0001, now);
+      ng.gain.linearRampToValueAtTime(0.14 * gainScale, now + 0.08);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+      noise.connect(bp);
+      bp.connect(ng);
+      ng.connect(dest);
+      noise.start(now);
+
+      const shimmer = ctx.createOscillator();
+      const sg = ctx.createGain();
+      shimmer.type = 'sine';
+      shimmer.frequency.setValueAtTime(jitter(659.25, 0.02), now);
+      shimmer.frequency.exponentialRampToValueAtTime(493.88, now + 0.65);
+      sg.gain.setValueAtTime(0.0001, now);
+      sg.gain.linearRampToValueAtTime(0.065 * gainScale, now + 0.06);
+      sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.68);
+      shimmer.connect(sg);
+      sg.connect(dest);
+      shimmer.start(now);
+      shimmer.stop(now + 0.72);
+      return;
+    }
+
+    case 'mist_shatter': {
+      // 第 3 章第 4 次抓取：亡母剪影冰裂崩解为苍白冷灰
+      const burst = ctx.createBufferSource();
+      burst.buffer = createNoiseBuffer(ctx, 0.58, 'white');
+      const hp = ctx.createBiquadFilter();
+      hp.type = 'bandpass';
+      hp.frequency.setValueAtTime(3100, now);
+      hp.frequency.exponentialRampToValueAtTime(420, now + 0.52);
+      hp.Q.value = 1.2;
+      const bg = ctx.createGain();
+      bg.gain.setValueAtTime(0.24 * gainScale, now);
+      bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+      burst.connect(hp);
+      hp.connect(bg);
+      bg.connect(dest);
+      burst.start(now);
+
+      [880, 739.99, 523.25].forEach((f, idx) => {
+        const t = now + idx * 0.035;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(jitter(f, 0.04), t);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.48, t + 0.42);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.08 * gainScale, t + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 0.48);
+      });
+      return;
+    }
+
     case 'hotspot_click':
     case 'ui_click':
     default: {
@@ -317,7 +385,7 @@ export interface ProceduralAmbienceHandle {
 }
 
 /**
- * 合成轻量循环环境音景（木马低鸣 / 洞穴火塘噼啪 / 暴风海浪白噪）。
+ * 合成轻量循环环境音景（木马低鸣 / 洞穴火塘 / 暴风海浪 / 喀耳刻暖炉泛音 / 冥河寒风）。
  */
 export function startProceduralAmbience(
   ctx: AudioContext,
@@ -333,25 +401,44 @@ export function startProceduralAmbience(
 
   const sources: AudioScheduledSourceNode[] = [];
   let crackleTimer: number | null = null;
+  let harmonicTimer: number | null = null;
 
   const isSea = ambienceId.includes('sea') || ambienceId.includes('storm');
-  const isFire = ambienceId.includes('fire') || ambienceId.includes('cave');
+  const isCirce = ambienceId.includes('circe') || ambienceId.includes('hearth');
+  const isUnderworld =
+    ambienceId.includes('underworld') ||
+    ambienceId.includes('mist') ||
+    ambienceId.includes('wind');
+  const isFire =
+    isCirce || ambienceId.includes('fire') || ambienceId.includes('cave');
 
   const baseNoise = ctx.createBufferSource();
-  baseNoise.buffer = createNoiseBuffer(ctx, 4.0, isSea ? 'pink' : 'brown');
+  baseNoise.buffer = createNoiseBuffer(
+    ctx,
+    4.0,
+    isSea || isUnderworld ? 'pink' : 'brown',
+  );
   baseNoise.loop = true;
 
   const filter = ctx.createBiquadFilter();
-  filter.type = isSea ? 'bandpass' : 'lowpass';
-  filter.frequency.value = isSea ? 420 : isFire ? 280 : 190;
-  filter.Q.value = isSea ? 0.85 : 0.7;
+  filter.type = isSea || isUnderworld ? 'bandpass' : 'lowpass';
+  filter.frequency.value = isSea
+    ? 420
+    : isUnderworld
+      ? 310
+      : isCirce
+        ? 250
+        : isFire
+          ? 280
+          : 190;
+  filter.Q.value = isUnderworld ? 1.85 : isSea ? 0.85 : 0.7;
 
-  // LFO 缓慢呼吸（海浪起伏 / 船舱木骨呼吸）
+  // LFO 缓慢呼吸（海浪起伏 / 冥河幽咽寒风 / 船舱木骨呼吸）
   const lfo = ctx.createOscillator();
   const lfoGain = ctx.createGain();
   lfo.type = 'sine';
-  lfo.frequency.value = isSea ? 0.16 : 0.09;
-  lfoGain.gain.value = isSea ? 220 : 65;
+  lfo.frequency.value = isSea ? 0.16 : isUnderworld ? 0.11 : 0.09;
+  lfoGain.gain.value = isSea ? 220 : isUnderworld ? 145 : 65;
   lfo.connect(lfoGain);
   lfoGain.connect(filter.frequency);
 
@@ -362,27 +449,68 @@ export function startProceduralAmbience(
   lfo.start(now);
   sources.push(baseNoise, lfo);
 
-  // 火塘微粒噼啪（洞穴 / 木马）
+  // 冥河低频孤寂幽咽共鸣（amb_underworld_wind）
+  if (isUnderworld) {
+    const drone = ctx.createOscillator();
+    const droneFilter = ctx.createBiquadFilter();
+    const droneGain = ctx.createGain();
+    drone.type = 'sine';
+    drone.frequency.value = 82.41; // E2 冰冷空旷底音
+    droneFilter.type = 'lowpass';
+    droneFilter.frequency.value = 180;
+    droneGain.gain.value = 0.09;
+    drone.connect(droneFilter);
+    droneFilter.connect(droneGain);
+    droneGain.connect(masterGain);
+    drone.start(now);
+    sources.push(drone);
+  }
+
+  // 火塘微粒噼啪（洞穴 / 木马 / 喀耳刻暖炉）
   if (isFire || ambienceId.includes('horse')) {
     crackleTimer = window.setInterval(() => {
       if (ctx.state !== 'running') return;
-      if (Math.random() > 0.42) return;
+      if (Math.random() > (isCirce ? 0.34 : 0.42)) return;
       const t = ctx.currentTime;
       const pop = ctx.createBufferSource();
       pop.buffer = createNoiseBuffer(ctx, 0.025, 'white');
       const hp = ctx.createBiquadFilter();
       hp.type = 'bandpass';
-      hp.frequency.value = jitter(2400, 0.35);
-      hp.Q.value = 3.2;
+      hp.frequency.value = jitter(isCirce ? 1950 : 2400, 0.3);
+      hp.Q.value = 3.0;
       const pg = ctx.createGain();
       pg.gain.setValueAtTime(0.0001, t);
-      pg.gain.linearRampToValueAtTime(jitter(0.08, 0.4), t + 0.003);
+      pg.gain.linearRampToValueAtTime(jitter(isCirce ? 0.06 : 0.08, 0.35), t + 0.004);
       pg.gain.exponentialRampToValueAtTime(0.0001, t + 0.024);
       pop.connect(hp);
       hp.connect(pg);
       pg.connect(masterGain);
       pop.start(t);
-    }, 360);
+    }, isCirce ? 440 : 360);
+  }
+
+  // 喀耳刻温暖轻柔泛音（amb_circe_hearth：慵懒五度竖琴长音）
+  if (isCirce) {
+    const warmNotes = [220, 293.66, 329.63, 440];
+    let noteIndex = 0;
+    harmonicTimer = window.setInterval(() => {
+      if (ctx.state !== 'running') return;
+      const t = ctx.currentTime;
+      const freq = warmNotes[noteIndex % warmNotes.length];
+      noteIndex += 1;
+
+      const osc = ctx.createOscillator();
+      const hg = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(jitter(freq, 0.006), t);
+      hg.gain.setValueAtTime(0.0001, t);
+      hg.gain.linearRampToValueAtTime(0.055, t + 0.65);
+      hg.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+      osc.connect(hg);
+      hg.connect(masterGain);
+      osc.start(t);
+      osc.stop(t + 2.9);
+    }, 3200);
   }
 
   return {
@@ -390,6 +518,10 @@ export function startProceduralAmbience(
       if (crackleTimer !== null) {
         window.clearInterval(crackleTimer);
         crackleTimer = null;
+      }
+      if (harmonicTimer !== null) {
+        window.clearInterval(harmonicTimer);
+        harmonicTimer = null;
       }
       const t = ctx.currentTime;
       try {

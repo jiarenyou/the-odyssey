@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { sliderToBusGain } from '../../audio/AudioEngine';
 import { findBannedWords } from '../../config/banned-words';
-import { M1_ITEM_IDS, M1_SCENE_IDS, M1_THOUGHT_IDS } from '../../config/constants';
+import {
+  M1_ITEM_IDS,
+  M1_SCENE_IDS,
+  M1_THOUGHT_IDS,
+  M2_ITEM_IDS,
+  M2_SCENE_IDS,
+  M2_THOUGHT_IDS,
+} from '../../config/constants';
 import {
   DIE_PIP_POSITIONS,
   getDiceOutcomePresentation,
@@ -22,6 +29,7 @@ import {
   filterVisibleHotspots,
   resolveHotspotStatus,
 } from '../stage/HotspotOverlay';
+import { getMotherMistVisualState } from '../stage/MotherMistOverlay';
 
 describe('resolveAssetUrl (itch.io relative path hygiene)', () => {
   it('normalizes relative and leading-slash asset paths to ./ prefix', () => {
@@ -175,12 +183,82 @@ describe('Trauma shake, dice animator, audio gain & hotspot state helpers', () =
     run.storyFlags.unlocked_secret = true;
     expect(filterVisibleHotspots([hs], run.storyFlags)).toHaveLength(1);
 
+    // 支持 !conditionVar 取反过滤（如第 3 章 "!stayedLong" 对应阿伽门农 vs 埃尔佩诺尔）
+    const negatedHs: HotspotDef = {
+      ...hs,
+      id: 'hs_agamemnon',
+      conditionVar: '!stayedLong',
+    };
+    const positiveHs: HotspotDef = {
+      ...hs,
+      id: 'hs_elpenor_ghost',
+      conditionVar: 'stayedLong',
+    };
+    expect(
+      filterVisibleHotspots([negatedHs, positiveHs], {}).map((h) => h.id),
+    ).toEqual(['hs_agamemnon']);
+    expect(
+      filterVisibleHotspots([negatedHs, positiveHs], { stayedLong: false }).map(
+        (h) => h.id,
+      ),
+    ).toEqual(['hs_agamemnon']);
+    expect(
+      filterVisibleHotspots([negatedHs, positiveHs], { stayedLong: true }).map(
+        (h) => h.id,
+      ),
+    ).toEqual(['hs_elpenor_ghost']);
+
     expect(resolveHotspotStatus(hs, run)).toBe('unvisited');
     run.visitedHotspots.push('hs_test');
     expect(resolveHotspotStatus(hs, run)).toBe('visited');
 
     run.storyFlags.white_unlocked_chk_cave_outis = true;
     expect(resolveHotspotStatus(hs, run)).toBe('white_check_open');
+  });
+
+  it('maps M2 mother embrace stages (0..4) and registers M2 fallback scenes/items/thoughts cleanly', () => {
+    expect(getMotherMistVisualState(0)).toMatchObject({
+      stage: 0,
+      silhouetteOpacity: 0.85,
+      crackTier: 0,
+      isShattered: false,
+    });
+    expect(getMotherMistVisualState(1)).toMatchObject({
+      stage: 1,
+      silhouetteOpacity: 0.55,
+      crackTier: 1,
+      isShattered: false,
+    });
+    expect(getMotherMistVisualState(2)).toMatchObject({
+      stage: 2,
+      silhouetteOpacity: 0.25,
+      crackTier: 2,
+      isShattered: false,
+    });
+    expect(getMotherMistVisualState(3)).toMatchObject({
+      stage: 3,
+      silhouetteOpacity: 0.12,
+      crackTier: 3,
+      isShattered: false,
+    });
+    expect(getMotherMistVisualState(4)).toMatchObject({
+      stage: 4,
+      silhouetteOpacity: 0,
+      isShattered: true,
+    });
+
+    const catalog = buildUIContentCatalog({ contentFiles: {}, sceneFiles: {} });
+    expect(catalog.scenes[M2_SCENE_IDS.CIRCE_COURTYARD]).toBeDefined();
+    expect(catalog.scenes[M2_SCENE_IDS.CIRCE_BANQUET]).toBeDefined();
+    expect(catalog.scenes[M2_SCENE_IDS.UNDERWORLD_PIT]).toBeDefined();
+    expect(catalog.scenes[M2_SCENE_IDS.MOTHER_MIST]).toBeDefined();
+    expect(catalog.items[M2_ITEM_IDS.MOLY_HERB]).toBeDefined();
+    expect(catalog.items[M2_ITEM_IDS.GOLDEN_CUP]).toBeDefined();
+    expect(catalog.items[M2_ITEM_IDS.HALF_SWEATER]).toBeDefined();
+    expect(catalog.items[M2_ITEM_IDS.GOLDEN_STAFF]).toBeDefined();
+    expect(catalog.thoughts[M2_THOUGHT_IDS.WARM_NEST]).toBeDefined();
+    expect(catalog.thoughts[M2_THOUGHT_IDS.HALF_SWEATER]).toBeDefined();
+    expect(catalog.thoughts[M2_THOUGHT_IDS.UNGRASPABLE_ASH]).toBeDefined();
   });
 
   it('contains zero forbidden words across fallback UI content catalog', () => {

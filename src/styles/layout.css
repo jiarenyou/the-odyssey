@@ -73,14 +73,56 @@
   inset: 0;
   pointer-events: none;
   z-index: var(--z-stage-fx);
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(242, 184, 82, 0.18) 0%,
+      rgba(212, 134, 40, 0.38) 68%,
+      rgba(128, 64, 14, 0.62) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(235, 168, 68, 0.08) 0%,
+      rgba(182, 102, 24, 0.14) 100%
+    );
+  mix-blend-mode: soft-light;
+  transition: opacity 720ms ease;
+}
+
+.scene-stage-circe-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-stage-fx);
   background: radial-gradient(
     ellipse at 50% 45%,
-    rgba(229, 166, 64, 0.16),
-    rgba(196, 118, 32, 0.36) 75%,
-    rgba(122, 62, 12, 0.56) 100%
+    rgba(246, 198, 108, 0.08) 28%,
+    rgba(216, 140, 46, 0.22) 72%,
+    rgba(96, 46, 12, 0.44) 100%
   );
-  mix-blend-mode: soft-light;
-  transition: opacity 600ms ease;
+  transition: opacity 720ms ease;
+}
+
+/* 第 3 章冥界苍白冷雾边缘滤镜（保留血坑中央猩红对比） */
+.disco-underworld-mist-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-stage-fx);
+  background:
+    radial-gradient(
+      ellipse at 50% 56%,
+      rgba(148, 174, 188, 0.04) 22%,
+      rgba(122, 148, 164, 0.18) 64%,
+      rgba(24, 34, 44, 0.54) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(142, 166, 182, 0.16) 0%,
+      rgba(20, 28, 36, 0.02) 34%,
+      rgba(18, 26, 34, 0.24) 100%
+    );
+  transition: opacity 640ms ease;
 }
 
 /* 濒危抢救边缘心跳警示 */
@@ -134,6 +176,18 @@
   object-fit: fill;
   pointer-events: none;
   user-select: none;
+  filter:
+    sepia(calc(var(--circe-warmth, 0) * 0.34))
+    saturate(calc(1 + var(--circe-warmth, 0) * 0.28))
+    brightness(calc(1 + var(--circe-warmth, 0) * 0.06));
+  transition: filter 720ms ease;
+}
+
+.scene-stage-viewport--underworld .scene-stage-painting {
+  filter:
+    saturate(0.84)
+    contrast(1.04)
+    hue-rotate(-6deg);
 }
 
 .scene-stage-fallback-art {
@@ -207,6 +261,48 @@
   height: 100%;
   pointer-events: none;
   z-index: var(--z-particles);
+}
+
+/* 第 3 章亡母冷雾岸：三次扑空开裂消散 SVG 舞台层（介于微粒与热点之间） */
+.mother-mist-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.mother-mist-aura-group {
+  transform-origin: 770px 490px;
+  transition: opacity 650ms ease;
+  animation: odyssey-mist-aura 5.2s ease-in-out infinite;
+}
+
+.mother-mist-ripple-group {
+  transform-origin: 770px 490px;
+  animation: odyssey-mist-ripple 1.6s ease-out forwards;
+}
+
+.mother-mist-cracks {
+  filter: drop-shadow(0 0 8px rgba(214, 232, 250, 0.55));
+  transition: opacity 420ms ease;
+}
+
+.mother-mist-ash-drift circle {
+  animation: odyssey-ash-drift 4.2s ease-in-out infinite;
+}
+
+.mother-mist-ash-burst circle {
+  animation: odyssey-ash-scatter 1.9s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+
+.mother-mist-overlay--calm .mother-mist-aura-group,
+.mother-mist-overlay--calm .mother-mist-ripple-group,
+.mother-mist-overlay--calm .mother-mist-ash-drift circle,
+.mother-mist-overlay--calm .mother-mist-ash-burst circle {
+  animation: none;
 }
 
 /* SVG 1920x1080 零漂移热点层 */
@@ -394,6 +490,15 @@
 .objective-capsule--corrupted {
   border-left-color: #d8963a;
   background: linear-gradient(135deg, rgba(36, 26, 15, 0.9) 0%, rgba(22, 16, 11, 0.84) 100%);
+  transition: border-color 650ms ease, background 650ms ease, box-shadow 650ms ease;
+}
+
+.objective-capsule--corrupted-glow {
+  border-color: rgba(227, 168, 87, 0.52);
+  border-left-color: #ebb458;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.58),
+    0 0 22px rgba(216, 150, 58, 0.2);
 }
 
 .objective-meta-row {
@@ -435,6 +540,12 @@
 .objective-capsule--corrupted .objective-text {
   color: #f0cc8b;
   font-style: italic;
+  transition: color 650ms ease;
+}
+
+.objective-capsule--corrupted-glow .objective-text {
+  color: #f2cc84;
+  animation: odyssey-amber-breathe 4.4s ease-in-out infinite;
 }
 
 .stage-focus-return-btn {
@@ -2106,6 +2217,64 @@
 .skill-preview-fill {
   height: 100%;
   transition: width 180ms ease;
+}
+
+/* 标题屏古铜起始章节直达选择器（M2 试玩直通车） */
+.title-chapter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-ink);
+}
+
+.title-chapter-bar-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-read);
+  letter-spacing: 0.05em;
+}
+
+.title-chapter-segments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.title-chapter-seg {
+  padding: 7px 8px;
+  background: rgba(14, 15, 18, 0.84);
+  border: 1px solid var(--border-ink);
+  color: var(--ink-secondary);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.title-chapter-seg:hover {
+  border-color: var(--bronze-dim);
+  color: var(--ink-bright);
+  background: rgba(28, 25, 22, 0.92);
+}
+
+.title-chapter-seg--active {
+  border-color: var(--bronze-bright);
+  color: var(--ink-bright);
+  background: linear-gradient(
+    180deg,
+    rgba(64, 46, 26, 0.92) 0%,
+    rgba(28, 22, 16, 0.96) 100%
+  );
+  box-shadow: inset 0 0 12px rgba(227, 168, 87, 0.18);
+  font-weight: 600;
 }
 
 /* ----------------------------- 10. Toast 与系统提示 ----------------------------- */

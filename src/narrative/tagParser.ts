@@ -29,6 +29,10 @@ export interface ParsedLineTags {
   sceneId?: string;
   cameraTarget?: string;
   objectiveText?: string;
+  circeStage?: number;
+  corruptObjective?: string | null;
+  vitalRestoreAll: boolean;
+  motherEmbrace?: number;
   clues: string[];
   itemsGive: string[];
   itemsEquip: string[];
@@ -43,6 +47,7 @@ export interface ParsedLineTags {
   checkpointId?: string;
   detourId?: string;
   m1Complete: boolean;
+  m2Complete: boolean;
   endingId?: string;
   unknownTags: string[];
 }
@@ -69,6 +74,7 @@ export function parseFlagValue(raw: string): boolean | number | string {
 
 export function createEmptyParsedLineTags(): ParsedLineTags {
   return {
+    vitalRestoreAll: false,
     clues: [],
     itemsGive: [],
     itemsEquip: [],
@@ -80,6 +86,7 @@ export function createEmptyParsedLineTags(): ParsedLineTags {
     sfxIds: [],
     shakes: [],
     m1Complete: false,
+    m2Complete: false,
     unknownTags: [],
   };
 }
@@ -101,6 +108,16 @@ export function parseLineTags(
 
     if (tag === 'm1_complete') {
       result.m1Complete = true;
+      continue;
+    }
+
+    if (tag === 'm2_complete') {
+      result.m2Complete = true;
+      continue;
+    }
+
+    if (tag === 'corrupt_objective') {
+      result.corruptObjective = null;
       continue;
     }
 
@@ -152,6 +169,44 @@ export function parseLineTags(
       }
       case 'objective': {
         if (rest) result.objectiveText = rest;
+        break;
+      }
+      case 'circe_stage': {
+        const stage = Number(rest);
+        if (
+          rest.length > 0 &&
+          Number.isFinite(stage) &&
+          Number.isInteger(stage) &&
+          stage >= 0 &&
+          stage <= 5
+        ) {
+          result.circeStage = stage;
+        } else {
+          result.unknownTags.push(tag);
+        }
+        break;
+      }
+      case 'corrupt_objective': {
+        if (!rest || rest.toLowerCase() === 'clear') {
+          result.corruptObjective = null;
+        } else {
+          result.corruptObjective = rest;
+        }
+        break;
+      }
+      case 'mother_embrace': {
+        const count = Number(rest);
+        if (
+          rest.length > 0 &&
+          Number.isFinite(count) &&
+          Number.isInteger(count) &&
+          count >= 0 &&
+          count <= 4
+        ) {
+          result.motherEmbrace = count;
+        } else {
+          result.unknownTags.push(tag);
+        }
         break;
       }
       case 'clue': {
@@ -209,6 +264,10 @@ export function parseLineTags(
       }
       case 'vital': {
         const parts = rest.split(':').map((p) => p.trim());
+        if (parts[0] === 'restore' && parts[1] === 'all') {
+          result.vitalRestoreAll = true;
+          break;
+        }
         const [kindRaw, deltaRaw] = parts;
         const delta = Number(deltaRaw);
         if (
@@ -299,6 +358,10 @@ export function hasSideEffectTags(parsed: ParsedLineTags): boolean {
     parsed.sceneId ||
       parsed.cameraTarget ||
       parsed.objectiveText ||
+      parsed.circeStage !== undefined ||
+      parsed.corruptObjective !== undefined ||
+      parsed.vitalRestoreAll ||
+      parsed.motherEmbrace !== undefined ||
       parsed.clues.length > 0 ||
       parsed.itemsGive.length > 0 ||
       parsed.itemsEquip.length > 0 ||
@@ -313,6 +376,7 @@ export function hasSideEffectTags(parsed: ParsedLineTags): boolean {
       parsed.checkpointId ||
       parsed.detourId ||
       parsed.m1Complete ||
+      parsed.m2Complete ||
       parsed.endingId,
   );
 }

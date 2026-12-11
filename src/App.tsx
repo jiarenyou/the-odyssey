@@ -3,7 +3,7 @@ import { audioEngine } from './audio/AudioEngine';
 import { traumaShake } from './feel/traumaShake';
 import { useGameStore } from './state/store';
 import { CollapseDetourModal } from './ui/screens/CollapseDetourModal';
-import { M1SummaryScreen } from './ui/screens/M1SummaryScreen';
+import { M1SummaryScreen, M2SummaryScreen } from './ui/screens/M1SummaryScreen';
 import { TitleScreen } from './ui/screens/TitleScreen';
 import { DiscoShell } from './ui/shell/DiscoShell';
 
@@ -41,6 +41,10 @@ export function App() {
 
   if (screenMode === 'm1_summary') {
     return <M1SummaryScreen />;
+  }
+
+  if (screenMode === 'm2_summary') {
+    return <M2SummaryScreen />;
   }
 
   return <DiscoShell />;

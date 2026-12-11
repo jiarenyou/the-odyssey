@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import {
   ATTRIBUTE_IDS,
+  M1_SCENE_IDS,
+  M2_SCENE_IDS,
   MAX_SKILL_RANK,
   SCENE_IMAGE_PATHS,
   SKILL_IDS,
@@ -13,6 +15,30 @@ import { resolveAssetUrl, uiContentCatalog } from '../data/uiContentCatalog';
 const TOTAL_ATTRIBUTE_BUDGET = 12;
 const MIN_ATTR = 1;
 const MAX_ATTR = 5;
+
+export interface StartChapterOption {
+  sceneId: string;
+  label: string;
+  shortNote: string;
+}
+
+export const START_CHAPTER_OPTIONS: readonly StartChapterOption[] = [
+  {
+    sceneId: M1_SCENE_IDS.TROJAN_HORSE,
+    label: '序章·木马腹舱（完整史诗）',
+    shortNote: '从特洛伊破城之夜起航',
+  },
+  {
+    sceneId: M2_SCENE_IDS.CIRCE_COURTYARD,
+    label: '第二章·喀耳刻之岛',
+    shortNote: '直达温水庭院与黄金晚宴',
+  },
+  {
+    sceneId: M2_SCENE_IDS.UNDERWORLD_PIT,
+    label: '第三章·冥界血坑',
+    shortNote: '直达冥河血坑与亡母冷雾岸',
+  },
+];
 
 function formatPlayTime(sec?: number): string {
   if (!sec || sec < 1) return '刚刚';
@@ -44,6 +70,9 @@ export function TitleScreen() {
   const [bgIndex, setBgIndex] = useState(0);
   const [failedPortraits, setFailedPortraits] = useState<Record<string, boolean>>({});
   const [showLoadList, setShowLoadList] = useState(false);
+  const [selectedStartSceneId, setSelectedStartSceneId] = useState<string>(
+    M1_SCENE_IDS.TROJAN_HORSE,
+  );
 
   const bgCandidates = [
     resolveAssetUrl(SCENE_IMAGE_PATHS.scene_02_cliff_deck),
@@ -86,8 +115,12 @@ export function TitleScreen() {
   const handleStart = () => {
     audioEngine.unlock();
     audioEngine.playSfx('dice_success', 0.85);
-    startNewGame(selectedArchetype.id, customAttrs);
+    startNewGame(selectedArchetype.id, customAttrs, selectedStartSceneId);
   };
+
+  const selectedChapterOption =
+    START_CHAPTER_OPTIONS.find((opt) => opt.sceneId === selectedStartSceneId) ??
+    START_CHAPTER_OPTIONS[0];
 
   return (
     <div className="title-screen">
@@ -105,7 +138,7 @@ export function TitleScreen() {
         {/* 左侧主标题、故事导语与继续归途 */}
         <section className="title-hero-col">
           <div>
-            <div className="title-eyebrow">A DISCO-INSPIRED HOMERIC CRPG · M1</div>
+            <div className="title-eyebrow">A DISCO-INSPIRED HOMERIC CRPG · M2</div>
             <h1 className="title-main-heading">奥德赛：无名之舟</h1>
             <div className="title-latin-sub">THE ODYSSEY · VESSEL OF NO ONE</div>
             <p className="title-lead-prose">
@@ -208,7 +241,7 @@ export function TitleScreen() {
             }}
           >
             <span>操作提示：按住 Tab 扫描油画热点 · 1~9 选择分支 · Space 继续</span>
-            <span style={{ fontFamily: 'var(--font-display)' }}>v4.0 · M1 SLICE</span>
+            <span style={{ fontFamily: 'var(--font-display)' }}>v4.0 · M2 SLICE</span>
           </div>
         </section>
 
@@ -434,6 +467,39 @@ export function TitleScreen() {
                       {level}
                     </span>
                   </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 起始章节古铜分段选择器（支持一键直达第 2 / 3 章试玩） */}
+          <div className="title-chapter-bar" role="radiogroup" aria-label="选择起始章节">
+            <div className="title-chapter-bar-label">
+              <span>起始章节</span>
+              <span style={{ color: 'var(--bronze-bright)' }}>
+                {selectedChapterOption.shortNote}
+              </span>
+            </div>
+            <div className="title-chapter-segments">
+              {START_CHAPTER_OPTIONS.map((opt) => {
+                const isActive = opt.sceneId === selectedStartSceneId;
+                return (
+                  <button
+                    key={opt.sceneId}
+                    type="button"
+                    role="radio"
+                    aria-checked={isActive}
+                    className={`title-chapter-seg${
+                      isActive ? ' title-chapter-seg--active' : ''
+                    }`}
+                    onClick={() => {
+                      audioEngine.unlock();
+                      audioEngine.playSfx('ui_click', 0.72);
+                      setSelectedStartSceneId(opt.sceneId);
+                    }}
+                  >
+                    {opt.label}
+                  </button>
                 );
               })}
             </div>

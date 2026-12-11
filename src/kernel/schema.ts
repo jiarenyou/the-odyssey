@@ -326,6 +326,7 @@ export const presentationStateSchema = z.object({
   objectiveText: z.string(),
   circeStayStage: z.number().int().min(0).max(10),
   corruptedObjectiveText: z.string().nullable().optional(),
+  motherEmbraceCount: z.number().int().min(0).max(10).optional(),
   hudShatterLevel: z.number().int().min(0).max(10),
   activeDetourId: z.string().nullable().optional(),
   activeEndingId: z.string().nullable().optional(),
@@ -388,6 +389,7 @@ export const metaStateSchema = z.object({
   settings: gameSettingsSchema,
   unlockedEndings: z.array(z.string()),
   completedM1: z.boolean(),
+  completedM2: z.boolean().optional(),
 });
 
 export const saveEnvelopeSchema = z.object({
