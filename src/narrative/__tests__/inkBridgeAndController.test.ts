@@ -6,12 +6,15 @@ import {
   M1_ITEM_IDS,
   M1_SCENE_IDS,
   M1_THOUGHT_IDS,
+  M2_ITEM_IDS,
+  M2_SCENE_IDS,
   PORTRAIT_IMAGE_PATHS,
   SKILLS,
 } from '../../config/constants';
+import { getEffectiveSkillLevel, getMaxVital } from '../../kernel/characterEngine';
 import { createDefaultContentBundle, type ContentBundle } from '../../kernel/contentRegistry';
 import { EventBus } from '../../kernel/eventBus';
-import { GameController } from '../../kernel/gameController';
+import { GameController, resolveSpeakerMeta } from '../../kernel/gameController';
 import type { ActiveCheckDef, GameEventMap, SceneDef } from '../../kernel/types';
 import { CheckpointManager } from '../../state/checkpoints';
 import { MemoryStorage, PersistenceManager } from '../../state/persistence';
@@ -486,5 +489,299 @@ describe('InkBridge & GameController end-to-end integration', () => {
     state = controller.continueStory(state);
     expect(state.ephemeral.screenMode).toBe('ending');
     expect(state.meta.unlockedEndings).toContain('homecomer');
+  });
+});
+
+describe('M2 tags, speaker resolution, mother embrace stage, and chapter quick-start', () => {
+  const M2_TEST_INK_SOURCE = `
+VAR last_check_passed = false
+VAR last_check_crit = "none"
+VAR circe_stay_stage = 0
+
+-> prologue_entry
+
+=== prologue_entry ===
+序章木马腹舱。 #id:m2t_pro #spk:narrator #scene:scene_00_trojan_horse
+-> END
+
+=== ch2_courtyard_entry ===
+喀耳刻赤足捧着金杯立于阶上。 #id:m2t_ch2_01 #spk:circe #scene:scene_03_circe_courtyard #objective:救出被变成猪的船员
+你感到一阵疲惫与剧痛。 #id:m2t_ch2_02 #spk:narrator #vital:health:-2 #vital:morale:-2
++ [选择再留一天（阶段 2 + 篡改目标 + 满状态恢复）]
+    -> ch2_stay_two
++ [直接驶入冥界血坑]
+    -> ch3_pit_entry
+
+=== ch2_stay_two ===
+蜜酒的暖意涌遍四肢。 #id:m2t_stay2 #spk:circe #scene:scene_04_circe_banquet #circe_stage:2 #corrupt_objective:何必急着起锚，再享受此刻安宁吧 #vital:restore:all
++ [试图在温水阶段 2 识破魔药 #check:white:chk_circe_resist]
+    -> ch2_stay_five
++ [清醒清除温水阶段与篡改目标]
+    -> ch2_clear_warmth
+
+=== ch2_stay_five ===
+你在壁炉旁度过了整整三百六十五日。 #id:m2t_stay5 #spk:circe #circe_stage:5
+-> ch2_clear_warmth
+
+=== ch2_clear_warmth ===
+你咬破舌尖，嚼碎黑根白花草。 #id:m2t_clear #spk:odysseus #circe_stage:0 #corrupt_objective:clear
+-> ch3_pit_entry
+
+=== ch3_pit_entry ===
+冥河血坑的苍白冷雾漫过脚踝。 #id:m2t_ch3_01 #spk:achilles #scene:scene_05_underworld_pit #objective:听取先知与亡魂的归乡指引
+阿伽门农在阴影里发出警告。 #id:m2t_ch3_02 #spk:agamemnon
+盲眼先知举起黄金拐杖。 #id:m2t_ch3_03 #spk:tiresias
+-> ch3_mother_shore
+
+=== ch3_mother_shore ===
+白发母亲的剪影浮在铅灰水面上。 #id:m2t_m0 #spk:antikleia #scene:scene_06_mother_mist #mother_embrace:0
+第一次伸手扑空，银雾荡开冰裂。 #id:m2t_m1 #spk:antikleia #mother_embrace:1
+第二次伸手扑空，裂纹爬满轮廓。 #id:m2t_m2 #spk:antikleia #mother_embrace:2
+第三次扑空，只余微弱残影。 #id:m2t_m3 #spk:antikleia #mother_embrace:3
+第四次强行抓取，母亲剪影彻底炸碎成冷灰。 #id:m2t_m4 #spk:antikleia #mother_embrace:4
+你转身回到血坑岸边。 #id:m2t_leave #spk:narrator #scene:scene_05_underworld_pit
+第三章终。黑帆离开冥河冷雾。 #id:m2t_done #spk:narrator #m2_complete
+-> END
+`;
+
+  function makeM2Harness(includeM2Story = true) {
+    const compiled = new Compiler(
+      includeM2Story ? M2_TEST_INK_SOURCE : TEST_INK_SOURCE,
+    )
+      .Compile()
+      .ToJson();
+    if (typeof compiled !== 'string') {
+      throw new Error('Failed to compile M2 test ink fixture');
+    }
+    const storage = new MemoryStorage();
+    const bus = new EventBus<GameEventMap>();
+    const baseBundle = createDefaultContentBundle();
+    const content: ContentBundle = {
+      ...baseBundle,
+      checks: {
+        ...TEST_CHECKS,
+        chk_circe_resist: {
+          id: 'chk_circe_resist',
+          kind: 'white',
+          skill: 'logic',
+          tier: 'challenging',
+          dc: 12,
+          title: '识破喀耳刻金杯',
+          modifiers: [],
+        },
+      },
+      compiledStory: compiled,
+    };
+
+    const persistence = new PersistenceManager(storage);
+    const controller = new GameController({
+      content,
+      bridge: new InkBridge(compiled),
+      persistence,
+      checkpoints: new CheckpointManager(storage),
+      eventBus: bus,
+      rng: () => 0.5,
+      now: () => 1_700_000_000_000,
+    });
+
+    const initialState: GameStoreState = {
+      run: createInitialRunState(M1_ARCHETYPE_IDS.CUNNING_CAPTAIN),
+      meta: createInitialMetaState(),
+      ephemeral: createInitialEphemeralState(),
+    };
+
+    return { controller, bus, content, persistence, initialState };
+  }
+
+  it('parses all 5 new M2 whitelisted tags and rejects out-of-range values', () => {
+    const parsed = parseLineTags([
+      'circe_stage:4',
+      'corrupt_objective:留在暖炉旁享受此刻安宁',
+      'vital:restore:all',
+      'mother_embrace:3',
+      'm2_complete',
+    ]);
+    expect(parsed.circeStage).toBe(4);
+    expect(parsed.corruptObjective).toBe('留在暖炉旁享受此刻安宁');
+    expect(parsed.vitalRestoreAll).toBe(true);
+    expect(parsed.motherEmbrace).toBe(3);
+    expect(parsed.m2Complete).toBe(true);
+    expect(parsed.unknownTags).toEqual([]);
+
+    const cleared = parseLineTags(['corrupt_objective:clear']);
+    expect(cleared.corruptObjective).toBeNull();
+
+    const invalid = parseLineTags(['circe_stage:6', 'mother_embrace:5']);
+    expect(invalid.circeStage).toBeUndefined();
+    expect(invalid.motherEmbrace).toBeUndefined();
+    expect(invalid.unknownTags).toEqual(['circe_stage:6', 'mother_embrace:5']);
+  });
+
+  it('resolves all 5 M2 NPC speakers with exact Chinese names, portraits, and accent colors', () => {
+    const content = createDefaultContentBundle();
+    expect(resolveSpeakerMeta('circe', content)).toMatchObject({
+      speakerKind: 'npc',
+      speakerName: '魔女 · 喀耳刻',
+      portrait: PORTRAIT_IMAGE_PATHS.circe,
+      accentColor: '#D8963A',
+    });
+    expect(resolveSpeakerMeta('achilles', content)).toMatchObject({
+      speakerKind: 'npc',
+      speakerName: '阿喀琉斯之影',
+      portrait: PORTRAIT_IMAGE_PATHS.achilles,
+      accentColor: '#8FA3B0',
+    });
+    expect(resolveSpeakerMeta('agamemnon', content)).toMatchObject({
+      speakerKind: 'npc',
+      speakerName: '阿伽门农之影',
+      portrait: PORTRAIT_IMAGE_PATHS.agamemnon,
+      accentColor: '#A65E5E',
+    });
+    expect(resolveSpeakerMeta('antikleia', content)).toMatchObject({
+      speakerKind: 'npc',
+      speakerName: '母亲 · 安提克勒亚',
+      portrait: PORTRAIT_IMAGE_PATHS.antikleia,
+      accentColor: '#B8B4C7',
+    });
+    expect(resolveSpeakerMeta('tiresias', content)).toMatchObject({
+      speakerKind: 'npc',
+      speakerName: '盲眼先知 · 特瑞西阿斯',
+      portrait: PORTRAIT_IMAGE_PATHS.tiresias,
+      accentColor: '#C9A86A',
+    });
+  });
+
+  it('handles #circe_stage debuff/clear, #corrupt_objective, #vital:restore:all, #mother_embrace, and #m2_complete end-to-end', () => {
+    const { controller, bus, content, persistence, initialState } = makeM2Harness(true);
+    const events: string[] = [];
+    bus.on('audio:sfx', ({ sfxId }) => events.push(`sfx:${sfxId}`));
+    bus.on('feel:shake', ({ intensity, reason }) =>
+      events.push(`shake:${intensity}:${reason ?? ''}`),
+    );
+
+    // 直达第 2 章试玩开局
+    let state = controller.startNewGame(
+      initialState,
+      M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+      undefined,
+      M2_SCENE_IDS.CIRCE_COURTYARD,
+    );
+    expect(state.run.sceneId).toBe(M2_SCENE_IDS.CIRCE_COURTYARD);
+    expect(state.run.inventory).toContain(M1_ITEM_IDS.OLIVE_RING);
+    expect(state.run.inventory).toContain(M1_ITEM_IDS.WINESKIN);
+    expect(state.run.supplies.health).toBeGreaterThanOrEqual(2);
+    expect(state.run.supplies.morale).toBeGreaterThanOrEqual(2);
+    expect(state.run.dialogueLog[0]?.speakerName).toBe('魔女 · 喀耳刻');
+    expect(state.run.dialogueLog[0]?.portrait).toBe(PORTRAIT_IMAGE_PATHS.circe);
+
+    // 步进至掉血掉定神（health 3->1, morale 3->1）
+    state = controller.continueStory(state);
+    expect(state.run.health).toBe(1);
+    expect(state.run.morale).toBe(1);
+
+    // 选「再留一天」：触发 #circe_stage:2 + #corrupt_objective + #vital:restore:all
+    state = controller.selectChoice(state, 0);
+    expect(state.run.sceneId).toBe(M2_SCENE_IDS.CIRCE_BANQUET);
+    expect(state.run.presentation.circeStayStage).toBe(2);
+    expect(state.run.storyFlags.circe_stay_stage).toBe(2);
+    expect(state.run.presentation.corruptedObjectiveText).toBe(
+      '何必急着起锚，再享受此刻安宁吧',
+    );
+    // 非凡躯 logic 4 -> 2, empathy 3 -> 1；凡躯 endurance 仍为 3
+    expect(getEffectiveSkillLevel(state.run, 'logic', content)).toBe(2);
+    expect(getEffectiveSkillLevel(state.run, 'endurance', content)).toBe(3);
+    expect(getMaxVital(state.run, 'health', content)).toBe(3);
+    expect(getMaxVital(state.run, 'morale', content)).toBe(1);
+    // #vital:restore:all 恢复至当前有效上限且绝不触发濒危
+    expect(state.run.health).toBe(3);
+    expect(state.run.morale).toBe(1);
+    expect(state.ephemeral.vitalDanger).toBeNull();
+    // 选项检定预览实时反映 -2 减级（logic=2）
+    expect(state.run.currentChoices[0]?.check?.effectiveSkillLevel).toBe(2);
+
+    // 进入阶段 5：empathy 3 - 5 = -2，但 getMaxVital 保底 >= 1，且绝不触发濒危死亡
+    state = controller.selectChoice(state, 0);
+    expect(state.run.presentation.circeStayStage).toBe(5);
+    expect(getMaxVital(state.run, 'morale', content)).toBe(1);
+    expect(state.run.morale).toBe(1);
+    expect(state.ephemeral.vitalDanger).toBeNull();
+
+    // 步进至清除温水阶段与篡改目标
+    state = controller.continueStory(state);
+    expect(state.run.presentation.circeStayStage).toBe(0);
+    expect(state.run.storyFlags.circe_stay_stage).toBe(0);
+    expect(state.run.presentation.corruptedObjectiveText).toBeNull();
+    expect(getEffectiveSkillLevel(state.run, 'logic', content)).toBe(4);
+
+    // 步进进入第 3 章血坑与亡母冷雾岸
+    state = controller.continueStory(state); // achilles
+    expect(state.run.sceneId).toBe(M2_SCENE_IDS.UNDERWORLD_PIT);
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.achilles);
+    state = controller.continueStory(state); // agamemnon
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.agamemnon);
+    state = controller.continueStory(state); // tiresias
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.tiresias);
+
+    // 亡母冷雾岸：0 -> 1 -> 2 -> 3 -> 4
+    state = controller.continueStory(state); // m0
+    expect(state.run.sceneId).toBe(M2_SCENE_IDS.MOTHER_MIST);
+    expect(state.run.presentation.motherEmbraceCount).toBe(0);
+
+    state = controller.continueStory(state); // m1
+    expect(state.run.presentation.motherEmbraceCount).toBe(1);
+    expect(events).toContain('sfx:mist_dissipate');
+    expect(events).toContain('shake:light:mother_embrace');
+
+    state = controller.continueStory(state); // m2
+    expect(state.run.presentation.motherEmbraceCount).toBe(2);
+
+    state = controller.continueStory(state); // m3
+    expect(state.run.presentation.motherEmbraceCount).toBe(3);
+
+    state = controller.continueStory(state); // m4 彻底碎裂
+    expect(state.run.presentation.motherEmbraceCount).toBe(4);
+    expect(events).toContain('sfx:mist_shatter');
+    expect(events).toContain('shake:medium:mother_shatter');
+
+    // 切换离开 scene_06_mother_mist -> 自动重置 motherEmbraceCount = 0
+    state = controller.continueStory(state);
+    expect(state.run.sceneId).toBe(M2_SCENE_IDS.UNDERWORLD_PIT);
+    expect(state.run.presentation.motherEmbraceCount).toBe(0);
+
+    // #m2_complete -> 持久化 completedM2=true 并切至 m2_summary
+    state = controller.continueStory(state);
+    expect(state.meta.completedM2).toBe(true);
+    expect(state.ephemeral.screenMode).toBe('m2_summary');
+    expect(persistence.loadMeta().meta.completedM2).toBe(true);
+    expect(persistence.loadSlot('autosave').ok).toBe(true);
+  });
+
+  it('supports direct Ch3 startNewGame with moly herb and clears stale Ch2 corrupted objective on Ch3 entry', () => {
+    const { controller, initialState } = makeM2Harness(true);
+
+    const ch3State = controller.startNewGame(
+      initialState,
+      M1_ARCHETYPE_IDS.HOMESICK_MORTAL,
+      undefined,
+      M2_SCENE_IDS.UNDERWORLD_PIT,
+    );
+    expect(ch3State.run.sceneId).toBe(M2_SCENE_IDS.UNDERWORLD_PIT);
+    expect(ch3State.run.inventory).toContain(M1_ITEM_IDS.OLIVE_RING);
+    expect(ch3State.run.inventory).toContain(M1_ITEM_IDS.WINESKIN);
+    expect(ch3State.run.inventory).toContain(M2_ITEM_IDS.MOLY_HERB);
+    expect(ch3State.run.supplies.health).toBeGreaterThanOrEqual(2);
+    expect(ch3State.run.supplies.morale).toBeGreaterThanOrEqual(2);
+    expect(ch3State.run.dialogueLog[0]?.speakerName).toBe('阿喀琉斯之影');
+
+    // 验证即使未合入 Track D M2 剧本，直达第 2 / 3 章也不会被序章回写覆写 sceneId
+    const m1Only = makeM2Harness(false);
+    const fallbackCh2 = m1Only.controller.startNewGame(
+      m1Only.initialState,
+      M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+      undefined,
+      M2_SCENE_IDS.CIRCE_COURTYARD,
+    );
+    expect(fallbackCh2.run.sceneId).toBe(M2_SCENE_IDS.CIRCE_COURTYARD);
+    expect(fallbackCh2.run.inventory).toContain(M1_ITEM_IDS.WINESKIN);
   });
 });

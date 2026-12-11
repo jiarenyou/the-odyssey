@@ -159,6 +159,27 @@ export function clampVitalsToMax(
 }
 
 /**
+ * 将体格与定神同时恢复至当前有效上限（第 2 章喀耳刻温水留宿「再留一天」满状态恢复）。
+ */
+export function restoreAllVitals(
+  run: RunState,
+  content: ContentBundle,
+): RunState {
+  const maxHealth = getMaxVital(run, 'health', content);
+  const maxMorale = getMaxVital(run, 'morale', content);
+
+  if (run.health === maxHealth && run.morale === maxMorale) {
+    return run;
+  }
+
+  return {
+    ...run,
+    health: maxHealth,
+    morale: maxMorale,
+  };
+}
+
+/**
  * 发放经验值；每满 XP_PER_SKILL_POINT (100) 自动转化为 +1 skillPoints。
  */
 export function addXp(
@@ -392,6 +413,7 @@ export function createRunStateFromArchetype(
       objectiveText: '等待舱门开启的信号，带这群人活着离开特洛伊。',
       circeStayStage: 0,
       corruptedObjectiveText: null,
+      motherEmbraceCount: 0,
       hudShatterLevel: 0,
       activeDetourId: null,
       activeEndingId: null,

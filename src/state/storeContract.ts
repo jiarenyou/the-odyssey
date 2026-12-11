@@ -28,10 +28,11 @@ export interface GameStoreState {
 }
 
 export interface GameStoreActions {
-  /** 选择开局倾向预设（及可选自定义属性点）开启新游戏 */
+  /** 选择开局倾向预设（及可选自定义属性点、起始直达场景）开启新游戏 */
   startNewGame: (
     archetypeId: string,
     customAttributes?: Partial<Record<AttributeId, number>>,
+    startSceneId?: string,
   ) => void;
   /** 步进当前 Ink 叙事流下一段文本 */
   continueStory: () => void;

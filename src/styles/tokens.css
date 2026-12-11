@@ -274,6 +274,62 @@ button:focus-visible,
   }
 }
 
+@keyframes odyssey-amber-breathe {
+  0%,
+  100% {
+    text-shadow: 0 0 8px rgba(235, 178, 82, 0.28);
+    color: #f0ca82;
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(235, 178, 82, 0.56);
+    color: #fae1ae;
+  }
+}
+
+@keyframes odyssey-mist-aura {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.018);
+  }
+}
+
+@keyframes odyssey-mist-ripple {
+  0% {
+    transform: scale(0.84);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes odyssey-ash-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(calc(var(--ash-dx, 24px) * 0.25), calc(var(--ash-dy, -18px) * 0.25));
+    opacity: 0.72;
+  }
+}
+
+@keyframes odyssey-ash-scatter {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(var(--ash-dx, 48px), var(--ash-dy, -36px)) scale(0.38);
+    opacity: 0;
+  }
+}
+
 [data-calm-mode='true'] *,
 [data-calm-mode='true'] *::before,
 [data-calm-mode='true'] *::after {

@@ -65,7 +65,14 @@ export function filterVisibleHotspots(
 ): HotspotDef[] {
   return hotspots.filter((hs) => {
     if (!hs.conditionVar) return true;
-    return Boolean(storyFlags[hs.conditionVar]);
+    const expr = hs.conditionVar.trim();
+    if (!expr) return true;
+    if (expr.startsWith('!')) {
+      const flagName = expr.slice(1).trim();
+      if (!flagName) return true;
+      return !Boolean(storyFlags[flagName]);
+    }
+    return Boolean(storyFlags[expr]);
   });
 }
 

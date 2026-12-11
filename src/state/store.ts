@@ -30,6 +30,7 @@ export function createInitialMetaState(): MetaState {
     settings: { ...DEFAULT_SETTINGS },
     unlockedEndings: [],
     completedM1: false,
+    completedM2: false,
   };
 }
 
@@ -65,7 +66,7 @@ export function createGameStore(
     meta: hydratedMeta,
     ephemeral: createInitialEphemeralState(),
 
-    startNewGame: (archetypeId, customAttributes) => {
+    startNewGame: (archetypeId, customAttributes, startSceneId) => {
       const current = get();
       const next = controller.startNewGame(
         {
@@ -75,6 +76,7 @@ export function createGameStore(
         },
         archetypeId,
         customAttributes,
+        startSceneId,
       );
       set(next);
     },

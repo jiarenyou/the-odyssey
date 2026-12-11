@@ -9,6 +9,9 @@ import {
   M1_PORTRAIT_IDS,
   M1_SCENE_IDS,
   M1_THOUGHT_IDS,
+  M2_ITEM_IDS,
+  M2_SCENE_IDS,
+  M2_THOUGHT_IDS,
   PORTRAIT_IMAGE_PATHS,
   SCENE_IMAGE_PATHS,
   SKILL_IDS,
@@ -136,6 +139,46 @@ const FALLBACK_ITEMS: ItemDef[] = [
     flavorText: '菲隆说，打完这一仗，咱们就回家。',
     skillModifiers: { empathy: 1 },
   },
+  {
+    id: M2_ITEM_IDS.MOLY_HERB,
+    name: '黑根白花草（莫吕）',
+    englishName: 'Moly Herb',
+    slot: 'worn',
+    icon: ITEM_IMAGE_PATHS.item_moly_herb,
+    description: '深黑如炭的草根顶着乳白花瓣，嚼在舌根又苦又辣，却能硬生生顶开魔女的蜜酒迷药。',
+    flavorText: '苦味让人清醒，清醒让人记得自己是谁。',
+    skillModifiers: { logic: 1, endurance: 1 },
+  },
+  {
+    id: M2_ITEM_IDS.GOLDEN_CUP,
+    name: '喀耳刻的金杯',
+    englishName: "Circe's Golden Cup",
+    slot: 'hand',
+    icon: ITEM_IMAGE_PATHS.item_golden_cup,
+    description: '温热沉重的锻金高脚杯，杯沿仍凝着蜂蜜、奶酪与陈酒的浓香。',
+    flavorText: '再留一天，海风明天也会照常吹。',
+    skillModifiers: { electrochem: 2, rhetoric: 1, empathy: -1 },
+  },
+  {
+    id: M2_ITEM_IDS.HALF_SWEATER,
+    name: '半截旧毛衣',
+    englishName: 'Half-Knitted Sweater',
+    slot: 'cloak',
+    icon: ITEM_IMAGE_PATHS.item_half_sweater,
+    description: '粗羊毛织出的袖口还缺了一半，针脚在伊塔卡某个寒夜里永远停了下来。',
+    flavorText: '她没能等到你试穿合不合身。',
+    skillModifiers: { empathy: 1, inland: 1 },
+  },
+  {
+    id: M2_ITEM_IDS.GOLDEN_STAFF,
+    name: '盲眼先知的黄金拐杖',
+    englishName: "Tiresias's Golden Staff",
+    slot: 'keepsake',
+    icon: ITEM_IMAGE_PATHS.item_golden_staff,
+    description: '特瑞西阿斯驻在血坑旁的暗金杖，冰凉的杖身像一根直指暗礁的罗盘针。',
+    flavorText: '看不见光的人，反倒把黑海看得最透。',
+    skillModifiers: { inland: 2, logic: 1 },
+  },
 ];
 
 const FALLBACK_THOUGHTS: ThoughtDef[] = [
@@ -194,6 +237,48 @@ const FALLBACK_THOUGHTS: ThoughtDef[] = [
     internalizedModifiers: { halflife: 1, inland: 1 },
     effectSummary: '研究期：洞察 -1｜定型：血勇 +1，内陆海 +1',
     chapter: 1,
+  },
+  {
+    id: M2_THOUGHT_IDS.WARM_NEST,
+    name: '温柔乡的余温',
+    englishName: 'WARMTH OF THE HEARTH',
+    problemText:
+      '喀耳刻的炉火让旧伤一夜愈合，窗外的铁锚却在不知不觉间生满藤壶。你开始分不清，自己是在养精蓄锐，还是在逃避归途。',
+    solutionText:
+      '刀剑与海怪都拦不住破城者，唯独一口热汤与一张软榻，能悄悄改写你心底的目标。记得这份甜腻，下次才不会沉溺。',
+    stepsRequired: 4,
+    researchModifiers: { logic: -1 },
+    internalizedModifiers: { electrochem: 1, endurance: 1 },
+    effectSummary: '研究期：洞察 -1｜定型：食髓 +1，忍耐 +1',
+    chapter: 2,
+  },
+  {
+    id: M2_THOUGHT_IDS.HALF_SWEATER,
+    name: '半截旧毛衣',
+    englishName: 'HALF-KNITTED SWEATER',
+    problemText:
+      '在冥河冷雾里，你终于没有再徒劳地扑向母亲的残影，而是垂下双手，听她慢慢讲完两件伊塔卡的旧日琐事。',
+    solutionText:
+      '爱不是把消逝的人强行拽回掌心，而是接住她留下的半截针脚，把那份牵挂稳稳带回活人的岸边。',
+    stepsRequired: 4,
+    researchModifiers: { halflife: -1 },
+    internalizedModifiers: { empathy: 2, inland: 1 },
+    effectSummary: '研究期：血勇 -1｜定型：共情 +2，内陆海 +1',
+    chapter: 3,
+  },
+  {
+    id: M2_THOUGHT_IDS.UNGRASPABLE_ASH,
+    name: '抓不住的灰',
+    englishName: 'UNGRASPABLE ASH',
+    problemText:
+      '你拒绝接受扑空的事实，第四次猛力伸手去捞母亲的剪影，结果连最后一点轮廓都在指缝间炸成了飘散冷灰。',
+    solutionText:
+      '有些失去无法用勇力或诡计挽回。既然掌心已经空了，就记牢这股寒意，别再弄丢船上还喘着气的人。',
+    stepsRequired: 4,
+    researchModifiers: { empathy: -1 },
+    internalizedModifiers: { endurance: 1, inland: 2 },
+    effectSummary: '研究期：共情 -1｜定型：忍耐 +1，内陆海 +2',
+    chapter: 3,
   },
 ];
 
@@ -381,6 +466,56 @@ const FALLBACK_SCENES: SceneDef[] = [
         inkKnot: 'ch1_deck_hs_prow',
       },
     ],
+  },
+  {
+    id: M2_SCENE_IDS.CIRCE_COURTYARD,
+    chapter: 2,
+    chapterLabel: '第二章 · 第一幕',
+    title: '喀耳刻庭院与猪圈',
+    subtitle: '温暖如春的大理石回廊；喀耳刻捧金杯立于阶上，肥猪脚踝闪着青铜环。',
+    image: SCENE_IMAGE_PATHS.scene_03_circe_courtyard,
+    ambience: 'amb_circe_hearth',
+    particlePreset: 'dust_motes',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    entryKnot: 'ch2_courtyard_entry',
+    hotspots: [],
+  },
+  {
+    id: M2_SCENE_IDS.CIRCE_BANQUET,
+    chapter: 2,
+    chapterLabel: '第二章 · 第二幕',
+    title: '黄金晚宴长厅',
+    subtitle: '蜜糖琥珀柔光笼罩的宴厅与长榻，壁炉噼啪，窗外铁锚生满藤壶。',
+    image: SCENE_IMAGE_PATHS.scene_04_circe_banquet,
+    ambience: 'amb_circe_hearth',
+    particlePreset: 'dust_motes',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
+  },
+  {
+    id: M2_SCENE_IDS.UNDERWORLD_PIT,
+    chapter: 3,
+    chapterLabel: '第三章 · 第一幕',
+    title: '冥河血坑',
+    subtitle: '苍白冷雾笼罩的焦黑冻土与唯一猩红祭血坑，众亡魂在雾边低语。',
+    image: SCENE_IMAGE_PATHS.scene_05_underworld_pit,
+    ambience: 'amb_underworld_wind',
+    particlePreset: 'cold_mist',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    entryKnot: 'ch3_pit_entry',
+    hotspots: [],
+  },
+  {
+    id: M2_SCENE_IDS.MOTHER_MIST,
+    chapter: 3,
+    chapterLabel: '第三章 · 第二幕',
+    title: '亡母冷雾岸',
+    subtitle: '铅灰水面与孤零白发母亲剪影，怀中织了一半的旧毛衣随冷雾摇曳。',
+    image: SCENE_IMAGE_PATHS.scene_06_mother_mist,
+    ambience: 'amb_underworld_wind',
+    particlePreset: 'cold_mist',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
   },
 ];
 
@@ -580,16 +715,16 @@ export function computeSkillBreakdown(
     }
   }
 
-  // 第 2 章喀耳刻温水留宿惩罚（非凡躯技能临时减级）
+  // 第 2 章喀耳刻温水留宿惩罚（非凡躯技能临时减级，与 characterEngine 保持 1..5 阶段完全一致）
   const skillDef = catalog.skills[skillId];
   if (
     run.presentation.circeStayStage > 0 &&
     skillDef &&
     skillDef.attribute !== 'soma'
   ) {
-    const penalty = -Math.min(run.presentation.circeStayStage, 3);
+    const penalty = -run.presentation.circeStayStage;
     modifiers.push({
-      sourceLabel: '温柔乡倦意',
+      sourceLabel: `喀耳刻温水留宿（阶段 ${run.presentation.circeStayStage}）`,
       delta: penalty,
       kind: 'status',
     });
@@ -647,6 +782,14 @@ export function getSceneFallbackGradient(sceneId: string): string {
       return 'radial-gradient(ellipse at 56% 58%, rgba(214, 118, 44, 0.38) 0%, rgba(68, 40, 24, 0.56) 44%, #101114 100%)';
     case M1_SCENE_IDS.CLIFF_DECK:
       return 'radial-gradient(ellipse at 74% 26%, rgba(46, 125, 135, 0.34) 0%, rgba(22, 34, 48, 0.62) 48%, #090c11 100%)';
+    case M2_SCENE_IDS.CIRCE_COURTYARD:
+      return 'radial-gradient(ellipse at 52% 38%, rgba(216, 150, 58, 0.38) 0%, rgba(92, 62, 28, 0.56) 46%, #14100b 100%)';
+    case M2_SCENE_IDS.CIRCE_BANQUET:
+      return 'radial-gradient(ellipse at 48% 44%, rgba(235, 174, 72, 0.44) 0%, rgba(110, 64, 22, 0.6) 48%, #160f09 100%)';
+    case M2_SCENE_IDS.UNDERWORLD_PIT:
+      return 'radial-gradient(ellipse at 50% 68%, rgba(168, 36, 36, 0.38) 0%, rgba(56, 68, 78, 0.58) 42%, #0c1014 100%)';
+    case M2_SCENE_IDS.MOTHER_MIST:
+      return 'radial-gradient(ellipse at 40% 45%, rgba(184, 194, 212, 0.3) 0%, rgba(44, 52, 64, 0.64) 48%, #0b0e12 100%)';
     default:
       return 'radial-gradient(ellipse at 50% 42%, rgba(201, 154, 73, 0.24) 0%, rgba(26, 23, 24, 0.8) 55%, #0d0d10 100%)';
   }

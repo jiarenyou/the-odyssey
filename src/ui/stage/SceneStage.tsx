@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
+import { M2_SCENE_IDS } from '../../config/constants';
 import { traumaShake, type ShakeOffset } from '../../feel/traumaShake';
 import { eventBus } from '../../kernel/eventBus';
 import type { CameraFocus, HotspotDef, RunState, SceneDef } from '../../kernel/types';
@@ -9,6 +10,7 @@ import {
 } from '../data/uiContentCatalog';
 import { computeStageCameraMetrics } from './cameraMath';
 import { HotspotOverlay } from './HotspotOverlay';
+import { MotherMistOverlay } from './MotherMistOverlay';
 import { ParticleLayer } from './ParticleLayer';
 
 interface SceneStageProps {
@@ -140,10 +142,24 @@ export function SceneStage({
     onSelectHotspot(hs);
   };
 
+  const circeStayStage = Math.max(
+    0,
+    Math.min(5, Math.trunc(run.presentation.circeStayStage ?? 0)),
+  );
+  const circeWarmth = circeStayStage / 5;
+  const isUnderworldScene =
+    scene.id === M2_SCENE_IDS.UNDERWORLD_PIT ||
+    scene.id === M2_SCENE_IDS.MOTHER_MIST;
+  const isMotherMistScene = scene.id === M2_SCENE_IDS.MOTHER_MIST;
+
   return (
     <div
       ref={viewportRef}
-      className="scene-stage-viewport"
+      className={`scene-stage-viewport${
+        isUnderworldScene ? ' scene-stage-viewport--underworld' : ''
+      }`}
+      data-circe-stage={circeStayStage}
+      style={{ ['--circe-warmth' as string]: circeWarmth.toFixed(2) }}
       onClick={onBackgroundClick}
     >
       <div
@@ -183,6 +199,13 @@ export function SceneStage({
 
           <ParticleLayer preset={scene.particlePreset} calmMode={calmMode} />
 
+          {isMotherMistScene && (
+            <MotherMistOverlay
+              embraceCount={run.presentation.motherEmbraceCount ?? 0}
+              calmMode={calmMode}
+            />
+          )}
+
           <HotspotOverlay
             hotspots={scene.hotspots}
             run={run}
@@ -194,6 +217,18 @@ export function SceneStage({
           />
         </div>
       </div>
+
+      {/* 第 2 章温水留宿油画暖金柔焦叠层（随 --circe-warmth 平滑加深/消退，不遮挡热点） */}
+      <div
+        className="scene-stage-circe-glow"
+        style={{ opacity: circeWarmth > 0 ? Math.min(0.92, circeWarmth * 0.88) : 0 }}
+        aria-hidden="true"
+      />
+
+      {/* 第 3 章冥界苍白冷雾边缘色调（保留血坑中央猩红对比） */}
+      {isUnderworldScene && (
+        <div className="disco-underworld-mist-overlay" aria-hidden="true" />
+      )}
 
       <div
         className={`disco-stage-vignette${run.activeHotspotId ? ' disco-stage-vignette--focused' : ''}`}

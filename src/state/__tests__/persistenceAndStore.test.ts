@@ -9,6 +9,7 @@ import { verifyCompiledStory } from '../../../scripts/verify-story';
 import {
   M1_ARCHETYPE_IDS,
   M1_SCENE_IDS,
+  M2_SCENE_IDS,
   SCHEMA_VERSION,
 } from '../../config/constants';
 import { createDefaultContentBundle } from '../../kernel/contentRegistry';
@@ -175,6 +176,23 @@ VAR flag_seen = false
     });
     expect(storeReloaded.getState().meta.settings.calmMode).toBe(true);
     expect(storeReloaded.getState().meta.settings.fontScale).toBe('lg');
+
+    // 支持 startNewGame 第 3 参数直达 M2 场景，并正确持久化 motherEmbraceCount
+    storeReloaded
+      .getState()
+      .startNewGame(
+        M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+        undefined,
+        M2_SCENE_IDS.CIRCE_COURTYARD,
+      );
+    expect(storeReloaded.getState().run.sceneId).toBe(
+      M2_SCENE_IDS.CIRCE_COURTYARD,
+    );
+    expect(storeReloaded.getState().saveGame('slot3')).toBe(true);
+    expect(storeReloaded.getState().loadGame('slot3')).toBe(true);
+    expect(storeReloaded.getState().run.sceneId).toBe(
+      M2_SCENE_IDS.CIRCE_COURTYARD,
+    );
   });
 
   it('validates compile-ink, lint-content, and verify-story scripts against realistic fixture workspaces', () => {

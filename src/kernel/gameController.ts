@@ -1,5 +1,9 @@
 import {
   DEFAULT_CAMERA,
+  M1_ITEM_IDS,
+  M1_SCENE_IDS,
+  M2_ITEM_IDS,
+  M2_SCENE_IDS,
   MAX_DIALOGUE_LOG,
   PORTRAIT_IMAGE_PATHS,
   SKILLS,
@@ -21,9 +25,11 @@ import type { GameStoreState } from '../state/storeContract';
 import {
   addXp,
   applyVitalDelta,
+  clampVitalsToMax,
   createRunStateFromArchetype,
   getEffectiveSkillLevel,
   getMaxVital,
+  restoreAllVitals,
   upgradeSkill as upgradeSkillEngine,
   useEmergencySupply as useEmergencySupplyEngine,
 } from './characterEngine';
@@ -110,10 +116,36 @@ const KNOWN_NPC_META: Readonly<
     portrait: PORTRAIT_IMAGE_PATHS.polyphemus,
     accentColor: '#A63A2B',
   },
-  circe: { name: '喀耳刻', accentColor: '#D8963A' },
-  achilles: { name: '阿喀琉斯', accentColor: '#C84B31' },
-  anticlia: { name: '安提克勒亚', accentColor: '#7C6BA6' },
-  tiresias: { name: '特瑞西阿斯', accentColor: '#D8963A' },
+  circe: {
+    name: '魔女 · 喀耳刻',
+    portrait: PORTRAIT_IMAGE_PATHS.circe,
+    accentColor: '#D8963A',
+  },
+  achilles: {
+    name: '阿喀琉斯之影',
+    portrait: PORTRAIT_IMAGE_PATHS.achilles,
+    accentColor: '#8FA3B0',
+  },
+  agamemnon: {
+    name: '阿伽门农之影',
+    portrait: PORTRAIT_IMAGE_PATHS.agamemnon,
+    accentColor: '#A65E5E',
+  },
+  antikleia: {
+    name: '母亲 · 安提克勒亚',
+    portrait: PORTRAIT_IMAGE_PATHS.antikleia,
+    accentColor: '#B8B4C7',
+  },
+  anticlia: {
+    name: '母亲 · 安提克勒亚',
+    portrait: PORTRAIT_IMAGE_PATHS.antikleia,
+    accentColor: '#B8B4C7',
+  },
+  tiresias: {
+    name: '盲眼先知 · 特瑞西阿斯',
+    portrait: PORTRAIT_IMAGE_PATHS.tiresias,
+    accentColor: '#C9A86A',
+  },
   penelope: { name: '佩涅罗珀', accentColor: '#7C6BA6' },
   argos: { name: '老猎犬 · 阿尔戈斯', accentColor: '#B5966B' },
 };
@@ -443,6 +475,18 @@ export class GameController {
             ? '序章'
             : `第 ${targetScene.chapter} 章`
           : '');
+      const isUnderworldOrLater =
+        (targetScene !== undefined && targetScene.chapter >= 3) ||
+        parsed.sceneId === M2_SCENE_IDS.UNDERWORLD_PIT ||
+        parsed.sceneId === M2_SCENE_IDS.MOTHER_MIST;
+      const nextMotherEmbraceCount =
+        parsed.sceneId === M2_SCENE_IDS.MOTHER_MIST
+          ? (run.presentation.motherEmbraceCount ?? 0)
+          : 0;
+      const nextCorruptedObjective =
+        isUnderworldOrLater && parsed.corruptObjective === undefined
+          ? null
+          : run.presentation.corruptedObjectiveText;
 
       run = {
         ...run,
@@ -452,6 +496,8 @@ export class GameController {
         presentation: {
           ...run.presentation,
           ambienceId: nextAmbience,
+          motherEmbraceCount: nextMotherEmbraceCount,
+          corruptedObjectiveText: nextCorruptedObjective,
           transitionBanner: targetScene
             ? {
                 chapterLabel,
@@ -509,13 +555,77 @@ export class GameController {
 
     // #objective:<text>
     if (parsed.objectiveText) {
+      const currentScene = this.content.scenes[run.sceneId];
+      const shouldClearStaleCorruption =
+        parsed.corruptObjective === undefined &&
+        ((currentScene !== undefined && currentScene.chapter >= 3) ||
+          run.sceneId === M2_SCENE_IDS.UNDERWORLD_PIT ||
+          run.sceneId === M2_SCENE_IDS.MOTHER_MIST);
       run = {
         ...run,
         presentation: {
           ...run.presentation,
           objectiveText: parsed.objectiveText,
+          ...(shouldClearStaleCorruption
+            ? { corruptedObjectiveText: null }
+            : {}),
         },
       };
+    }
+
+    // #circe_stage:<0..5>
+    if (parsed.circeStage !== undefined) {
+      const stage = Math.max(0, Math.min(5, Math.trunc(parsed.circeStage)));
+      run = {
+        ...run,
+        storyFlags: {
+          ...run.storyFlags,
+          circe_stay_stage: stage,
+        },
+        presentation: {
+          ...run.presentation,
+          circeStayStage: stage,
+        },
+      };
+      this.bridge.setVariableSafe('circe_stay_stage', stage);
+      run = clampVitalsToMax(run, this.content);
+      run = this.refreshChoicesOnly(run);
+    }
+
+    // #corrupt_objective:<text|clear>
+    if (parsed.corruptObjective !== undefined) {
+      run = {
+        ...run,
+        presentation: {
+          ...run.presentation,
+          corruptedObjectiveText: parsed.corruptObjective,
+        },
+      };
+    }
+
+    // #mother_embrace:<0..4>
+    if (parsed.motherEmbrace !== undefined) {
+      const count = Math.max(0, Math.min(4, Math.trunc(parsed.motherEmbrace)));
+      run = {
+        ...run,
+        presentation: {
+          ...run.presentation,
+          motherEmbraceCount: count,
+        },
+      };
+      if (count >= 1 && count <= 3) {
+        this.bus.emit('audio:sfx', { sfxId: 'mist_dissipate' });
+        this.bus.emit('feel:shake', {
+          intensity: 'light',
+          reason: 'mother_embrace',
+        });
+      } else if (count === 4) {
+        this.bus.emit('audio:sfx', { sfxId: 'mist_shatter' });
+        this.bus.emit('feel:shake', {
+          intensity: 'medium',
+          reason: 'mother_shatter',
+        });
+      }
     }
 
     // #clue:<clueId>（幂等加入；后续同步 choice 预览自动解锁符合条件的白骰）
@@ -555,6 +665,17 @@ export class GameController {
       }
     }
 
+    // #vital:restore:all（第 2 章「再留一天」体格与定神满格恢复并解除濒危）
+    if (parsed.vitalRestoreAll) {
+      run = restoreAllVitals(run, this.content);
+      if (ephemeral.vitalDanger) {
+        ephemeral = {
+          ...ephemeral,
+          vitalDanger: null,
+        };
+      }
+    }
+
     // #vital:<health|morale>:<delta>
     for (const v of parsed.vitalsDelta) {
       const res = applyVitalDelta(
@@ -591,13 +712,15 @@ export class GameController {
       };
       this.bridge.setVariableSafe(flag.key, flag.value);
       if (flag.key === 'circe_stay_stage' && typeof flag.value === 'number') {
+        const clampedStage = Math.max(0, Math.min(5, Math.trunc(flag.value)));
         run = {
           ...run,
           presentation: {
             ...run.presentation,
-            circeStayStage: Math.max(0, Math.trunc(flag.value)),
+            circeStayStage: clampedStage,
           },
         };
+        run = clampVitalsToMax(run, this.content);
       }
     }
 
@@ -665,6 +788,20 @@ export class GameController {
       ephemeral = {
         ...ephemeral,
         screenMode: 'm1_summary',
+      };
+      shouldAutosave = true;
+      haltedFlow = true;
+    }
+
+    // #m2_complete
+    if (parsed.m2Complete) {
+      if (!meta.completedM2) {
+        meta = { ...meta, completedM2: true };
+        metaChanged = true;
+      }
+      ephemeral = {
+        ...ephemeral,
+        screenMode: 'm2_summary',
       };
       shouldAutosave = true;
       haltedFlow = true;
@@ -840,13 +977,71 @@ export class GameController {
     state: GameStoreState,
     archetypeId: string,
     customAttributes?: Partial<Record<AttributeId, number>>,
+    startSceneId?: string,
   ): GameStoreState {
-    const initialRun = createRunStateFromArchetype(
+    let initialRun = createRunStateFromArchetype(
       archetypeId,
       this.content,
       customAttributes,
     );
     this.checkpoints.clear();
+
+    const targetSceneId =
+      startSceneId && startSceneId !== M1_SCENE_IDS.TROJAN_HORSE
+        ? startSceneId
+        : M1_SCENE_IDS.TROJAN_HORSE;
+
+    let preferredStartKnot: string | undefined;
+    let fallbackChapterIntro: string | undefined;
+
+    if (targetSceneId === M2_SCENE_IDS.CIRCE_COURTYARD) {
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.OLIVE_RING).run;
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.WINESKIN).run;
+      const targetScene = this.content.scenes[targetSceneId];
+      initialRun = {
+        ...initialRun,
+        sceneId: targetSceneId,
+        camera: targetScene
+          ? { ...targetScene.defaultCamera }
+          : { ...DEFAULT_CAMERA },
+        supplies: {
+          health: Math.max(2, initialRun.supplies.health),
+          morale: Math.max(2, initialRun.supplies.morale),
+        },
+        presentation: {
+          ...initialRun.presentation,
+          objectiveText: '踏入喀耳刻的大理石庭院，查明失踪船员的下落。',
+          ambienceId: targetScene?.ambience ?? 'amb_circe_hearth',
+        },
+      };
+      preferredStartKnot = 'ch2_courtyard_entry';
+      fallbackChapterIntro =
+        '海船停泊在艾艾亚岛温暖如春的浅湾。大理石回廊后传来织布机与蜜酒的香气。';
+    } else if (targetSceneId === M2_SCENE_IDS.UNDERWORLD_PIT) {
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.OLIVE_RING).run;
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.WINESKIN).run;
+      initialRun = giveItem(initialRun, M2_ITEM_IDS.MOLY_HERB).run;
+      const targetScene = this.content.scenes[targetSceneId];
+      initialRun = {
+        ...initialRun,
+        sceneId: targetSceneId,
+        camera: targetScene
+          ? { ...targetScene.defaultCamera }
+          : { ...DEFAULT_CAMERA },
+        supplies: {
+          health: Math.max(2, initialRun.supplies.health),
+          morale: Math.max(2, initialRun.supplies.morale),
+        },
+        presentation: {
+          ...initialRun.presentation,
+          objectiveText: '在冥河血坑献祭黑羊，向盲眼先知与亡魂寻回归乡航路。',
+          ambienceId: targetScene?.ambience ?? 'amb_underworld_wind',
+        },
+      };
+      preferredStartKnot = 'ch3_pit_entry';
+      fallbackChapterIntro =
+        '无风的铅灰海域尽头是焦黑冻土。祭血刚刚渗进浅坑，苍白冷雾里已响起无数低语。';
+    }
 
     if (this.bridge.isLoaded()) {
       this.bridge.reset();
@@ -872,14 +1067,52 @@ export class GameController {
     this.currentRunRef = nextState.run;
     if (this.bridge.isLoaded()) {
       const entryScene = this.content.scenes[initialRun.sceneId];
-      if (
-        !this.bridge.canContinue() &&
-        entryScene?.entryKnot &&
-        this.bridge.hasKnot(entryScene.entryKnot)
-      ) {
-        this.bridge.choosePath(entryScene.entryKnot, true);
+      if (targetSceneId !== M1_SCENE_IDS.TROJAN_HORSE) {
+        const knotToEnter =
+          preferredStartKnot && this.bridge.hasKnot(preferredStartKnot)
+            ? preferredStartKnot
+            : entryScene?.entryKnot && this.bridge.hasKnot(entryScene.entryKnot)
+              ? entryScene.entryKnot
+              : undefined;
+
+        this.bus.emit('audio:ambience', {
+          ambienceId: initialRun.presentation.ambienceId,
+        });
+        this.bus.emit('camera:focus', {
+          sceneId: initialRun.sceneId,
+          hotspotId: null,
+          camera: initialRun.camera,
+        });
+
+        if (knotToEnter) {
+          this.bridge.choosePath(knotToEnter, true);
+          nextState = this.stepStory(nextState);
+        } else if (fallbackChapterIntro) {
+          nextState = {
+            ...nextState,
+            run: this.appendDialogueEntries(nextState.run, [
+              {
+                id: this.nextEntryId('dlg'),
+                speakerKind: 'narrator',
+                speakerId: 'narrator',
+                speakerName: '旁白',
+                text: fallbackChapterIntro,
+                timestamp: this.now(),
+                isRead: false,
+              },
+            ]),
+          };
+        }
+      } else {
+        if (
+          !this.bridge.canContinue() &&
+          entryScene?.entryKnot &&
+          this.bridge.hasKnot(entryScene.entryKnot)
+        ) {
+          this.bridge.choosePath(entryScene.entryKnot, true);
+        }
+        nextState = this.stepStory(nextState);
       }
-      nextState = this.stepStory(nextState);
     }
 
     this.autosaveRun(nextState.run);

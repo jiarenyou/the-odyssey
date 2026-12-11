@@ -247,7 +247,12 @@ export function DiscoShell() {
   const objectiveText =
     run.presentation.corruptedObjectiveText || run.presentation.objectiveText;
   const isCorruptedObjective = Boolean(run.presentation.corruptedObjectiveText);
-  const circeOpacity = Math.min(0.85, run.presentation.circeStayStage * 0.16);
+  const circeStage = Math.max(
+    0,
+    Math.min(5, Math.trunc(run.presentation.circeStayStage ?? 0)),
+  );
+  const isCorruptedAmberGlow = isCorruptedObjective && circeStage >= 2;
+  const circeOpacity = Math.min(0.88, circeStage * 0.175);
   const isHomecomerFade =
     ephemeral.screenMode === 'ending' &&
     run.presentation.activeEndingId === 'homecomer';
@@ -281,14 +286,15 @@ export function DiscoShell() {
           }}
         />
 
-        {/* 第 2 章喀耳刻温水留宿琥珀滤镜 */}
-        {run.presentation.circeStayStage > 0 && (
-          <div
-            className="disco-circe-amber-overlay"
-            style={{ opacity: circeOpacity }}
-            aria-hidden="true"
-          />
-        )}
+        {/* 第 2 章喀耳刻温水留宿琥珀滤镜（常驻平滑过渡，0 时透明消退） */}
+        <div
+          className="disco-circe-amber-overlay"
+          style={{
+            opacity: circeOpacity,
+            ['--circe-warmth' as string]: (circeStage / 5).toFixed(2),
+          }}
+          aria-hidden="true"
+        />
 
         {/* 濒危抢救边缘心跳警示 */}
         {ephemeral.vitalDanger && (
@@ -303,7 +309,7 @@ export function DiscoShell() {
           <div
             className={`objective-capsule${
               isCorruptedObjective ? ' objective-capsule--corrupted' : ''
-            }`}
+            }${isCorruptedAmberGlow ? ' objective-capsule--corrupted-glow' : ''}`}
           >
             <div className="objective-meta-row">
               <span className="objective-chapter">

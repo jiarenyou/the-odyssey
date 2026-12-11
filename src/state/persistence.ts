@@ -202,6 +202,7 @@ export function createDefaultMetaState(): MetaState {
     settings: { ...DEFAULT_SETTINGS },
     unlockedEndings: [],
     completedM1: false,
+    completedM2: false,
   };
 }
 

@@ -339,6 +339,7 @@ export type ScreenMode =
   | 'playing'
   | 'collapse_detour'
   | 'm1_summary'
+  | 'm2_summary'
   | 'ending';
 
 // ============================================================================
@@ -368,6 +369,8 @@ export interface PresentationState {
   circeStayStage: number;
   /** 第 2 章静默篡改后的任务志覆写文本 */
   corruptedObjectiveText?: string | null;
+  /** 第 3 章亡母冷雾岸：扑空拥抱次数（0..4；4 表示彻底碎裂成冷灰） */
+  motherEmbraceCount?: number;
   /** 第 4 章九日漂流 HUD 碎裂阶段（0..4） */
   hudShatterLevel: number;
   /** collapse_detour 模式下的中途岔路/崩溃 ID */
@@ -437,6 +440,7 @@ export interface MetaState {
   settings: GameSettings;
   unlockedEndings: string[];
   completedM1: boolean;
+  completedM2?: boolean;
 }
 
 export interface EphemeralState {
