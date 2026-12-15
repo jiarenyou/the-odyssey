@@ -1,0 +1,72 @@
+{
+  "id": "scene_11_olive_bed_dawn",
+  "chapter": 5,
+  "chapterLabel": "终幕 · 伊塔卡的清晨",
+  "title": "活橄榄树婚床",
+  "subtitle": "爱琴海第一缕淡金晨光穿过石窗，照亮那张绕着活橄榄树干亲手凿出的婚床；佩涅罗珀静静站在床畔。",
+  "image": "images/scenes/scene_11_olive_bed_dawn.webp",
+  "ambience": "amb_circe_hearth",
+  "particlePreset": "dust_motes",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch5_bed_entry",
+  "hotspots": [
+    {
+      "id": "hs_bed_olive_tree",
+      "kind": "talk",
+      "label": "扎根大地的活橄榄树婚床",
+      "subtitle": "粗壮的老橄榄树干直接从石室泥土里长成床柱，佩涅罗珀站在晨光边缘，等你回答最后一个试探",
+      "polygon": "640,210 1325,215 1355,895 615,890",
+      "labelAnchor": {
+        "x": 980,
+        "y": 185
+      },
+      "focusCamera": {
+        "x": 0.5,
+        "y": 0.52,
+        "zoom": 1.24
+      },
+      "inkKnot": "ch5_bed_hs_olive_tree",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_bed_sea_window",
+      "kind": "inspect",
+      "label": "晨光海湾石窗",
+      "subtitle": "敞开的石窗外吹来带着咸味与野百里香气息的伊塔卡早风，远处港湾正泛起淡白微浪",
+      "polygon": "115,175 510,180 520,715 105,710",
+      "labelAnchor": {
+        "x": 310,
+        "y": 155
+      },
+      "focusCamera": {
+        "x": 0.18,
+        "y": 0.44,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch5_bed_hs_sea_window",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_bed_loom_table",
+      "kind": "inspect",
+      "label": "石桌婚戒与织梭",
+      "subtitle": "窗畔矮石桌上并排放着一把磨亮的橄榄木织梭、半卷拆而复织的素白亚麻线与旧油灯",
+      "polygon": "1410,515 1825,520 1840,925 1395,920",
+      "labelAnchor": {
+        "x": 1615,
+        "y": 490
+      },
+      "focusCamera": {
+        "x": 0.82,
+        "y": 0.68,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch5_bed_hs_loom_table",
+      "conditionVar": null
+    }
+  ]
+}
