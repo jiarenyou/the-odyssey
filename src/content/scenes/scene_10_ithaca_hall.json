@@ -1,0 +1,117 @@
+{
+  "id": "scene_10_ithaca_hall",
+  "chapter": 5,
+  "chapterLabel": "第五章 · 无名乞丐",
+  "title": "烟火大厅与十二铁斧",
+  "subtitle": "烟火缭绕的橡木长桌旁坐满傲慢求婚者；正中石柱立着十二把带孔铁斧与古角弓，高阶织机旁端坐着沉默凝视的佩涅罗珀。",
+  "image": "images/scenes/scene_10_ithaca_hall.webp",
+  "ambience": "amb_circe_hearth",
+  "particlePreset": "embers_smoke",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch5_hall_entry",
+  "hotspots": [
+    {
+      "id": "hs_hall_antinous",
+      "kind": "talk",
+      "label": "长宴桌与安提诺俄斯",
+      "subtitle": "首席求婚者斜倚在雕花橡木长桌旁，正眯起傲慢双目打量你这身沾灰的乞丐破布",
+      "polygon": "135,280 580,285 605,710 120,705",
+      "labelAnchor": {
+        "x": 360,
+        "y": 255
+      },
+      "focusCamera": {
+        "x": 0.2,
+        "y": 0.48,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch5_hall_hs_antinous",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_hall_stool_endure"
+      ]
+    },
+    {
+      "id": "hs_hall_footstool",
+      "kind": "inspect",
+      "label": "被踢翻的橡木脚凳与麦饼屑",
+      "subtitle": "厚重的旧橡木脚凳横倒在石板地上，旁边散落着几块沾了炉灰的粗大麦饼碎屑",
+      "polygon": "205,735 615,740 635,985 185,980",
+      "labelAnchor": {
+        "x": 410,
+        "y": 715
+      },
+      "focusCamera": {
+        "x": 0.22,
+        "y": 0.82,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch5_hall_hs_footstool",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_hall_great_bow",
+      "kind": "inspect",
+      "label": "古角弓与十二把带孔铁斧",
+      "subtitle": "十二把铁斧沿石板笔直列成一线，乌黑油亮的伊塔卡古角弓静静横在中央石柱前的木架上",
+      "polygon": "745,260 1165,260 1190,895 725,895",
+      "labelAnchor": {
+        "x": 955,
+        "y": 230
+      },
+      "focusCamera": {
+        "x": 0.5,
+        "y": 0.56,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch5_hall_hs_great_bow",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_hall_string_bow"
+      ]
+    },
+    {
+      "id": "hs_hall_penelope",
+      "kind": "talk",
+      "label": "高阶织机旁的佩涅罗珀",
+      "subtitle": "鬓角隐现银丝的女主人端坐于高阶织机前，隔着摇曳炉火不动声色地审视大厅中的每一个人",
+      "polygon": "1260,310 1650,315 1675,920 1245,915",
+      "labelAnchor": {
+        "x": 1455,
+        "y": 280
+      },
+      "focusCamera": {
+        "x": 0.74,
+        "y": 0.58,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch5_hall_hs_penelope",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_hall_penelope_riddle"
+      ]
+    },
+    {
+      "id": "hs_hall_chamber_door",
+      "kind": "travel",
+      "label": "挂织锦帷幔的内室暗门",
+      "subtitle": "大厅右后方垂着深色羊毛织锦帷幔，门后通往那间二十年无人挪动过半寸的内室",
+      "polygon": "1665,180 1875,185 1885,720 1655,715",
+      "labelAnchor": {
+        "x": 1765,
+        "y": 165
+      },
+      "focusCamera": {
+        "x": 0.86,
+        "y": 0.44,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch5_hall_hs_chamber_door",
+      "conditionVar": null
+    }
+  ]
+}

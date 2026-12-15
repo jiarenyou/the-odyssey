@@ -1,0 +1,96 @@
+{
+  "id": "scene_09_ithaca_gate",
+  "chapter": 5,
+  "chapterLabel": "第五章 · 无名乞丐",
+  "title": "伊塔卡宫门与老猎犬",
+  "subtitle": "二十年后的伊塔卡石砌宫门喧嚣破败；粪堆旁的老猎犬竖起灰白耳朵，石阶上醉醺醺的求婚者正举爵哄笑。",
+  "image": "images/scenes/scene_09_ithaca_gate.webp",
+  "ambience": "amb_horse_creak",
+  "particlePreset": "dust_motes",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch5_gate_entry",
+  "hotspots": [
+    {
+      "id": "hs_gate_argos",
+      "kind": "talk",
+      "label": "干草堆旁的老猎犬 · 阿尔戈斯",
+      "subtitle": "瘦骨嶙峋的灰毛老狗卧在墙根干草与粪堆上，浑浊双眼死死望向披着破麻布的你",
+      "polygon": "155,640 590,645 615,990 130,985",
+      "labelAnchor": {
+        "x": 370,
+        "y": 610
+      },
+      "focusCamera": {
+        "x": 0.22,
+        "y": 0.78,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch5_gate_hs_argos",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_gate_pillar_shadow",
+      "kind": "inspect",
+      "label": "石廊幽暗阴影死角",
+      "subtitle": "粗糙石灰岩廊柱在午后斜阳里投出一道狭长暗影，恰好错开了阶上醉汉的目光",
+      "polygon": "560,185 835,185 850,760 545,760",
+      "labelAnchor": {
+        "x": 695,
+        "y": 175
+      },
+      "focusCamera": {
+        "x": 0.36,
+        "y": 0.46,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch5_gate_hs_pillar_shadow",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_gate_shadow_spot"
+      ]
+    },
+    {
+      "id": "hs_gate_suitor_guards",
+      "kind": "talk",
+      "label": "举爵哄笑的求婚者守卫",
+      "subtitle": "两名满身烤羊脂与酒气的贵族扈从靠在宫门石阶上，正拿酒碗朝路过的乞丐指指点点",
+      "polygon": "1335,320 1790,325 1815,945 1315,940",
+      "labelAnchor": {
+        "x": 1560,
+        "y": 295
+      },
+      "focusCamera": {
+        "x": 0.8,
+        "y": 0.62,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch5_gate_hs_suitor_guards",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_gate_bluff_guards"
+      ]
+    },
+    {
+      "id": "hs_gate_hall_door",
+      "kind": "travel",
+      "label": "烟火橡木宫殿大门",
+      "subtitle": "厚重的旧橡木大门半掩着，门缝里飘出烤肉焦香、琴声与上百名恶客喧哗的醉笑",
+      "polygon": "880,190 1265,190 1280,785 865,785",
+      "labelAnchor": {
+        "x": 1070,
+        "y": 170
+      },
+      "focusCamera": {
+        "x": 0.56,
+        "y": 0.46,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch5_gate_hs_hall_door",
+      "conditionVar": null
+    }
+  ]
+}

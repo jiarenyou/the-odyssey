@@ -109,5 +109,61 @@
       "logic": 1
     },
     "grantsTag": "tiresias_oracle"
+  },
+  {
+    "id": "item_mast_rope",
+    "name": "浸蜡桅杆粗麻绳",
+    "englishName": "Wax-Soaked Mast Rope",
+    "slot": "worn",
+    "icon": "images/items/item_mast_rope.png",
+    "description": "在塞壬黑镜海前亲手绕上腕骨与胸膛的粗麻缆绳，绳股间浸透了温软蜂蜡与勒出的暗红血痕。",
+    "flavorText": "把它系紧在手腕上，不是为了证明你有多勇猛，而是因为你终于肯承认：面对某些声音，你信不过下一刻的自己。",
+    "skillModifiers": {
+      "endurance": 2,
+      "electrochem": -1
+    },
+    "grantsTag": "mast_oath"
+  },
+  {
+    "id": "item_philon_chart",
+    "name": "老舵手染血海图",
+    "englishName": "Philon's Bloodied Sea Chart",
+    "slot": "keepsake",
+    "icon": "images/items/item_philon_chart.png",
+    "description": "老舵手菲隆留在甲板上的旧羊皮海图，边角沾着咸涩海水与一道发暗的血掌印，伊塔卡的港口礁石被他用木炭描了三遍。",
+    "flavorText": "海图上标着十年的暗礁与季风，唯独没标哪一块悬崖会吞掉活人。可他直到最后一息，指尖依然按着归港的航线。",
+    "skillModifiers": {
+      "empathy": 2,
+      "logic": 1
+    },
+    "grantsTag": "philon_chart"
+  },
+  {
+    "id": "item_horn_bow",
+    "name": "伊塔卡古角弓",
+    "englishName": "Great Horn Bow of Ithaca",
+    "slot": "hand",
+    "icon": "images/items/item_horn_bow.png",
+    "description": "沉睡在内室木架上整整二十年的野山羊角复合长弓。弓臂乌黑油亮，未经火烤抹油便硬如铁梁，寻常壮汉连半寸都掰不动。",
+    "flavorText": "它不认特洛伊的战功，也不认酒桌上的大话。只有沾满海盐、老茧与悔意的那双旧手，才能听见弓弦如燕鸣般清亮地合上。",
+    "skillModifiers": {
+      "authority": 2,
+      "endurance": 1
+    },
+    "grantsTag": "ithaca_bow"
+  },
+  {
+    "id": "item_olive_key",
+    "name": "橄榄木内室铜钥",
+    "englishName": "Olive-Wood Chamber Key",
+    "slot": "keepsake",
+    "icon": "images/items/item_olive_key.png",
+    "description": "一柄打磨得温润发亮的青铜长钥，钥柄嵌着一小截伊塔卡老橄榄木，常年贴身放在织机旁的亚麻布囊里。",
+    "flavorText": "它能推开挂着织锦帷幔的内室暗门，却拧不开二十年隔阂出来的沉默。真正能让那扇门向你敞开的，是屋里那棵谁也搬不动的树。",
+    "skillModifiers": {
+      "inland": 1,
+      "empathy": 1
+    },
+    "grantsTag": "olive_chamber"
   }
 ]

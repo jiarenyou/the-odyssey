@@ -117,5 +117,56 @@
     },
     "effectSummary": "研究期：共情 -1｜定型后：内陆海 +2，洞察 +1；在失去的冷灰中淬炼清醒视线。",
     "chapter": 3
+  },
+  {
+    "id": "th_wax_oath",
+    "name": "蜂蜡与麻绳的誓言",
+    "englishName": "Oath of Wax and Hemp",
+    "problemText": "你把温热的蜂蜡揉进弟兄们的耳朵，再让他们用沾满海盐的粗麻绳把你死死捆在主桅上。勒进皮肉的麻绳火辣辣地疼，可比绳结更刺痛的，是你头一回向整条船承认：哪怕是特洛伊破城者，独自听见心底最深处的呼唤时，也会像傻瓜一样跳海。",
+    "solutionText": "真正的强悍从来不是假装自己刀枪不入，而是在风暴还没抬头之前，先替未来的弱点打好死结。你用麻绳锁住了双手，反而替自己保住了继续往前划的自由。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "halflife": -1
+    },
+    "internalizedModifiers": {
+      "endurance": 2,
+      "logic": 1
+    },
+    "effectSummary": "研究期：血勇 -1｜定型后：忍耐 +2，洞察 +1；以清醒边界约束失控冲动。",
+    "chapter": 4
+  },
+  {
+    "id": "th_mortal_boundary",
+    "name": "凡人的边界",
+    "englishName": "The Mortal Boundary",
+    "problemText": "在斯库拉与卡律布狄斯夹出的黑岩一线天里，你这辈子最引以为傲的脑子第一次彻底哑火。哪怕把十年的海图、风向、潮汐全算到极致，两颗骰子依然在半空裂成了一捧冷灰。没有零伤亡的奇迹，也没有全员生还的巧局。",
+    "solutionText": "此处无解，因为你不是神。神明站在云端掷下棋子，输赢都不用沾血；凡人只能站在漏水的甲板上，背着救不回来的名字继续往前走。承认自己救不了所有人，不是认输，而是终于学会像一个凡人那样承担重量。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "empathy": 2,
+      "inland": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：共情 +2，内陆海 +1；直面凡人局限并背负真实代价。",
+    "chapter": 4
+  },
+  {
+    "id": "th_old_dog_tail",
+    "name": "粪堆旁摇动的尾巴",
+    "englishName": "Tail Wagging on the Dung Heap",
+    "problemText": "整座王宫的石阶上坐满饮酒哄笑的贵客，没人多看你这身破麻布一眼。唯有干草与粪堆旁那头生满蜱虫、连站都站不起来的瞎眼老狗，在闻见你身上二十年前留下的气味时，拼尽最后一口气把双耳垂了下来，极轻极慢地摇了摇尾巴。",
+    "solutionText": "二十年的风霜能改掉你的嗓音、压弯你的肩背、把伊塔卡之王磨成满脸皱纹的无名乞丐，却骗不过一只守着旧门坎等了半辈子的老猎犬。世上最沉的归乡凭证，既不是王冠，也不是史诗，而是那一下落进干草堆里的轻响。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "rhetoric": -1
+    },
+    "internalizedModifiers": {
+      "empathy": 2,
+      "endurance": 1
+    },
+    "effectSummary": "研究期：诡辩 -1｜定型后：共情 +2，忍耐 +1；守住无声忠诚带来的滚烫温度。",
+    "chapter": 5
   }
 ]

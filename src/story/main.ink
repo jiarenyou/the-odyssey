@@ -1,5 +1,12 @@
-// 《奥德赛：无名之舟》v4.0 — 0~3 章连贯主入口剧本（M1 + M2）
-// 模块化组织：序章木马腹舱 + 第一章独眼巨人洞穴与甲板 + 第二章喀耳刻之岛 + 第三章冥界血坑
+// 《奥德赛：无名之舟》v4.0 — 0~5 章完整史诗闭环主入口剧本（M1 + M2 + M3）
+// 模块化组织：序章木马腹舱 + 第一章独眼巨人 + 第二章喀耳刻 + 第三章冥界血坑 + 第四章塞壬与海峡 + 第五章伊塔卡与四大并列终局
+
+// ============================================================================
+// 外部引擎桥接函数声明（运行时由 Track B GameController 绑定覆盖，兜底函数在文末）
+// ============================================================================
+EXTERNAL thought_internalized(thoughtId)
+EXTERNAL has_clue(clueId)
+EXTERNAL has_item(itemId)
 
 // ============================================================================
 // 运行时检定桥接变量（由 Track B InkBridge / gameController 写入）
@@ -72,6 +79,38 @@ VAR ch3_mother_resolved = false
 VAR ch3_tiresias_talked = false
 VAR ch3_tiresias_resolved = false
 
+// 第四章 · 塞壬黑镜海与双海怪海峡全局状态
+VAR sealed_attr = ""
+VAR toldCrewTruth = false
+VAR ch4_mast_bound = false
+VAR ch4_rowers_seen = false
+VAR ch4_mirror_read = false
+VAR ch4_sirens_passed = false
+VAR ch4_whirlpool_seen = false
+VAR ch4_cliffs_seen = false
+VAR ch4_philon_seen = false
+VAR ch4_castor_steadied = false
+VAR ch4_strait_shattered = false
+VAR ch4_strait_resolved = false
+
+// 第五章 · 伊塔卡无名乞丐与终幕状态
+VAR greetedArgos = false
+VAR ch5_gate_blind_spot = false
+VAR ch5_gate_guards_passed = false
+VAR ch5_argos_resolved = false
+VAR ch5_argos_cold = false
+VAR ch5_footstool_seen = false
+VAR ch5_stool_resolved = false
+VAR ch5_hall_bloodbath = false
+VAR ch5_hall_brawl = false
+VAR ch5_penelope_talked = false
+VAR ch5_penelope_trusted = false
+VAR ch5_bow_inspected = false
+VAR ch5_bow_resolved = false
+VAR ch5_hall_verdict = ""
+VAR ch5_bed_window_seen = false
+VAR ch5_bed_table_seen = false
+
 // ============================================================================
 // 章节剧本模块引入
 // ============================================================================
@@ -80,6 +119,21 @@ INCLUDE m1_ch1_cave.ink
 INCLUDE m1_ch1_deck.ink
 INCLUDE m2_ch2_circe.ink
 INCLUDE m2_ch3_underworld.ink
+INCLUDE m3_ch4_sirens.ink
+INCLUDE m3_ch5_ithaca.ink
+INCLUDE m3_endings.ink
 
 // 开局直入序章木马腹舱
 -> prologue_horse_entry
+
+// ============================================================================
+// 外部函数安全回退（供纯 inkjs 无头运行时兜底）
+// ============================================================================
+=== function thought_internalized(thoughtId) ===
+~ return false
+
+=== function has_clue(clueId) ===
+~ return false
+
+=== function has_item(itemId) ===
+~ return false

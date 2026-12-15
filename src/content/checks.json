@@ -717,5 +717,425 @@
     ],
     "xpOnSuccess": 25,
     "xpOnFail": 10
+  },
+  {
+    "id": "chk_siren_mirror_read",
+    "kind": "white",
+    "skill": "inland",
+    "secondarySkill": "logic",
+    "tier": "medium",
+    "dc": 10,
+    "title": "凝视黑曜石镜面静水，从扭曲倒影里辨出塞壬歌声的暗潮漏洞",
+    "modifiers": [
+      {
+        "id": "mod_siren_mirror_rowers",
+        "label": "看清耳塞蜂蜡的船员全然不受海面异象扰动",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_siren_rowers_wax"
+      },
+      {
+        "id": "mod_siren_mirror_rope",
+        "label": "随身携带浸蜡桅杆粗麻绳",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_mast_rope"
+      },
+      {
+        "id": "mod_siren_mirror_staff",
+        "label": "持握：先知的黄金路引木杖",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_golden_staff"
+      },
+      {
+        "id": "mod_siren_mirror_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_siren_mirror_oath",
+        "label": "已内在化：《蜂蜡与麻绳的誓言》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_wax_oath"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_siren_endure_song",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "inland",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "死咬麻绳勒出的血味，扛住塞壬直刺记忆缝隙的合声",
+    "modifiers": [
+      {
+        "id": "mod_siren_endure_oath",
+        "label": "已在主桅立誓封口并系死麻绳",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_siren_mast_oath"
+      },
+      {
+        "id": "mod_siren_endure_mirror",
+        "label": "从黑镜水面识破塞壬借回声伪装旧梦的伎俩",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_siren_mirror_flaw"
+      },
+      {
+        "id": "mod_siren_endure_rowers",
+        "label": "记牢菲隆与卡斯托耳塞蜂蜡后铁打的誓约",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_siren_rowers_wax"
+      },
+      {
+        "id": "mod_siren_endure_rope",
+        "label": "佩戴：浸蜡桅杆粗麻绳",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_mast_rope"
+      },
+      {
+        "id": "mod_siren_endure_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_strait_steady_castor",
+    "kind": "white",
+    "skill": "authority",
+    "secondarySkill": "empathy",
+    "tier": "medium",
+    "dc": 10,
+    "title": "喝住右舷按剑发红眼的卡斯托，让他在迷雾扑下前稳住盾阵",
+    "modifiers": [
+      {
+        "id": "mod_strait_castor_cliffs",
+        "label": "已摸清右舷峭壁浓雾中六道巨影的伏击高度",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_strait_cliffs"
+      },
+      {
+        "id": "mod_strait_castor_philon",
+        "label": "与死压舵柄的菲隆核对好船速与转向极限",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_strait_philon_helm"
+      },
+      {
+        "id": "mod_strait_castor_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_strait_castor_oar",
+        "label": "持握：血泡旧船桨",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_blistered_oar"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_strait_impossible_chart",
+    "kind": "white",
+    "skill": "logic",
+    "secondarySkill": "rhetoric",
+    "tier": "legendary",
+    "dc": 20,
+    "title": "调动全部海图经验，算出零伤亡穿过海峡的完美航线",
+    "shatterOnRoll": true,
+    "modifiers": [
+      {
+        "id": "mod_impossible_whirlpool",
+        "label": "测算过卡律布狄斯吞吐黑水的呼吸间隔",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_strait_whirlpool"
+      },
+      {
+        "id": "mod_impossible_cliffs",
+        "label": "标出右舷峭壁六道巨影的扑击死角",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_strait_cliffs"
+      },
+      {
+        "id": "mod_impossible_philon",
+        "label": "老舵手菲隆死压舵柄换来的半丈余量",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_strait_philon_helm"
+      },
+      {
+        "id": "mod_impossible_castor",
+        "label": "卡斯托在右舷稳住的青铜盾线",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_strait_castor_shield"
+      },
+      {
+        "id": "mod_impossible_staff",
+        "label": "随身携带先知的黄金路引木杖",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_golden_staff"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 25
+  },
+  {
+    "id": "chk_gate_shadow_spot",
+    "kind": "white",
+    "skill": "logic",
+    "secondarySkill": "inland",
+    "tier": "medium",
+    "dc": 10,
+    "title": "借石廊幽暗死角测算守卫视线与阶梯盲区",
+    "modifiers": [
+      {
+        "id": "mod_gate_shadow_suitors",
+        "label": "早已掌握伊塔卡求婚者盘踞宫门的暗讯",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_suitors_intel"
+      },
+      {
+        "id": "mod_gate_shadow_agamemnon",
+        "label": "铭记阿伽门农“暗入家门、先观敌情”的血训",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_pit_agamemnon_warn"
+      },
+      {
+        "id": "mod_gate_shadow_chart",
+        "label": "随身携带老舵手染血海图",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_philon_chart"
+      },
+      {
+        "id": "mod_gate_shadow_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      },
+      {
+        "id": "mod_gate_shadow_boundary",
+        "label": "已内在化：《凡人的边界》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_mortal_boundary"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_gate_bluff_guards",
+    "kind": "white",
+    "skill": "rhetoric",
+    "secondarySkill": "endurance",
+    "tier": "medium",
+    "dc": 10,
+    "title": "弓腰装聋作哑，用老乞丐的浑话搪塞醉醺醺的求婚者守卫",
+    "modifiers": [
+      {
+        "id": "mod_gate_bluff_blindspot",
+        "label": "已摸清宫门廊柱的视线死角与醉汉反应迟滞",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_gate_blind_spot"
+      },
+      {
+        "id": "mod_gate_bluff_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 2,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      },
+      {
+        "id": "mod_gate_bluff_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      },
+      {
+        "id": "mod_gate_bluff_sweater",
+        "label": "披挂：织了一半的旧毛衣",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_half_sweater"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_hall_stool_endure",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "empathy",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "咽下喉头铁锈，弯腰拾起沾灰的麦饼屑退回石柱阴影",
+    "modifiers": [
+      {
+        "id": "mod_stool_angle",
+        "label": "提前看过脚凳落点与石板地上的麦饼屑",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_hall_footstool_angle"
+      },
+      {
+        "id": "mod_stool_blindspot",
+        "label": "熟悉宫门与大厅石柱间的隐身死角",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_gate_blind_spot"
+      },
+      {
+        "id": "mod_stool_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 2,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      },
+      {
+        "id": "mod_stool_dog",
+        "label": "已内在化：《粪堆旁摇动的尾巴》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_old_dog_tail"
+      },
+      {
+        "id": "mod_stool_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_stool_argos_alert",
+        "label": "宫门公开唤狗引来求婚者守卫紧盯怀疑",
+        "delta": -2,
+        "source": "story",
+        "requiresFlag": "greetedArgos"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_hall_penelope_riddle",
+    "kind": "white",
+    "skill": "empathy",
+    "secondarySkill": "rhetoric",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "隔着炉火暗语对答，让佩涅罗珀从乞丐声音里听出二十年前的旧痕",
+    "modifiers": [
+      {
+        "id": "mod_penelope_loom",
+        "label": "看懂高阶织机上夜拆昼织的细密旧线头",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_hall_penelope_loom"
+      },
+      {
+        "id": "mod_penelope_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 2,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_penelope_sweater",
+        "label": "披挂：织了一半的旧毛衣",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_half_sweater"
+      },
+      {
+        "id": "mod_penelope_th_sweater",
+        "label": "已内在化：《半截旧毛衣》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_half_sweater"
+      },
+      {
+        "id": "mod_penelope_th_dog",
+        "label": "已内在化：《粪堆旁摇动的尾巴》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_old_dog_tail"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_hall_string_bow",
+    "kind": "red",
+    "skill": "authority",
+    "secondarySkill": "endurance",
+    "tier": "formidable",
+    "dc": 14,
+    "title": "把二十年归途上每一道伤痕与念想搭上弓弦，拉满古角弓！",
+    "bonusPerInternalizedThought": 2,
+    "modifiers": [
+      {
+        "id": "mod_bow_balance",
+        "label": "细细验过古角弓虫蛀与十二把铁斧孔的准线",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_hall_bow_balance"
+      },
+      {
+        "id": "mod_bow_penelope",
+        "label": "炉边暗语唤醒了沉睡二十年的归家誓约",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_hall_penelope_loom"
+      },
+      {
+        "id": "mod_bow_horn_bow",
+        "label": "持握：伊塔卡古角弓",
+        "delta": 2,
+        "source": "item",
+        "requiresEquippedItem": "item_horn_bow"
+      },
+      {
+        "id": "mod_bow_philon_chart",
+        "label": "随身携带老舵手染血海图",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_philon_chart"
+      }
+    ],
+    "xpOnSuccess": 35,
+    "xpOnFail": 25
   }
 ]

@@ -1,0 +1,96 @@
+{
+  "id": "scene_07_siren_mast",
+  "chapter": 4,
+  "chapterLabel": "第四章 · 铁律与边界",
+  "title": "塞壬黑镜海与主桅",
+  "subtitle": "海面平展如一面漆黑古铜镜，白骨荒礁在浓雾中若隐若现；主桅粗麻绳与温软蜂蜡正静候你的立誓。",
+  "image": "images/scenes/scene_07_siren_mast.webp",
+  "ambience": "amb_storm_sea",
+  "particlePreset": "cold_mist",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch4_siren_entry",
+  "hotspots": [
+    {
+      "id": "hs_siren_mast",
+      "kind": "inspect",
+      "label": "粗麻绳主桅与蜂蜡木钵",
+      "subtitle": "浸透海盐的粗麻缆绳缠绕在松木主桅上，脚边木钵里盛着揉软的淡黄蜂蜡",
+      "polygon": "845,120 1075,120 1095,880 820,880",
+      "labelAnchor": {
+        "x": 960,
+        "y": 175
+      },
+      "focusCamera": {
+        "x": 0.5,
+        "y": 0.48,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch4_siren_hs_mast",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_siren_rowers",
+      "kind": "talk",
+      "label": "耳塞蜂蜡的菲隆与卡斯托",
+      "subtitle": "老舵手与独臂老兵已用蜂蜡堵死双耳，正沉默机械地把白蜡木桨压进黑水",
+      "polygon": "155,540 650,535 695,970 120,975",
+      "labelAnchor": {
+        "x": 410,
+        "y": 510
+      },
+      "focusCamera": {
+        "x": 0.24,
+        "y": 0.72,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch4_siren_hs_rowers",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_siren_phantoms",
+      "kind": "talk",
+      "label": "白骨荒礁与塞壬羽翼幻影",
+      "subtitle": "远方惨白礁石间浮起半隐半现的羽翼剪影，宛如正用你最熟悉的声音呼唤你的真名",
+      "polygon": "1245,140 1815,145 1825,525 1230,520",
+      "labelAnchor": {
+        "x": 1525,
+        "y": 185
+      },
+      "focusCamera": {
+        "x": 0.78,
+        "y": 0.34,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch4_siren_hs_phantoms",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_siren_endure_song"
+      ]
+    },
+    {
+      "id": "hs_siren_mirror_water",
+      "kind": "inspect",
+      "label": "黑曜石镜面静水",
+      "subtitle": "船舷下方纹丝不动的墨黑水面，倒映出你苍白憔悴的脸与水底沉落的旧船骨",
+      "polygon": "1235,625 1820,620 1845,980 1210,985",
+      "labelAnchor": {
+        "x": 1520,
+        "y": 665
+      },
+      "focusCamera": {
+        "x": 0.78,
+        "y": 0.78,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch4_siren_hs_mirror_water",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_siren_mirror_read"
+      ]
+    }
+  ]
+}
