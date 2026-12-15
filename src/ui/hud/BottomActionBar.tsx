@@ -16,7 +16,12 @@ export function BottomActionBar({
   onToggleTabHighlight,
   onToggleDrawer,
 }: BottomActionBarProps) {
-  if (run.presentation.hudShatterLevel >= 4) {
+  const shatterLevel = Math.max(
+    0,
+    Math.min(4, Math.trunc(run.presentation.hudShatterLevel ?? 0)),
+  );
+
+  if (shatterLevel >= 4) {
     return null;
   }
 
@@ -24,7 +29,9 @@ export function BottomActionBar({
     (t) => t.status === 'discovered',
   ).length;
 
-  const opacity = run.presentation.hudShatterLevel >= 3 ? 0.45 : 1;
+  const inventoryPeeled = shatterLevel >= 1;
+  const mindAndSkillsPeeled = shatterLevel >= 2;
+  const heavilyWeathered = shatterLevel >= 3;
 
   const handleDrawer = (drawer: DrawerTab) => {
     audioEngine.playSfx('ui_click', 0.8);
@@ -33,8 +40,10 @@ export function BottomActionBar({
 
   return (
     <nav
-      className="bottom-action-bar"
-      style={{ opacity, transition: 'opacity 350ms ease' }}
+      className={`bottom-action-bar${
+        heavilyWeathered ? ' bottom-action-bar--shatter-3' : ''
+      }`}
+      data-hud-shatter={shatterLevel}
       aria-label="快捷功能栏"
     >
       <button
@@ -52,19 +61,29 @@ export function BottomActionBar({
 
       <button
         type="button"
-        className={`action-bar-btn${activeDrawer === 'character' ? ' action-bar-btn--active' : ''}`}
+        disabled={mindAndSkillsPeeled}
+        aria-hidden={mindAndSkillsPeeled}
+        tabIndex={mindAndSkillsPeeled ? -1 : 0}
+        className={`action-bar-btn${
+          activeDrawer === 'character' ? ' action-bar-btn--active' : ''
+        }${mindAndSkillsPeeled ? ' action-bar-btn--shattered' : ''}`}
         onClick={() => handleDrawer('character')}
       >
         <span>角色技能</span>
         <span className="action-bar-kbd">C</span>
-        {run.skillPoints > 0 && (
+        {run.skillPoints > 0 && !mindAndSkillsPeeled && (
           <span className="action-bar-dot">{run.skillPoints}</span>
         )}
       </button>
 
       <button
         type="button"
-        className={`action-bar-btn${activeDrawer === 'inventory' ? ' action-bar-btn--active' : ''}`}
+        disabled={inventoryPeeled}
+        aria-hidden={inventoryPeeled}
+        tabIndex={inventoryPeeled ? -1 : 0}
+        className={`action-bar-btn${
+          activeDrawer === 'inventory' ? ' action-bar-btn--active' : ''
+        }${inventoryPeeled ? ' action-bar-btn--shattered' : ''}`}
         onClick={() => handleDrawer('inventory')}
       >
         <span>随身器物</span>
@@ -73,12 +92,17 @@ export function BottomActionBar({
 
       <button
         type="button"
-        className={`action-bar-btn${activeDrawer === 'thoughts' ? ' action-bar-btn--active' : ''}`}
+        disabled={mindAndSkillsPeeled}
+        aria-hidden={mindAndSkillsPeeled}
+        tabIndex={mindAndSkillsPeeled ? -1 : 0}
+        className={`action-bar-btn${
+          activeDrawer === 'thoughts' ? ' action-bar-btn--active' : ''
+        }${mindAndSkillsPeeled ? ' action-bar-btn--shattered' : ''}`}
         onClick={() => handleDrawer('thoughts')}
       >
         <span>思维阁</span>
         <span className="action-bar-kbd">T</span>
-        {unslottedThoughts > 0 && (
+        {unslottedThoughts > 0 && !mindAndSkillsPeeled && (
           <span className="action-bar-dot">{unslottedThoughts}</span>
         )}
       </button>

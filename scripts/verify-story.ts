@@ -1,14 +1,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { M1_ARCHETYPE_IDS } from '../src/config/constants';
+import {
+  DEFAULT_THOUGHT_STEPS,
+  M1_ARCHETYPE_IDS,
+  M1_THOUGHT_IDS,
+  M2_THOUGHT_IDS,
+  M3_SCENE_IDS,
+  M3_THOUGHT_IDS,
+  OFFICIAL_ENDING_IDS,
+} from '../src/config/constants';
 import {
   buildContentBundleFromSources,
   type ContentBundle,
 } from '../src/kernel/contentRegistry';
 import { GameController } from '../src/kernel/gameController';
 import { EventBus } from '../src/kernel/eventBus';
-import type { GameEventMap } from '../src/kernel/types';
+import type { GameEventMap, RunState } from '../src/kernel/types';
 import { InkBridge } from '../src/narrative/InkBridge';
 import { CheckpointManager } from '../src/state/checkpoints';
 import { MemoryStorage, PersistenceManager } from '../src/state/persistence';
@@ -33,6 +41,8 @@ export interface VerifyStoryResult {
   ok: boolean;
   visitedKnots: string[];
   exploredChoices: number;
+  checkedFourEndings: boolean;
+  reachableEndings: string[];
   errors: string[];
 }
 
@@ -124,6 +134,7 @@ function drainCurrentFlow(
 
     if (
       state.ephemeral.screenMode === 'm1_summary' ||
+      state.ephemeral.screenMode === 'm2_summary' ||
       state.ephemeral.screenMode === 'ending'
     ) {
       break;
@@ -168,8 +179,337 @@ function drainCurrentFlow(
   return { state, choicesTaken };
 }
 
+function serializeCompiledStory(
+  compiledStory: ContentBundle['compiledStory'],
+): string {
+  if (!compiledStory) return '';
+  return typeof compiledStory === 'string'
+    ? compiledStory
+    : JSON.stringify(compiledStory);
+}
+
+function collectTopLevelKnotNames(compiledStory: ContentBundle['compiledStory']): string[] {
+  try {
+    const parsed =
+      typeof compiledStory === 'string'
+        ? (JSON.parse(compiledStory) as Record<string, unknown>)
+        : (compiledStory as Record<string, unknown> | null);
+    const root = parsed?.root;
+    if (!Array.isArray(root)) return [];
+    const last = root[root.length - 1];
+    if (!last || typeof last !== 'object' || Array.isArray(last)) return [];
+    return Object.keys(last as Record<string, unknown>).filter(
+      (k) => !k.startsWith('#') && k !== 'global decl',
+    );
+  } catch {
+    return [];
+  }
+}
+
+interface EndingExploreProfile {
+  name: string;
+  archetypeId: string;
+  rngValue: number;
+  internalizedThoughts: string[];
+  flags: Record<string, boolean | number | string>;
+}
+
+const ENDING_EXPLORE_PROFILES: readonly EndingExploreProfile[] = [
+  {
+    name: 'homecomer_path',
+    archetypeId: M1_ARCHETYPE_IDS.HOMESICK_MORTAL,
+    rngValue: 0.95,
+    internalizedThoughts: [
+      M1_THOUGHT_IDS.OUTIS,
+      M1_THOUGHT_IDS.SWALLOWED_SALT,
+      M2_THOUGHT_IDS.HALF_SWEATER,
+      M3_THOUGHT_IDS.MORTAL_BOUNDARY,
+    ],
+    flags: {
+      gotSuitorsIntel: true,
+      shoutedName: false,
+      stayedLong: false,
+      letMotherGo: true,
+      pettedArgosQuietly: true,
+    },
+  },
+  {
+    name: 'iron_throne_path',
+    archetypeId: M1_ARCHETYPE_IDS.CITY_BREAKER,
+    rngValue: 0.05,
+    internalizedThoughts: [
+      M1_THOUGHT_IDS.CITY_BREAKER_CURSE,
+      M1_THOUGHT_IDS.UNRULY_TONGUE,
+    ],
+    flags: {
+      gotSuitorsIntel: true,
+      shoutedName: true,
+      stayedLong: false,
+      suitorsAlerted: true,
+    },
+  },
+  {
+    name: 'golden_cup_path',
+    archetypeId: M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+    rngValue: 0.95,
+    internalizedThoughts: [M2_THOUGHT_IDS.WARM_NEST, M1_THOUGHT_IDS.OUTIS],
+    flags: {
+      gotSuitorsIntel: true,
+      stayedLong: true,
+      circe_stay_stage: 0,
+      keptGoldenCup: true,
+    },
+  },
+  {
+    name: 'nameless_stranger_path',
+    archetypeId: M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+    rngValue: 0.05,
+    internalizedThoughts: [M1_THOUGHT_IDS.OUTIS, M3_THOUGHT_IDS.WAX_OATH],
+    flags: {
+      gotSuitorsIntel: false,
+      outis_used: true,
+      shoutedName: false,
+    },
+  },
+];
+
+function applyProfileToRun(
+  run: RunState,
+  profile: EndingExploreProfile,
+  content: ContentBundle,
+  controller: GameController,
+): RunState {
+  const thoughts = { ...run.thoughts };
+  const thoughtSlots = [...run.thoughtSlots];
+  for (const tid of profile.internalizedThoughts) {
+    const def = content.thoughts[tid];
+    const req = def?.stepsRequired ?? DEFAULT_THOUGHT_STEPS;
+    thoughts[tid] = {
+      thoughtId: tid,
+      status: 'internalized',
+      stepsDone: req,
+      stepsRequired: req,
+    };
+    if (!thoughtSlots.includes(tid) && thoughtSlots.length < 4) {
+      thoughtSlots.push(tid);
+    }
+  }
+  const storyFlags = {
+    ...run.storyFlags,
+    ...profile.flags,
+  };
+  for (const [k, v] of Object.entries(profile.flags)) {
+    controller.getBridge().setVariableSafe(k, v);
+  }
+  return {
+    ...run,
+    thoughts,
+    thoughtSlots,
+    storyFlags,
+  };
+}
+
 /**
- * 无头遍历校验已编译的 odyssey.ink.json：验证开场流与全部场景热点在成/败双分支下均无死锁与运行时异常。
+ * 无头 BFS/多画像路径探索：当剧本包含第 4~5 章正式终局标签时，校验 4 大终局全部可达。
+ */
+export function exploreReachableEndings(
+  content: ContentBundle,
+  errors: string[],
+  maxExpandedStates = 480,
+): Set<string> {
+  const reachable = new Set<string>();
+  const allKnots = collectTopLevelKnotNames(content.compiledStory);
+  const candidateStartKnots = Array.from(
+    new Set([
+      ...allKnots.filter(
+        (k) =>
+          k === 'ch5_gate_entry' ||
+          k === 'ch5_hall_entry' ||
+          k.startsWith('ch5_ending') ||
+          k.startsWith('ending_') ||
+          k === 'endings_hub',
+      ),
+      ...Object.values(content.scenes)
+        .filter((s) => s.chapter >= 5)
+        .flatMap((s) => [
+          ...(s.entryKnot ? [s.entryKnot] : []),
+          ...s.hotspots.map((h) => h.inkKnot),
+        ]),
+    ]),
+  );
+
+  type QueueItem = {
+    state: GameStoreState;
+    rngValue: number;
+    depth: number;
+  };
+
+  for (const profile of ENDING_EXPLORE_PROFILES) {
+    if (OFFICIAL_ENDING_IDS.every((id) => reachable.has(id))) {
+      break;
+    }
+
+    const queue: QueueItem[] = [];
+    const seen = new Set<string>();
+
+    // Seed 1: 第五章直达入口
+    {
+      const controller = makeHeadlessController(content, profile.rngValue);
+      let state = controller.startNewGame(
+        makeBaseState(),
+        profile.archetypeId,
+        undefined,
+        M3_SCENE_IDS.ITHACA_GATE,
+      );
+      state = {
+        ...state,
+        run: applyProfileToRun(state.run, profile, content, controller),
+      };
+      queue.push({ state, rngValue: profile.rngValue, depth: 0 });
+    }
+
+    // Seed 2: 候选第 5 章 / 终局入口 Knot
+    for (const knot of candidateStartKnots) {
+      const controller = makeHeadlessController(content, profile.rngValue);
+      if (!controller.getBridge().hasKnot(knot)) continue;
+      let state = controller.startNewGame(
+        makeBaseState(),
+        profile.archetypeId,
+        undefined,
+        M3_SCENE_IDS.ITHACA_GATE,
+      );
+      state = {
+        ...state,
+        run: applyProfileToRun(state.run, profile, content, controller),
+      };
+      controller.getBridge().choosePath(knot, true);
+      state = controller.continueStory(state);
+      queue.push({ state, rngValue: profile.rngValue, depth: 0 });
+    }
+
+    let expanded = 0;
+    while (queue.length > 0 && expanded < maxExpandedStates) {
+      if (OFFICIAL_ENDING_IDS.every((id) => reachable.has(id))) {
+        break;
+      }
+
+      const item = queue.shift()!;
+      expanded += 1;
+
+      const controller = makeHeadlessController(content, item.rngValue);
+      if (item.state.run.inkStateJson) {
+        controller.getBridge().loadStateJson(item.state.run.inkStateJson);
+      }
+
+      let state = item.state;
+      let guard = 0;
+      while (guard < 80) {
+        guard += 1;
+        const inkErrors = controller.getBridge().getErrors();
+        if (inkErrors.length > 0) {
+          errors.push(
+            `[InkRuntime][EndingExplore:${profile.name}] ${inkErrors.join('; ')}`,
+          );
+          break;
+        }
+        if (state.ephemeral.screenMode === 'ending') {
+          if (state.run.presentation.activeEndingId) {
+            reachable.add(state.run.presentation.activeEndingId);
+          }
+          break;
+        }
+        if (state.ephemeral.screenMode === 'collapse_detour') {
+          break;
+        }
+        if (state.ephemeral.vitalDanger) {
+          const kind = state.ephemeral.vitalDanger.kind;
+          const rescued = controller.useEmergencySupply(state, kind);
+          if (!rescued.rescued) break;
+          state = rescued.state;
+          continue;
+        }
+        if (state.run.canContinue) {
+          state = controller.continueStory(state);
+          continue;
+        }
+        break;
+      }
+
+      if (state.ephemeral.screenMode === 'ending') {
+        if (state.run.presentation.activeEndingId) {
+          reachable.add(state.run.presentation.activeEndingId);
+        }
+        continue;
+      }
+
+      if (item.depth >= 18) {
+        continue;
+      }
+
+      const unlockedChoices = state.run.currentChoices.filter((c) => !c.disabled);
+      if (unlockedChoices.length > 0) {
+        for (const choice of unlockedChoices) {
+          const rngCandidates = choice.check ? [0.95, 0.05] : [item.rngValue];
+          for (const nextRng of rngCandidates) {
+            const branchCtrl = makeHeadlessController(content, nextRng);
+            if (state.run.inkStateJson) {
+              branchCtrl.getBridge().loadStateJson(state.run.inkStateJson);
+            }
+            const nextState = branchCtrl.selectChoice(state, choice.index);
+            const lastEntry = nextState.run.dialogueLog.at(-1);
+            const fp = [
+              nextState.run.sceneId,
+              nextState.ephemeral.screenMode,
+              nextState.run.presentation.activeEndingId ?? '',
+              lastEntry?.lineId ?? lastEntry?.text.slice(0, 24) ?? '',
+              nextState.run.currentChoices.map((c) => c.text.slice(0, 12)).join('|'),
+              nextRng,
+            ].join('::');
+
+            if (!seen.has(fp)) {
+              seen.add(fp);
+              queue.push({
+                state: nextState,
+                rngValue: nextRng,
+                depth: item.depth + 1,
+              });
+            }
+          }
+        }
+        continue;
+      }
+
+      // 若落在第 5 章场景自由探索态，顺次尝试未访问热点
+      const currentScene = content.scenes[state.run.sceneId];
+      if (currentScene && currentScene.chapter >= 5) {
+        for (const hs of currentScene.hotspots) {
+          if (state.run.visitedHotspots.includes(hs.id)) continue;
+          const hsCtrl = makeHeadlessController(content, item.rngValue);
+          if (state.run.inkStateJson) {
+            hsCtrl.getBridge().loadStateJson(state.run.inkStateJson);
+          }
+          if (!hsCtrl.getBridge().hasKnot(hs.inkKnot)) continue;
+          const nextState = hsCtrl.interactHotspot(state, hs.id);
+          const fp = `hs::${currentScene.id}::${hs.id}::${nextState.run.currentChoices.length}::${item.rngValue}`;
+          if (!seen.has(fp)) {
+            seen.add(fp);
+            queue.push({
+              state: nextState,
+              rngValue: item.rngValue,
+              depth: item.depth + 1,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return reachable;
+}
+
+/**
+ * 无头遍历校验已编译的 odyssey.ink.json：验证开场流与全部场景热点在成/败双分支下均无死锁与运行时异常；
+ * 当剧本包含第 4~5 章正式终局标签时，额外校验 4 大正式终局全部可达。
  */
 export function verifyCompiledStory(
   rootDir: string = ROOT_DIR,
@@ -181,6 +521,8 @@ export function verifyCompiledStory(
       ok: true,
       visitedKnots: [],
       exploredChoices: 0,
+      checkedFourEndings: false,
+      reachableEndings: [],
       errors: [],
     };
   }
@@ -198,6 +540,8 @@ export function verifyCompiledStory(
       ok: false,
       visitedKnots: [],
       exploredChoices: 0,
+      checkedFourEndings: false,
+      reachableEndings: [],
       errors: [
         `加载内容与编译剧本失败：${err instanceof Error ? err.message : String(err)}`,
       ],
@@ -264,11 +608,34 @@ export function verifyCompiledStory(
     }
   }
 
+  // 3. 若编译剧本包含第 4~5 章正式终局标签，断言 4 大正式终局全部可达
+  const storyText = serializeCompiledStory(content.compiledStory);
+  const hasAnyOfficialEndingTag = OFFICIAL_ENDING_IDS.some((id) =>
+    storyText.includes(`ending:${id}`),
+  );
+  let checkedFourEndings = false;
+  let reachableEndings: string[] = [];
+
+  if (hasAnyOfficialEndingTag) {
+    checkedFourEndings = true;
+    const found = exploreReachableEndings(content, errors);
+    reachableEndings = Array.from(found);
+    for (const requiredEnding of OFFICIAL_ENDING_IDS) {
+      if (!found.has(requiredEnding)) {
+        errors.push(
+          `[UnreachableEnding] 正式终局 "${requiredEnding}" 在无头路径模拟中未能抵达。`,
+        );
+      }
+    }
+  }
+
   return {
     skipped: false,
     ok: errors.length === 0,
     visitedKnots: Array.from(visitedKnots),
     exploredChoices,
+    checkedFourEndings,
+    reachableEndings,
     errors,
   };
 }
@@ -293,8 +660,11 @@ function main(): void {
     process.exit(1);
   }
 
+  const endingNote = result.checkedFourEndings
+    ? `，4 大终局全可达（${result.reachableEndings.join(' / ')}）`
+    : '';
   console.log(
-    `[verify:story] 无头叙事验证通过（已遍历 ${result.visitedKnots.length} 个热点 Knot，累计演练 ${result.exploredChoices} 次分支选择，0 死锁 0 异常）。`,
+    `[verify:story] 无头叙事验证通过（已遍历 ${result.visitedKnots.length} 个热点 Knot，累计演练 ${result.exploredChoices} 次分支选择${endingNote}，0 死锁 0 异常）。`,
   );
 }
 

@@ -4,6 +4,7 @@ import {
   ATTRIBUTE_IDS,
   M1_SCENE_IDS,
   M2_SCENE_IDS,
+  M3_SCENE_IDS,
   MAX_SKILL_RANK,
   SCENE_IMAGE_PATHS,
   SKILL_IDS,
@@ -25,8 +26,8 @@ export interface StartChapterOption {
 export const START_CHAPTER_OPTIONS: readonly StartChapterOption[] = [
   {
     sceneId: M1_SCENE_IDS.TROJAN_HORSE,
-    label: '序章·木马腹舱（完整史诗）',
-    shortNote: '从特洛伊破城之夜起航',
+    label: '序章·木马腹舱',
+    shortNote: '从特洛伊破城之夜起航（完整史诗）',
   },
   {
     sceneId: M2_SCENE_IDS.CIRCE_COURTYARD,
@@ -37,6 +38,16 @@ export const START_CHAPTER_OPTIONS: readonly StartChapterOption[] = [
     sceneId: M2_SCENE_IDS.UNDERWORLD_PIT,
     label: '第三章·冥界血坑',
     shortNote: '直达冥河血坑与亡母冷雾岸',
+  },
+  {
+    sceneId: M3_SCENE_IDS.SIREN_MAST,
+    label: '第四章·塞壬与海峡',
+    shortNote: '直达主桅立誓、双海怪碎骰与九日漂流（预置 2 枚内在化思维）',
+  },
+  {
+    sceneId: M3_SCENE_IDS.ITHACA_GATE,
+    label: '第五章·伊塔卡终章',
+    shortNote: '乞丐归乡直达老狗、木凳红骰、思维拉弓与四大终局',
   },
 ];
 
@@ -138,7 +149,7 @@ export function TitleScreen() {
         {/* 左侧主标题、故事导语与继续归途 */}
         <section className="title-hero-col">
           <div>
-            <div className="title-eyebrow">A DISCO-INSPIRED HOMERIC CRPG · M2</div>
+            <div className="title-eyebrow">A DISCO-INSPIRED HOMERIC CRPG · M3 COMPLETE</div>
             <h1 className="title-main-heading">奥德赛：无名之舟</h1>
             <div className="title-latin-sub">THE ODYSSEY · VESSEL OF NO ONE</div>
             <p className="title-lead-prose">
@@ -241,7 +252,7 @@ export function TitleScreen() {
             }}
           >
             <span>操作提示：按住 Tab 扫描油画热点 · 1~9 选择分支 · Space 继续</span>
-            <span style={{ fontFamily: 'var(--font-display)' }}>v4.0 · M2 SLICE</span>
+            <span style={{ fontFamily: 'var(--font-display)' }}>v4.0 · FULL 5 CHAPTERS</span>
           </div>
         </section>
 

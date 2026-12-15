@@ -2,12 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { sliderToBusGain } from '../../audio/AudioEngine';
 import { findBannedWords } from '../../config/banned-words';
 import {
+  ENDING_IDS,
   M1_ITEM_IDS,
   M1_SCENE_IDS,
   M1_THOUGHT_IDS,
   M2_ITEM_IDS,
   M2_SCENE_IDS,
   M2_THOUGHT_IDS,
+  M3_ITEM_IDS,
+  M3_SCENE_IDS,
+  M3_THOUGHT_IDS,
+  OFFICIAL_ENDING_IDS,
+  PORTRAIT_IMAGE_PATHS,
 } from '../../config/constants';
 import {
   DIE_PIP_POSITIONS,
@@ -20,7 +26,14 @@ import {
   buildUIContentCatalog,
   computeSkillBreakdown,
   resolveAssetUrl,
+  resolveProtagonistPortraitUrl,
 } from '../data/uiContentCatalog';
+import {
+  buildVoyageRecap,
+  ENDING_META_MAP,
+  getEndingMeta,
+} from '../screens/EndingScreen';
+import { START_CHAPTER_OPTIONS } from '../screens/TitleScreen';
 import {
   computeClampedCameraPercent,
   computeStageCameraMetrics,
@@ -259,6 +272,68 @@ describe('Trauma shake, dice animator, audio gain & hotspot state helpers', () =
     expect(catalog.thoughts[M2_THOUGHT_IDS.WARM_NEST]).toBeDefined();
     expect(catalog.thoughts[M2_THOUGHT_IDS.HALF_SWEATER]).toBeDefined();
     expect(catalog.thoughts[M2_THOUGHT_IDS.UNGRASPABLE_ASH]).toBeDefined();
+  });
+
+  it('registers M3 scenes/items/thoughts, sealed attribute breakdown, beggar portrait, 5-chapter selector, and 4 ending metas cleanly', () => {
+    const catalog = buildUIContentCatalog({ contentFiles: {}, sceneFiles: {} });
+    expect(catalog.scenes[M3_SCENE_IDS.SIREN_MAST]).toBeDefined();
+    expect(catalog.scenes[M3_SCENE_IDS.STRAIT_SCYLLA]).toBeDefined();
+    expect(catalog.scenes[M3_SCENE_IDS.ITHACA_GATE]).toBeDefined();
+    expect(catalog.scenes[M3_SCENE_IDS.ITHACA_HALL]).toBeDefined();
+    expect(catalog.scenes[M3_SCENE_IDS.OLIVE_BED_DAWN]).toBeDefined();
+    expect(catalog.items[M3_ITEM_IDS.MAST_ROPE]).toBeDefined();
+    expect(catalog.items[M3_ITEM_IDS.PHILON_CHART]).toBeDefined();
+    expect(catalog.items[M3_ITEM_IDS.HORN_BOW]).toBeDefined();
+    expect(catalog.items[M3_ITEM_IDS.OLIVE_KEY]).toBeDefined();
+    expect(catalog.thoughts[M3_THOUGHT_IDS.WAX_OATH]).toBeDefined();
+    expect(catalog.thoughts[M3_THOUGHT_IDS.MORTAL_BOUNDARY]).toBeDefined();
+    expect(catalog.thoughts[M3_THOUGHT_IDS.OLD_DOG_TAIL]).toBeDefined();
+
+    // 桅杆立誓封口 -2 修正与解除
+    const run = createInitialRunState();
+    run.skillRanks.authority = 4;
+    run.skillRanks.logic = 4;
+    run.presentation.sealedAttribute = 'ares';
+    const sealedAuth = computeSkillBreakdown(run, 'authority', catalog);
+    const unsealedLogic = computeSkillBreakdown(run, 'logic', catalog);
+    expect(sealedAuth.effective).toBe(2);
+    expect(sealedAuth.modifiers.some((m) => m.sourceLabel === '桅杆立誓封口' && m.delta === -2)).toBe(true);
+    expect(unsealedLogic.effective).toBe(4);
+
+    // 主角乞丐形态肖像切换（显式 beggar 或伊塔卡宫门/大厅）
+    expect(resolveProtagonistPortraitUrl(run)).toBe(
+      resolveAssetUrl(PORTRAIT_IMAGE_PATHS.odysseus),
+    );
+    run.presentation.protagonistForm = 'beggar';
+    expect(resolveProtagonistPortraitUrl(run)).toBe(
+      resolveAssetUrl(PORTRAIT_IMAGE_PATHS.odysseus_beggar),
+    );
+    run.presentation.protagonistForm = 'war';
+    run.sceneId = M3_SCENE_IDS.ITHACA_HALL;
+    expect(resolveProtagonistPortraitUrl(run)).toBe(
+      resolveAssetUrl(PORTRAIT_IMAGE_PATHS.odysseus_beggar),
+    );
+
+    // 标题屏全 5 章直达选项
+    expect(START_CHAPTER_OPTIONS.map((o) => o.sceneId)).toEqual([
+      M1_SCENE_IDS.TROJAN_HORSE,
+      M2_SCENE_IDS.CIRCE_COURTYARD,
+      M2_SCENE_IDS.UNDERWORLD_PIT,
+      M3_SCENE_IDS.SIREN_MAST,
+      M3_SCENE_IDS.ITHACA_GATE,
+    ]);
+
+    // 4 大并列终局元数据：仅《归人》触发 UI 卸载，其余 3 终局保留极乐 UI
+    for (const id of OFFICIAL_ENDING_IDS) {
+      const meta = getEndingMeta(id);
+      expect(meta.id).toBe(id);
+      expect(meta.aftertaste).toBe('这也是一种回家。');
+      expect(meta.unloadsUi).toBe(id === ENDING_IDS.HOMECOMER);
+    }
+
+    const recap = buildVoyageRecap(run);
+    expect(recap.length).toBeGreaterThanOrEqual(1);
+    expect(findBannedWords(JSON.stringify({ ENDING_META_MAP, recap, START_CHAPTER_OPTIONS }))).toEqual([]);
   });
 
   it('contains zero forbidden words across fallback UI content catalog', () => {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
-import { M1_SCENE_IDS } from '../../config/constants';
+import { ENDING_IDS, M1_SCENE_IDS, M3_SCENE_IDS } from '../../config/constants';
 import type { HotspotDef } from '../../kernel/types';
 import { useGameStore } from '../../state/store';
 import { uiContentCatalog } from '../data/uiContentCatalog';
@@ -9,6 +9,7 @@ import { CharacterDrawer } from '../hud/CharacterDrawer';
 import { InventoryDrawer } from '../hud/InventoryDrawer';
 import { ProtagonistHud } from '../hud/ProtagonistHud';
 import { ThoughtCabinetDrawer } from '../hud/ThoughtCabinetDrawer';
+import { EndingScreen } from '../screens/EndingScreen';
 import { PauseSaveModal } from '../screens/PauseSaveModal';
 import { filterVisibleHotspots } from '../stage/HotspotOverlay';
 import { SceneStage } from '../stage/SceneStage';
@@ -18,7 +19,8 @@ import { NarrativeTape } from '../tape/NarrativeTape';
 
 export function DiscoShell() {
   const run = useGameStore((s) => s.run);
-  const settings = useGameStore((s) => s.meta.settings);
+  const meta = useGameStore((s) => s.meta);
+  const settings = meta.settings;
   const ephemeral = useGameStore((s) => s.ephemeral);
 
   const continueStory = useGameStore((s) => s.continueStory);
@@ -45,15 +47,57 @@ export function DiscoShell() {
   const clearSystemNotice = useGameStore((s) => s.clearSystemNotice);
 
   const [keyboardFocusId, setKeyboardFocusId] = useState<string | null>(null);
+  const [homecomerUnloaded, setHomecomerUnloaded] = useState(false);
   const tabPinnedRef = useRef(false);
 
+  const isEndingMode = ephemeral.screenMode === 'ending';
+  const activeEndingId = run.presentation.activeEndingId ?? null;
+  const isHomecomerFade =
+    isEndingMode && activeEndingId === ENDING_IDS.HOMECOMER;
+  const hudShatterLevel = Math.max(
+    0,
+    Math.min(4, Math.trunc(run.presentation.hudShatterLevel ?? 0)),
+  );
+
+  // 《归人》终局 2.5s 淡出完成后彻底卸载深色 UI 面板（无条件重建定时器，100% 兼容 StrictMode）
+  useEffect(() => {
+    if (!isHomecomerFade) {
+      setHomecomerUnloaded(false);
+      return undefined;
+    }
+    setHomecomerUnloaded(false);
+    const delayMs = settings.calmMode ? 220 : 2500;
+    const timer = window.setTimeout(() => {
+      setHomecomerUnloaded(true);
+    }, delayMs);
+    return () => window.clearTimeout(timer);
+  }, [isHomecomerFade, settings.calmMode]);
+
+  // 九日漂流 HUD 剥落时自动收起被剥落的抽屉（底层数据零丢失）
+  useEffect(() => {
+    if (
+      (hudShatterLevel >= 1 && ephemeral.activeDrawer === 'inventory') ||
+      (hudShatterLevel >= 2 &&
+        (ephemeral.activeDrawer === 'character' ||
+          ephemeral.activeDrawer === 'thoughts'))
+    ) {
+      setActiveDrawer(null);
+    }
+  }, [hudShatterLevel, ephemeral.activeDrawer, setActiveDrawer]);
+
   const scene = useMemo(() => {
+    if (isHomecomerFade) {
+      const dawnScene = uiContentCatalog.scenes[M3_SCENE_IDS.OLIVE_BED_DAWN];
+      if (dawnScene) {
+        return dawnScene;
+      }
+    }
     return (
       uiContentCatalog.scenes[run.sceneId] ??
       uiContentCatalog.scenes[M1_SCENE_IDS.TROJAN_HORSE] ??
       Object.values(uiContentCatalog.scenes)[0]
     );
-  }, [run.sceneId]);
+  }, [run.sceneId, isHomecomerFade]);
 
   const visibleHotspots = useMemo(
     () => filterVisibleHotspots(scene.hotspots, run.storyFlags),
@@ -111,6 +155,15 @@ export function DiscoShell() {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (isEditable(e.target)) return;
+
+      // 终局模式下屏蔽玩法快捷键，仅保留 Esc 关闭弹窗
+      if (isEndingMode) {
+        if (e.key === 'Escape' && ephemeral.activeDrawer !== null) {
+          e.preventDefault();
+          setActiveDrawer(null);
+        }
+        return;
+      }
 
       // Tab：全场热点高亮扫描（阻止焦点逃逸出画布）
       if (e.key === 'Tab') {
@@ -199,15 +252,15 @@ export function DiscoShell() {
         return;
       }
 
-      // 抽屉快捷键 C / I / T
+      // 抽屉快捷键 C / I / T（受第 4 章九日漂流 HUD 剥落阶段约束）
       const lower = e.key.toLowerCase();
-      if (lower === 'c' && !e.metaKey && !e.ctrlKey) {
+      if (lower === 'c' && !e.metaKey && !e.ctrlKey && hudShatterLevel < 2) {
         e.preventDefault();
         setActiveDrawer('character');
-      } else if (lower === 'i' && !e.metaKey && !e.ctrlKey) {
+      } else if (lower === 'i' && !e.metaKey && !e.ctrlKey && hudShatterLevel < 1) {
         e.preventDefault();
         setActiveDrawer('inventory');
-      } else if (lower === 't' && !e.metaKey && !e.ctrlKey) {
+      } else if (lower === 't' && !e.metaKey && !e.ctrlKey && hudShatterLevel < 2) {
         e.preventDefault();
         setActiveDrawer('thoughts');
       }
@@ -226,6 +279,8 @@ export function DiscoShell() {
       window.removeEventListener('keyup', onKeyUp);
     };
   }, [
+    isEndingMode,
+    hudShatterLevel,
     ephemeral.activeDrawer,
     ephemeral.activeDiceRoll,
     ephemeral.isRollingDice,
@@ -253,9 +308,10 @@ export function DiscoShell() {
   );
   const isCorruptedAmberGlow = isCorruptedObjective && circeStage >= 2;
   const circeOpacity = Math.min(0.88, circeStage * 0.175);
-  const isHomecomerFade =
-    ephemeral.screenMode === 'ending' &&
-    run.presentation.activeEndingId === 'homecomer';
+  const nonHomecomerEndingClass =
+    isEndingMode && !isHomecomerFade && activeEndingId
+      ? ` disco-shell--ending-${activeEndingId}`
+      : '';
 
   const handleToggleTabButton = () => {
     const next = !ephemeral.tabHighlight;
@@ -265,21 +321,23 @@ export function DiscoShell() {
 
   return (
     <main
-      className={`disco-shell${isHomecomerFade ? ' disco-shell--ending-fade' : ''}`}
+      className={`disco-shell${
+        isHomecomerFade ? ' disco-shell--ending-fade' : ''
+      }${homecomerUnloaded ? ' disco-shell--ending-unloaded' : ''}${nonHomecomerEndingClass}`}
     >
-      {/* 左侧 72%：2.5D 油画剧场主舞台 + 任务志 + 左下角 HUD */}
+      {/* 左侧 72%：2.5D 油画剧场主舞台 + 任务志 + 左下角 HUD（《归人》终局平滑扩展为 100% 全屏） */}
       <section className="disco-stage-column" aria-label="故事画面主舞台">
         <SceneStage
           scene={scene}
           run={run}
-          tabHighlight={ephemeral.tabHighlight}
-          hoveredHotspotId={ephemeral.hoveredHotspotId}
-          keyboardFocusId={keyboardFocusId}
+          tabHighlight={isEndingMode ? false : ephemeral.tabHighlight}
+          hoveredHotspotId={isEndingMode ? null : ephemeral.hoveredHotspotId}
+          keyboardFocusId={isEndingMode ? null : keyboardFocusId}
           calmMode={settings.calmMode}
-          onSelectHotspot={handleSelectHotspot}
-          onHoverHotspot={setHoveredHotspot}
+          onSelectHotspot={isEndingMode ? () => {} : handleSelectHotspot}
+          onHoverHotspot={isEndingMode ? () => {} : setHoveredHotspot}
           onBackgroundClick={() => {
-            if (run.activeHotspotId) {
+            if (!isEndingMode && run.activeHotspotId) {
               setKeyboardFocusId(null);
               exitHotspotFocus();
             }
@@ -297,85 +355,104 @@ export function DiscoShell() {
         />
 
         {/* 濒危抢救边缘心跳警示 */}
-        {ephemeral.vitalDanger && (
+        {ephemeral.vitalDanger && !isHomecomerFade && (
           <div
             className={`disco-vital-danger-vignette disco-vital-danger-vignette--${ephemeral.vitalDanger.kind}`}
             aria-hidden="true"
           />
         )}
 
-        {/* 左上悬浮任务志胶囊 */}
-        <div className="stage-top-bar">
-          <div
-            className={`objective-capsule${
-              isCorruptedObjective ? ' objective-capsule--corrupted' : ''
-            }${isCorruptedAmberGlow ? ' objective-capsule--corrupted-glow' : ''}`}
-          >
-            <div className="objective-meta-row">
-              <span className="objective-chapter">
-                {scene.chapterLabel ?? `第 ${scene.chapter} 章`}
-              </span>
-              <span className="objective-sep">·</span>
-              <span className="objective-scene-title">{scene.title}</span>
-            </div>
-            <p className="objective-text">{objectiveText}</p>
-          </div>
-
-          {run.activeHotspotId && (
-            <button
-              type="button"
-              className="stage-focus-return-btn"
-              onClick={() => {
-                audioEngine.playSfx('ui_click', 0.75);
-                setKeyboardFocusId(null);
-                exitHotspotFocus();
-              }}
+        {/* 左上悬浮任务志胶囊（《归人》2.5s 淡出卸载后彻底移出） */}
+        {!homecomerUnloaded && (
+          <div className="stage-top-bar">
+            <div
+              className={`objective-capsule${
+                isCorruptedObjective ? ' objective-capsule--corrupted' : ''
+              }${isCorruptedAmberGlow ? ' objective-capsule--corrupted-glow' : ''}${
+                hudShatterLevel >= 3 ? ' objective-capsule--shattered' : ''
+              }`}
             >
-              <span>拉回全景</span>
-              <span className="action-bar-kbd">ESC</span>
-            </button>
-          )}
-        </div>
+              <div className="objective-meta-row">
+                <span className="objective-chapter">
+                  {scene.chapterLabel ?? `第 ${scene.chapter} 章`}
+                </span>
+                <span className="objective-sep">·</span>
+                <span className="objective-scene-title">{scene.title}</span>
+              </div>
+              <p className="objective-text">{objectiveText}</p>
+            </div>
 
-        {/* 左下角主角肖像 HUD + 底部动作栏 */}
-        <div className="stage-bottom-hud">
-          <ProtagonistHud
-            run={run}
-            vitalDanger={ephemeral.vitalDanger}
-            onOpenCharacter={() => setActiveDrawer('character')}
-            onUseEmergencySupply={useEmergencySupply}
-            onResolveVitalCollapse={resolveVitalCollapse}
-          />
+            {run.activeHotspotId && !isEndingMode && (
+              <button
+                type="button"
+                className="stage-focus-return-btn"
+                onClick={() => {
+                  audioEngine.playSfx('ui_click', 0.75);
+                  setKeyboardFocusId(null);
+                  exitHotspotFocus();
+                }}
+              >
+                <span>拉回全景</span>
+                <span className="action-bar-kbd">ESC</span>
+              </button>
+            )}
+          </div>
+        )}
 
-          <BottomActionBar
-            run={run}
-            activeDrawer={ephemeral.activeDrawer}
-            tabHighlight={ephemeral.tabHighlight}
-            onToggleTabHighlight={handleToggleTabButton}
-            onToggleDrawer={setActiveDrawer}
-          />
-        </div>
+        {/* 左下角主角肖像 HUD + 底部动作栏（《归人》2.5s 淡出卸载后彻底移出） */}
+        {!homecomerUnloaded && (
+          <div className="stage-bottom-hud">
+            <ProtagonistHud
+              run={run}
+              vitalDanger={ephemeral.vitalDanger}
+              onOpenCharacter={() => setActiveDrawer('character')}
+              onUseEmergencySupply={useEmergencySupply}
+              onResolveVitalCollapse={resolveVitalCollapse}
+            />
+
+            <BottomActionBar
+              run={run}
+              activeDrawer={ephemeral.activeDrawer}
+              tabHighlight={ephemeral.tabHighlight}
+              onToggleTabHighlight={handleToggleTabButton}
+              onToggleDrawer={setActiveDrawer}
+            />
+          </div>
+        )}
 
         <SceneTransition
           scene={scene}
           isTransitioning={ephemeral.isSceneTransitioning}
-          banner={run.presentation.transitionBanner}
+          banner={isHomecomerFade ? null : run.presentation.transitionBanner}
           calmMode={settings.calmMode}
         />
+
+        {/* 四大并列终局演出层（《归人》全屏晨光卸载 / 其余 3 终局保留 72/28 极乐铭碑） */}
+        {isEndingMode && (
+          <EndingScreen
+            run={run}
+            meta={meta}
+            calmMode={settings.calmMode}
+            onOpenSaveModal={() => setActiveDrawer('save')}
+            onReturnToTitle={returnToTitle}
+          />
+        )}
       </section>
 
-      {/* 右侧 28%：深色油墨竖向叙事胶卷栏 */}
-      <NarrativeTape
-        scene={scene}
-        dialogueLog={run.dialogueLog}
-        currentChoices={run.currentChoices}
-        canContinue={run.canContinue}
-        isRollingDice={ephemeral.isRollingDice}
-        activeHotspotLabel={activeHotspotLabel}
-        settings={settings}
-        onContinue={continueStory}
-        onSelectChoice={selectChoice}
-      />
+      {/* 右侧 28%：深色油墨竖向叙事胶卷栏（《归人》2.5s 淡出后卸载） */}
+      {!homecomerUnloaded && (
+        <NarrativeTape
+          scene={scene}
+          dialogueLog={run.dialogueLog}
+          currentChoices={isEndingMode ? [] : run.currentChoices}
+          canContinue={isEndingMode ? false : run.canContinue}
+          isRollingDice={ephemeral.isRollingDice}
+          activeHotspotLabel={activeHotspotLabel}
+          settings={settings}
+          onContinue={continueStory}
+          onSelectChoice={selectChoice}
+        />
+      )}
 
       {/* 2d6 双骰抛掷演出横幅 */}
       <DiceRollBanner

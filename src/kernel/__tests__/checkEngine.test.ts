@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { M1_ARCHETYPE_IDS, M1_ITEM_IDS, M1_THOUGHT_IDS } from '../../config/constants';
+import {
+  M1_ARCHETYPE_IDS,
+  M1_ITEM_IDS,
+  M1_THOUGHT_IDS,
+  M2_THOUGHT_IDS,
+  M3_THOUGHT_IDS,
+} from '../../config/constants';
 import { addXp, createRunStateFromArchetype, upgradeSkill } from '../characterEngine';
 import {
   applyActiveCheckResult,
@@ -12,6 +18,7 @@ import {
 } from '../checkEngine';
 import { createDefaultContentBundle, type ContentBundle } from '../contentRegistry';
 import { equipItem, giveItem } from '../inventoryEngine';
+import { activeCheckDefSchema } from '../schema';
 import { advanceResearchStep, startThoughtResearch, unlockThought } from '../thoughtEngine';
 import type { ActiveCheckDef, HotspotDef } from '../types';
 
@@ -243,5 +250,61 @@ describe('checkEngine', () => {
     // 获得新线索解锁白骰后变为 white_check_open
     run = { ...run, clues: ['clue_boulder_heavy'] };
     expect(getHotspotStatus(hs, run, content)).toBe('white_check_open');
+  });
+
+  it('adds per-thought dynamic modifiers for bonusPerInternalizedThought (Ch.5 bow check) and validates Zod schema', () => {
+    const bowCheck: ActiveCheckDef = {
+      id: 'chk_ithaca_bow',
+      kind: 'red',
+      skill: 'endurance',
+      secondarySkill: 'inland',
+      tier: 'formidable',
+      dc: 14,
+      title: '拉开二十年无人能动的伊塔卡角弓',
+      modifiers: [],
+      bonusPerInternalizedThought: 1,
+      xpOnSuccess: 40,
+      xpOnFail: 20,
+    };
+    expect(activeCheckDefSchema.safeParse(bowCheck).success).toBe(true);
+
+    const content = createDefaultContentBundle({
+      checks: { [bowCheck.id]: bowCheck },
+    });
+    let run = createRunStateFromArchetype(M1_ARCHETYPE_IDS.CUNNING_CAPTAIN, content);
+
+    // 1) 无已内在化念头时，不产生拉弓思维修正
+    const previewZero = buildChoiceCheckPreview(bowCheck, run, content);
+    expect(previewZero.modifiers).toEqual([]);
+
+    // 2) 解锁 3 个念头：1 个仅 discovered、1 个 researching、2 个 internalized（含创伤念头）
+    run = unlockThought(run, M1_THOUGHT_IDS.OUTIS, content).run;
+    run = startThoughtResearch(run, M1_THOUGHT_IDS.OUTIS, content).run;
+    run = unlockThought(run, M2_THOUGHT_IDS.HALF_SWEATER, content).run;
+    run = startThoughtResearch(run, M2_THOUGHT_IDS.HALF_SWEATER, content).run;
+    run = advanceResearchStep(run, content, 4).run; // 两者皆 internalized
+
+    // 第 3 个仅在研究中，第 4 个仅 discovered -> 不应计入拉弓修正
+    run = unlockThought(run, M3_THOUGHT_IDS.MORTAL_BOUNDARY, content).run;
+    run = startThoughtResearch(run, M3_THOUGHT_IDS.MORTAL_BOUNDARY, content).run;
+    run = unlockThought(run, M3_THOUGHT_IDS.OLD_DOG_TAIL, content).run;
+
+    const bowMods = resolveCheckModifiers(bowCheck, run, content);
+    expect(bowMods).toHaveLength(2);
+    expect(bowMods.map((m) => m.id).sort()).toEqual([
+      `internalized_bow:${M2_THOUGHT_IDS.HALF_SWEATER}`,
+      `internalized_bow:${M1_THOUGHT_IDS.OUTIS}`,
+    ]);
+    expect(bowMods.every((m) => m.delta === 1 && m.source === 'thought')).toBe(true);
+    expect(bowMods.some((m) => m.label.includes('已内在化：'))).toBe(true);
+
+    const previewBoosted = buildChoiceCheckPreview(bowCheck, run, content);
+    expect(previewBoosted.modifiers).toHaveLength(2);
+    expect(previewBoosted.chancePercent).toBeGreaterThan(previewZero.chancePercent);
+
+    // 投骰结算应包含 2 枚已内在化思维的 +2 总修正
+    const roll = rollActiveCheck(bowCheck, run, content, () => 0.5); // 4+4=8
+    expect(roll.modifiers).toHaveLength(2);
+    expect(roll.total).toBe(roll.die1 + roll.die2 + roll.skillLevel + 2);
   });
 });

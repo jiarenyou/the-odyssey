@@ -249,6 +249,8 @@ export interface ActiveCheckDef {
   modifiers: CheckDynamicModifierRule[];
   /** 若为 true（第 4 章海峡不可能检定），掷骰后必然半空碎骰返回 shattered */
   shatterOnRoll?: boolean;
+  /** 第 5 章思维合鸣拉弓：每拥有 1 枚已内在化念头自动提供该数值的正向/动态修正 */
+  bonusPerInternalizedThought?: number;
   xpOnSuccess?: number;
   xpOnFail?: number;
 }
@@ -362,6 +364,8 @@ export interface SuppliesState {
   morale: number;
 }
 
+export type ProtagonistForm = 'war' | 'beggar';
+
 export interface PresentationState {
   /** 左上角任务志当前文案 */
   objectiveText: string;
@@ -371,8 +375,12 @@ export interface PresentationState {
   corruptedObjectiveText?: string | null;
   /** 第 3 章亡母冷雾岸：扑空拥抱次数（0..4；4 表示彻底碎裂成冷灰） */
   motherEmbraceCount?: number;
+  /** 第 4 章塞壬桅杆立誓封口属性（该属性下 2 项技能临时 -2） */
+  sealedAttribute?: AttributeId | null;
   /** 第 4 章九日漂流 HUD 碎裂阶段（0..4） */
   hudShatterLevel: number;
+  /** 第 5 章主角外貌形态（war 破城战士 / beggar 伊塔卡老乞丐） */
+  protagonistForm?: ProtagonistForm;
   /** collapse_detour 模式下的中途岔路/崩溃 ID */
   activeDetourId?: string | null;
   /** ending 模式下的正式结局 ID */

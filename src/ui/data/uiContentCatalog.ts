@@ -12,6 +12,10 @@ import {
   M2_ITEM_IDS,
   M2_SCENE_IDS,
   M2_THOUGHT_IDS,
+  M3_ITEM_IDS,
+  M3_PORTRAIT_IDS,
+  M3_SCENE_IDS,
+  M3_THOUGHT_IDS,
   PORTRAIT_IMAGE_PATHS,
   SCENE_IMAGE_PATHS,
   SKILL_IDS,
@@ -179,6 +183,46 @@ const FALLBACK_ITEMS: ItemDef[] = [
     flavorText: '看不见光的人，反倒把黑海看得最透。',
     skillModifiers: { inland: 2, logic: 1 },
   },
+  {
+    id: M3_ITEM_IDS.MAST_ROPE,
+    name: '桅杆浸盐麻绳',
+    englishName: 'Salt-Soaked Mast Rope',
+    slot: 'cloak',
+    icon: ITEM_IMAGE_PATHS.item_mast_rope,
+    description: '穿过塞壬黑镜海时深深勒进肩胛骨的粗麻绳，每一道绳结都凝着干涸海盐与掌血。',
+    flavorText: '绑住双臂的人，反而保住了整条船的航向。',
+    skillModifiers: { endurance: 2, halflife: -1 },
+  },
+  {
+    id: M3_ITEM_IDS.PHILON_CHART,
+    name: '老舵手的羊皮海图',
+    englishName: "Philon's Sea Chart",
+    slot: 'keepsake',
+    icon: ITEM_IMAGE_PATHS.item_philon_chart,
+    description: '菲隆十年间用炭笔标满暗礁与洋流的旧羊皮卷，伊塔卡的港湾被指腹磨得发亮。',
+    flavorText: '最后那段海峡没有标记，因为没人活着画完它。',
+    skillModifiers: { logic: 1, empathy: 1 },
+  },
+  {
+    id: M3_ITEM_IDS.HORN_BOW,
+    name: '伊塔卡角弓',
+    englishName: 'Great Horn Bow of Ithaca',
+    slot: 'hand',
+    icon: ITEM_IMAGE_PATHS.item_horn_bow,
+    description: '沉重如青铜的野羊角复合弓，二十年来王宫中无一求婚者能将弓弦挂上凹槽。',
+    flavorText: '它只认得一双经历过二十年风霜与裂痕的手。',
+    skillModifiers: { authority: 1, endurance: 1, inland: 1 },
+  },
+  {
+    id: M3_ITEM_IDS.OLIVE_KEY,
+    name: '橄榄木寝宫钥匙',
+    englishName: 'Olive-Wood Chamber Key',
+    slot: 'worn',
+    icon: ITEM_IMAGE_PATHS.item_olive_key,
+    description: '以王宫中庭活橄榄树枝干雕出的旧钥匙，木纹里还藏着清晨海风的清苦气息。',
+    flavorText: '有些根扎在石头里的东西，二十年也不会移动分毫。',
+    skillModifiers: { empathy: 2, inland: 1 },
+  },
 ];
 
 const FALLBACK_THOUGHTS: ThoughtDef[] = [
@@ -279,6 +323,48 @@ const FALLBACK_THOUGHTS: ThoughtDef[] = [
     internalizedModifiers: { endurance: 1, inland: 2 },
     effectSummary: '研究期：共情 -1｜定型：忍耐 +1，内陆海 +2',
     chapter: 3,
+  },
+  {
+    id: M3_THOUGHT_IDS.WAX_OATH,
+    name: '蜂蜡与麻绳的誓言',
+    englishName: 'OATH OF WAX AND ROPE',
+    problemText:
+      '你用蜂蜡替船员封住双耳，却让自己绑在桅杆上赤裸听完塞壬唱出你一路上最痛的旧伤。',
+    solutionText:
+      '凡人的清醒从不靠自诩无敌，而是提前承认自己会被蛊惑，并愿意把解绳的权力交托给同船之人。',
+    stepsRequired: 4,
+    researchModifiers: { electrochem: -1 },
+    internalizedModifiers: { endurance: 2, empathy: 1 },
+    effectSummary: '研究期：食髓 -1｜定型：忍耐 +2，共情 +1',
+    chapter: 4,
+  },
+  {
+    id: M3_THOUGHT_IDS.MORTAL_BOUNDARY,
+    name: '凡人的边界',
+    englishName: 'THE MORTAL BOUNDARY',
+    problemText:
+      '在斯库拉与卡律布狄斯之间，你试图算出一条全员生还的航道——两颗骰子却在半空同时迸裂成碎石。',
+    solutionText:
+      '此处无解，你不是神。承认算计与武力的尽头，你才真正学会背起那些没能上岸者的名字继续向前。',
+    stepsRequired: 4,
+    researchModifiers: { authority: -1 },
+    internalizedModifiers: { logic: 1, empathy: 2 },
+    effectSummary: '研究期：权威 -1｜定型：洞察 +1，共情 +2',
+    chapter: 4,
+  },
+  {
+    id: M3_THOUGHT_IDS.OLD_DOG_TAIL,
+    name: '粪堆旁摇动的尾巴',
+    englishName: 'A TAIL BY THE DUNGHEAP',
+    problemText:
+      '二十年后宫门喧嚣，无人认得披着破毡的老乞丐；唯有瞎眼老猎犬阿尔戈斯在粪堆旁垂耳轻摇了两下尾巴。',
+    solutionText:
+      '神明会拆走你的王冠与舟楫，岁月会改写你的面容，但留在旧日温度里的相认，不需要任何名号作证。',
+    stepsRequired: 4,
+    researchModifiers: { halflife: -1 },
+    internalizedModifiers: { empathy: 2, inland: 1 },
+    effectSummary: '研究期：血勇 -1｜定型：共情 +2，内陆海 +1',
+    chapter: 5,
   },
 ];
 
@@ -517,6 +603,68 @@ const FALLBACK_SCENES: SceneDef[] = [
     defaultCamera: { ...DEFAULT_CAMERA },
     hotspots: [],
   },
+  {
+    id: M3_SCENE_IDS.SIREN_MAST,
+    chapter: 4,
+    chapterLabel: '第四章 · 第一幕',
+    title: '塞壬黑镜海与桅杆',
+    subtitle: '黑铜镜般的海面与白骨礁石，主桅粗麻绳勒紧双肩，幻影歌声贴水而来。',
+    image: SCENE_IMAGE_PATHS.scene_07_siren_mast,
+    ambience: 'amb_siren_sea',
+    particlePreset: 'sea_spray',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    entryKnot: 'ch4_siren_entry',
+    hotspots: [],
+  },
+  {
+    id: M3_SCENE_IDS.STRAIT_SCYLLA,
+    chapter: 4,
+    chapterLabel: '第四章 · 第二幕',
+    title: '斯库拉与卡律布狄斯海峡',
+    subtitle: '狭长黑岩一线天；左舷吞船黑水巨涡，右舷陡崖垂下六道巨影。',
+    image: SCENE_IMAGE_PATHS.scene_08_strait_scylla,
+    ambience: 'amb_strait_maelstrom',
+    particlePreset: 'sea_spray',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
+  },
+  {
+    id: M3_SCENE_IDS.ITHACA_GATE,
+    chapter: 5,
+    chapterLabel: '第五章 · 第一幕',
+    title: '伊塔卡宫门与老狗',
+    subtitle: '暖阳下喧嚣破败的石砌宫门，粪堆旁垂暮老猎犬阿尔戈斯微微抬眼。',
+    image: SCENE_IMAGE_PATHS.scene_09_ithaca_gate,
+    ambience: 'amb_ithaca_courtyard',
+    particlePreset: 'dust_motes',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    entryKnot: 'ch5_gate_entry',
+    hotspots: [],
+  },
+  {
+    id: M3_SCENE_IDS.ITHACA_HALL,
+    chapter: 5,
+    chapterLabel: '第五章 · 第二幕',
+    title: '宫殿大厅与角弓',
+    subtitle: '烟火缭绕的橡木长桌、飞来的木凳，以及佩涅罗珀捧出的沉重角弓与十二把铁斧。',
+    image: SCENE_IMAGE_PATHS.scene_10_ithaca_hall,
+    ambience: 'amb_ithaca_hall',
+    particlePreset: 'embers_smoke',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
+  },
+  {
+    id: M3_SCENE_IDS.OLIVE_BED_DAWN,
+    chapter: 5,
+    chapterLabel: '终幕 · 伊塔卡晨光',
+    title: '活橄榄树婚床',
+    subtitle: '清晨爱琴海风拂过亚麻窗帘，扎根石地的活橄榄树在暖金晨光中静静呼吸。',
+    image: SCENE_IMAGE_PATHS.scene_11_olive_bed_dawn,
+    ambience: 'amb_ithaca_dawn',
+    particlePreset: 'dust_motes',
+    defaultCamera: { ...DEFAULT_CAMERA },
+    hotspots: [],
+  },
 ];
 
 // ============================================================================
@@ -730,6 +878,16 @@ export function computeSkillBreakdown(
     });
   }
 
+  // 第 4 章塞壬桅杆立誓封口惩罚（对应属性下 2 项技能临时 -2）
+  const sealedAttr = run.presentation.sealedAttribute ?? null;
+  if (sealedAttr && skillDef && skillDef.attribute === sealedAttr) {
+    modifiers.push({
+      sourceLabel: '桅杆立誓封口',
+      delta: -2,
+      kind: 'status',
+    });
+  }
+
   const modSum = modifiers.reduce((acc, m) => acc + m.delta, 0);
   return {
     skillId,
@@ -748,6 +906,26 @@ export function computeAllEffectiveSkills(
     result[id] = computeSkillBreakdown(run, id, catalog);
   }
   return result;
+}
+
+/** 根据当前形态与场景解析主角肖像路径（第 5 章自动切换沧桑乞丐版） */
+export function isBeggarProtagonistRun(
+  run: Pick<RunState, 'sceneId' | 'presentation'>,
+): boolean {
+  return (
+    run.presentation.protagonistForm === 'beggar' ||
+    run.sceneId === M3_SCENE_IDS.ITHACA_GATE ||
+    run.sceneId === M3_SCENE_IDS.ITHACA_HALL
+  );
+}
+
+export function resolveProtagonistPortraitUrl(
+  run: Pick<RunState, 'sceneId' | 'presentation'>,
+): string {
+  const portraitId = isBeggarProtagonistRun(run)
+    ? M3_PORTRAIT_IDS.ODYSSEUS_BEGGAR
+    : M1_PORTRAIT_IDS.ODYSSEUS;
+  return resolveAssetUrl(PORTRAIT_IMAGE_PATHS[portraitId]);
 }
 
 /** 获取发言人默认肖像（若 DialogueEntryData 未显式携带） */
@@ -790,6 +968,16 @@ export function getSceneFallbackGradient(sceneId: string): string {
       return 'radial-gradient(ellipse at 50% 68%, rgba(168, 36, 36, 0.38) 0%, rgba(56, 68, 78, 0.58) 42%, #0c1014 100%)';
     case M2_SCENE_IDS.MOTHER_MIST:
       return 'radial-gradient(ellipse at 40% 45%, rgba(184, 194, 212, 0.3) 0%, rgba(44, 52, 64, 0.64) 48%, #0b0e12 100%)';
+    case M3_SCENE_IDS.SIREN_MAST:
+      return 'radial-gradient(ellipse at 50% 34%, rgba(159, 184, 200, 0.32) 0%, rgba(26, 40, 52, 0.66) 48%, #070a0f 100%)';
+    case M3_SCENE_IDS.STRAIT_SCYLLA:
+      return 'radial-gradient(ellipse at 32% 62%, rgba(46, 125, 135, 0.34) 0%, rgba(19, 28, 38, 0.72) 48%, #06080c 100%)';
+    case M3_SCENE_IDS.ITHACA_GATE:
+      return 'radial-gradient(ellipse at 64% 28%, rgba(227, 178, 102, 0.36) 0%, rgba(92, 68, 42, 0.54) 48%, #14110e 100%)';
+    case M3_SCENE_IDS.ITHACA_HALL:
+      return 'radial-gradient(ellipse at 50% 48%, rgba(200, 96, 52, 0.36) 0%, rgba(76, 40, 26, 0.58) 48%, #120d0c 100%)';
+    case M3_SCENE_IDS.OLIVE_BED_DAWN:
+      return 'radial-gradient(ellipse at 62% 30%, rgba(242, 208, 138, 0.44) 0%, rgba(146, 126, 86, 0.46) 46%, #1f221d 100%)';
     default:
       return 'radial-gradient(ellipse at 50% 42%, rgba(201, 154, 73, 0.24) 0%, rgba(26, 23, 24, 0.8) 55%, #0d0d10 100%)';
   }
