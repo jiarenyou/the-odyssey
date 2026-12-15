@@ -158,32 +158,32 @@ export function MotherMistOverlay({
         </filter>
       </defs>
 
-      {/* 1. 柔和银白冥雾微光环绕（随扑空次数淡化至 0.85 -> 0.55 -> 0.25 -> 0.12 -> 0） */}
+      {/* 1. 柔和银白冥雾微光环绕（精准对齐 scene_06_mother_mist.webp 亡母站姿中心 x≈775, y≈525） */}
       <g
         className="mother-mist-aura-group"
         style={{ opacity: visual.silhouetteOpacity }}
       >
         <ellipse
-          cx="770"
-          cy="505"
-          rx="235"
-          ry="315"
+          cx="775"
+          cy="525"
+          rx="210"
+          ry="330"
           fill="url(#motherMistAuraGrad)"
           filter="url(#motherMistBlur)"
         />
         <ellipse
-          cx="770"
-          cy="485"
-          rx="145"
-          ry="245"
+          cx="775"
+          cy="530"
+          rx="138"
+          ry="295"
           fill="none"
           stroke="rgba(214, 222, 236, 0.26)"
           strokeWidth="2.5"
           strokeDasharray="16 14"
         />
         <path
-          d="M 770 250 C 718 258, 696 312, 704 374 C 670 434, 662 558, 682 710 L 856 710 C 878 560, 868 432, 834 374 C 844 312, 822 258, 770 250 Z"
-          fill="rgba(210, 220, 234, 0.09)"
+          d="M 776 238 C 728 246, 706 302, 712 368 C 674 434, 656 602, 668 825 L 870 825 C 884 602, 870 434, 836 368 C 844 302, 822 246, 776 238 Z"
+          fill="rgba(210, 220, 234, 0.08)"
           stroke="rgba(226, 234, 246, 0.3)"
           strokeWidth="2"
         />
@@ -196,16 +196,16 @@ export function MotherMistOverlay({
           className="mother-mist-ripple-group"
         >
           <circle
-            cx="770"
-            cy="490"
+            cx="775"
+            cy="520"
             r={120 + visual.stage * 35}
             fill="none"
             stroke="rgba(214, 226, 240, 0.34)"
             strokeWidth="2"
           />
           <circle
-            cx="770"
-            cy="490"
+            cx="775"
+            cy="520"
             r={190 + visual.stage * 45}
             fill="none"
             stroke="rgba(182, 198, 218, 0.2)"
@@ -220,13 +220,13 @@ export function MotherMistOverlay({
         <g className="mother-mist-cracks" fill="none" strokeLinecap="round">
           {/* 第 1 道冰裂纹 */}
           <path
-            d="M 760 288 L 742 362 L 778 436 L 748 525 L 782 615 L 764 692"
-            stroke="rgba(232, 242, 255, 0.72)"
+            d="M 768 272 L 748 362 L 786 452 L 752 558 L 788 668 L 766 792"
+            stroke="rgba(232, 242, 255, 0.76)"
             strokeWidth="2.6"
           />
           <path
-            d="M 742 362 L 696 408 M 778 436 L 832 470"
-            stroke="rgba(214, 228, 246, 0.55)"
+            d="M 748 362 L 700 415 M 786 452 L 840 492"
+            stroke="rgba(214, 228, 246, 0.58)"
             strokeWidth="1.8"
           />
 
@@ -234,18 +234,18 @@ export function MotherMistOverlay({
           {visual.crackTier >= 2 && (
             <>
               <path
-                d="M 702 330 L 748 395 L 712 482 L 748 525 L 692 590"
-                stroke="rgba(224, 236, 250, 0.62)"
+                d="M 706 334 L 752 406 L 714 504 L 752 558 L 694 646"
+                stroke="rgba(224, 236, 250, 0.64)"
                 strokeWidth="2"
               />
               <path
-                d="M 838 352 L 792 418 L 844 512 L 782 615 L 836 668"
-                stroke="rgba(216, 230, 246, 0.58)"
+                d="M 842 356 L 796 428 L 848 532 L 788 668 L 842 742"
+                stroke="rgba(216, 230, 246, 0.6)"
                 strokeWidth="1.9"
               />
               <path
-                d="M 712 482 L 778 436 M 748 525 L 844 512 M 696 408 L 748 395"
-                stroke="rgba(202, 218, 236, 0.44)"
+                d="M 714 504 L 786 452 M 752 558 L 848 532 M 700 415 L 752 406"
+                stroke="rgba(202, 218, 236, 0.46)"
                 strokeWidth="1.4"
               />
             </>
@@ -255,18 +255,18 @@ export function MotherMistOverlay({
           {visual.crackTier >= 3 && (
             <>
               <path
-                d="M 672 456 L 732 456 L 792 418 L 872 426"
-                stroke="rgba(240, 247, 255, 0.74)"
+                d="M 674 472 L 736 470 L 796 428 L 876 442"
+                stroke="rgba(240, 247, 255, 0.78)"
                 strokeWidth="2.2"
               />
               <path
-                d="M 684 562 L 758 552 L 856 588"
-                stroke="rgba(232, 242, 255, 0.68)"
+                d="M 684 598 L 762 586 L 860 626"
+                stroke="rgba(232, 242, 255, 0.72)"
                 strokeWidth="2.1"
               />
               <path
-                d="M 730 274 L 770 336 L 818 294"
-                stroke="rgba(224, 236, 250, 0.55)"
+                d="M 734 268 L 776 336 L 822 292"
+                stroke="rgba(224, 236, 250, 0.58)"
                 strokeWidth="1.7"
               />
             </>
@@ -274,24 +274,24 @@ export function MotherMistOverlay({
         </g>
       )}
 
-      {/* 4. 第 4 次抓取彻底碎裂：中央偏左留下空荡冷雾 */}
+      {/* 4. 第 4 次抓取彻底碎裂：亡母站位留下空荡冷雾 */}
       {visual.isShattered && (
         <g className="mother-mist-empty-void">
           <ellipse
-            cx="770"
-            cy="500"
-            rx="275"
-            ry="240"
+            cx="775"
+            cy="525"
+            rx="265"
+            ry="270"
             fill="url(#motherEmptyVoidGrad)"
             filter="url(#motherMistBlur)"
           />
           <ellipse
-            cx="770"
-            cy="505"
+            cx="775"
+            cy="525"
             rx="165"
-            ry="120"
+            ry="140"
             fill="none"
-            stroke="rgba(186, 200, 218, 0.16)"
+            stroke="rgba(186, 200, 218, 0.18)"
             strokeWidth="1.5"
             strokeDasharray="6 14"
           />

@@ -281,6 +281,7 @@ export function M2SummaryScreen() {
 
   const embraceCount = run.presentation.motherEmbraceCount ?? 0;
   const watchedMotherDepart =
+    Boolean(run.storyFlags.letMotherGo) ||
     Boolean(run.storyFlags.watched_mother_leave) ||
     Boolean(run.storyFlags.mother_watched) ||
     Boolean(run.storyFlags.let_mother_go) ||

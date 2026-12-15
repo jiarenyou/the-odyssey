@@ -125,10 +125,12 @@ export function HotspotOverlay({
               ? `${KIND_LABELS[hs.kind]}·已查`
               : KIND_LABELS[hs.kind];
 
-        // 估算标签宽度并钳制在 1920x1080 安全范围内避免裁切
+        // 精确估算徽标与标题宽度并钳制在 1920x1080 安全范围内避免裁切与字符粘连
+        const kindBoxWidth = kindTag.length * 18 + 16;
+        const labelOffsetX = 14 + kindBoxWidth + 8;
         const estWidth = Math.max(
-          168,
-          Math.min(420, hs.label.length * 24 + kindTag.length * 16 + 52),
+          184,
+          Math.min(468, labelOffsetX + hs.label.length * 24 + 22),
         );
         const boxHeight = 44;
         const anchorX = Math.max(
@@ -197,7 +199,7 @@ export function HotspotOverlay({
                   [{kindTag}]
                 </text>
                 <text
-                  x={14 + (kindTag.length + 2) * 15}
+                  x={labelOffsetX}
                   y={29}
                   className={textClass}
                 >

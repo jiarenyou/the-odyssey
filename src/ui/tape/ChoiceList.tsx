@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import { DIFFICULTY_TIERS } from '../../config/constants';
 import type { ChoiceCheckPreview, ChoiceOptionView } from '../../kernel/types';
+import { useGameStore } from '../../state/store';
 import { uiContentCatalog } from '../data/uiContentCatalog';
 
 interface ChoiceListProps {
@@ -142,9 +143,21 @@ export function ChoiceList({
 }
 
 function CheckModifierTooltip({ check }: { check: ChoiceCheckPreview }) {
+  const circeStayStage = useGameStore(
+    (s) => s.run.presentation.circeStayStage ?? 0,
+  );
   const skillDef = uiContentCatalog.skills[check.skill];
   const tierMeta = DIFFICULTY_TIERS[check.tier];
   const modSum = check.modifiers.reduce((s, m) => s + m.delta, 0);
+  const hasCirceDebuff =
+    circeStayStage > 0 && (skillDef?.attribute ?? check.attribute) !== 'soma';
+  const preDebuffSkillLevel = hasCirceDebuff
+    ? check.effectiveSkillLevel + circeStayStage
+    : check.effectiveSkillLevel;
+  const skillFormulaTerm =
+    check.effectiveSkillLevel >= 0
+      ? ` + ${check.effectiveSkillLevel}`
+      : ` - ${Math.abs(check.effectiveSkillLevel)}`;
 
   return (
     <aside
@@ -169,15 +182,38 @@ function CheckModifierTooltip({ check }: { check: ChoiceCheckPreview }) {
 
       <div className="check-tooltip-rows">
         <div className="check-tooltip-row">
-          <span>技能有效等级（{check.skillName}）</span>
-          <span className="check-tooltip-delta--pos">+{check.effectiveSkillLevel}</span>
+          <span>
+            {hasCirceDebuff
+              ? `技能等级（${check.skillName} · 含器物与思维）`
+              : `技能有效等级（${check.skillName}）`}
+          </span>
+          <span
+            className={
+              preDebuffSkillLevel >= 0
+                ? 'check-tooltip-delta--pos'
+                : 'check-tooltip-delta--neg'
+            }
+          >
+            {preDebuffSkillLevel >= 0
+              ? `+${preDebuffSkillLevel}`
+              : preDebuffSkillLevel}
+          </span>
         </div>
 
-        {check.modifiers.length === 0 ? (
-          <div className="check-tooltip-row" style={{ color: 'var(--ink-muted)' }}>
-            <span>暂无现场线索或状态修正</span>
-            <span>+0</span>
+        {hasCirceDebuff && (
+          <div className="check-tooltip-row">
+            <span>喀耳刻温水留宿（阶段 {circeStayStage} · 非凡躯减级）</span>
+            <span className="check-tooltip-delta--neg">-{circeStayStage}</span>
           </div>
+        )}
+
+        {check.modifiers.length === 0 ? (
+          !hasCirceDebuff && (
+            <div className="check-tooltip-row" style={{ color: 'var(--ink-muted)' }}>
+              <span>暂无现场线索或状态修正</span>
+              <span>+0</span>
+            </div>
+          )
         ) : (
           check.modifiers.map((mod) => (
             <div key={mod.id} className="check-tooltip-row">
@@ -198,7 +234,7 @@ function CheckModifierTooltip({ check }: { check: ChoiceCheckPreview }) {
 
       <div className="check-tooltip-footer">
         <span>
-          公式：2d6 + {check.effectiveSkillLevel}
+          公式：2d6{skillFormulaTerm}
           {modSum === 0 ? '' : modSum > 0 ? ` + ${modSum}` : ` - ${Math.abs(modSum)}`} ≥{' '}
           {check.dc}
         </span>

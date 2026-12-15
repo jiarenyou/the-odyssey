@@ -242,7 +242,7 @@ function InlineRollSummary({ entry }: { entry: DialogueEntryData }) {
         {r.kind === 'red' ? '红骰' : '白骰'} · {skillName}：
         {r.outcome === 'shattered'
           ? '碎裂'
-          : `${r.die1}+${r.die2}+${r.skillLevel}${modText} = ${r.total} (DC ${r.dc})`}
+          : `${r.die1}+${r.die2}${r.skillLevel >= 0 ? `+${r.skillLevel}` : `-${Math.abs(r.skillLevel)}`}${modText} = ${r.total} (DC ${r.dc})`}
       </span>
       <span
         className="dialogue-inline-roll-outcome"

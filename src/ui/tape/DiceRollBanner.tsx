@@ -205,7 +205,11 @@ export function DiceRollBanner({
             <span>
               ({result.die1} + {result.die2})
             </span>
-            <span>+ 技能 {result.skillLevel}</span>
+            <span>
+              {result.skillLevel >= 0
+                ? `+ 技能 ${result.skillLevel}`
+                : `- 技能 ${Math.abs(result.skillLevel)}`}
+            </span>
             {modSum !== 0 && (
               <span>
                 {modSum > 0 ? `+ 修正 ${modSum}` : `- 修正 ${Math.abs(modSum)}`}

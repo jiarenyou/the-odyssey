@@ -275,13 +275,13 @@
 }
 
 .mother-mist-aura-group {
-  transform-origin: 770px 490px;
+  transform-origin: 775px 520px;
   transition: opacity 650ms ease;
   animation: odyssey-mist-aura 5.2s ease-in-out infinite;
 }
 
 .mother-mist-ripple-group {
-  transform-origin: 770px 490px;
+  transform-origin: 775px 520px;
   animation: odyssey-mist-ripple 1.6s ease-out forwards;
 }
 

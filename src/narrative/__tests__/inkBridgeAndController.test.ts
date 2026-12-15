@@ -712,6 +712,7 @@ VAR circe_stay_stage = 0
     expect(state.run.storyFlags.circe_stay_stage).toBe(0);
     expect(state.run.presentation.corruptedObjectiveText).toBeNull();
     expect(getEffectiveSkillLevel(state.run, 'logic', content)).toBe(4);
+    expect(state.run.morale).toBe(getMaxVital(state.run, 'morale', content));
 
     // 步进进入第 3 章血坑与亡母冷雾岸
     state = controller.continueStory(state); // achilles

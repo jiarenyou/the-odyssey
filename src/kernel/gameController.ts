@@ -575,6 +575,8 @@ export class GameController {
 
     // #circe_stage:<0..5>
     if (parsed.circeStage !== undefined) {
+      const prevStage = run.presentation.circeStayStage ?? 0;
+      const prevMaxMorale = getMaxVital(run, 'morale', this.content);
       const stage = Math.max(0, Math.min(5, Math.trunc(parsed.circeStage)));
       run = {
         ...run,
@@ -588,6 +590,16 @@ export class GameController {
         },
       };
       this.bridge.setVariableSafe('circe_stay_stage', stage);
+      if (prevStage > 0 && stage === 0) {
+        const nextMaxMorale = getMaxVital(run, 'morale', this.content);
+        const capRecovery = Math.max(0, nextMaxMorale - prevMaxMorale);
+        if (capRecovery > 0 && run.morale > 0) {
+          run = {
+            ...run,
+            morale: Math.min(nextMaxMorale, run.morale + capRecovery),
+          };
+        }
+      }
       run = clampVitalsToMax(run, this.content);
       run = this.refreshChoicesOnly(run);
     }

@@ -106,7 +106,11 @@ export function CharacterDrawer({
                         const bd = allBreakdowns[skillId];
                         const isSelected = selectedSkill === skillId;
                         const imgUrl = resolveAssetUrl(skill.portrait);
-                        const hasMod = bd.effective !== bd.base;
+                        const modSum = bd.modifiers.reduce(
+                          (acc, mod) => acc + mod.delta,
+                          0,
+                        );
+                        const hasMod = modSum !== 0;
 
                         return (
                           <button
@@ -155,13 +159,11 @@ export function CharacterDrawer({
                                     style={{
                                       fontSize: 10.5,
                                       color:
-                                        bd.effective > bd.base
-                                          ? '#6cc29b'
-                                          : '#e36a54',
+                                        modSum > 0 ? '#6cc29b' : '#e36a54',
                                     }}
                                   >
-                                    ({bd.effective > bd.base ? '+' : ''}
-                                    {bd.effective - bd.base})
+                                    ({modSum > 0 ? '+' : ''}
+                                    {modSum})
                                   </span>
                                 )}
                               </span>
