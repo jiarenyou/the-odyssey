@@ -1,9 +1,9 @@
 # Credits, Provenance & AI Disclosure Ledger — 《奥德赛：无名之舟》v4.0
 
-> **Last updated**: 2026-12-11  
-> **Scope**: M1 + M2 Production Visual Assets (`33` raster impasto oil assets total: `20` M1 = `2.37 MB` / `2,488,984 bytes`; `13` M2 = `2.15 MB` / `2,257,426 bytes`; cumulative `4.53 MB` / `4,746,410 bytes`)  
+> **Last updated**: 2026-12-15  
+> **Scope**: M1 + M2 + M3 Complete 1.0 Production Visual Gallery (`47` raster impasto oil assets total: `20` M1 = `2.37 MB` / `2,488,984 bytes`; `13` M2 = `2.15 MB` / `2,257,426 bytes`; `14` M3 = `2.71 MB` / `2,843,468 bytes`; cumulative `7.24 MB` / `7,589,878 bytes`)  
 > **Machine-readable manifest**: [`assets-src/asset-manifest.json`](../assets-src/asset-manifest.json)  
-> **Contact sheets**: [`assets-src/previews/m1-sheet.png`](../assets-src/previews/m1-sheet.png) · [`assets-src/previews/m2-sheet.png`](../assets-src/previews/m2-sheet.png)
+> **Contact sheets**: [`assets-src/previews/m1-sheet.png`](../assets-src/previews/m1-sheet.png) · [`assets-src/previews/m2-sheet.png`](../assets-src/previews/m2-sheet.png) · [`assets-src/previews/m3-sheet.png`](../assets-src/previews/m3-sheet.png)
 
 ---
 
@@ -11,7 +11,7 @@
 
 Per Steamworks Content Survey & itch.io transparency standards:
 
-- **Pre-generated during development**: Yes. All 33 M1 + M2 raster visual assets are pre-generated or derived from pre-generated impasto expressionist oil painting masters created during development.
+- **Pre-generated during development**: Yes. All 47 M1 + M2 + M3 raster visual assets are pre-generated or derived from pre-generated impasto expressionist oil painting masters created during development.
 - **Live-generated at runtime**: **None.** The shipped web client performs zero runtime AI image/text/audio generation.
 - **Living-artist imitation policy**: No living artist's name was used as a direct style-imitation directive in generation prompts; art direction is defined strictly via concrete painterly properties (heavy palette-knife impasto, Baroque chiaroscuro, Bronze Age Greek material palette, and coarse linen canvas tooth) documented in [`assets-src/art-direction-brief.md`](../assets-src/art-direction-brief.md).
 - **M1 Provenance split (10 Standalone AI Masters + 10 Homologous M1 Extractions/Composites)**:
@@ -20,6 +20,9 @@ Per Steamworks Content Survey & itch.io transparency standards:
 - **M2 Provenance split (10 Standalone AI Masters + 3 Homologous M2 Extractions/Composites)**:
   - **10 Standalone AI Impasto Masters**: All 4 M2 main scenes (`scene_03_circe_courtyard`, `scene_04_circe_banquet`, `scene_05_underworld_pit`, `scene_06_mother_mist`, style-locked to Seed-1), all 5 M2 NPC half-length portraits (`npc_circe`, `npc_achilles`, `npc_agamemnon`, `npc_antikleia`, `npc_tiresias`, style-locked to Seed-3), and `item_golden_staff` (generated on flat `#00FF00` chroma key and precision-keyed to true 256×256 RGBA alpha with green-spill suppression and edge color-bleed de-fringing).
   - **3 Homologous M2 Item Extractions / Composites** (per T2.A1 fallback policy after the image-generation API hit its HTTP 429 quota window on the last 3 item calls): `item_moly_herb` (real Moly white star blossoms & olive foliage GrabCut-extracted from `scene_03_circe_courtyard` fused with sculpted gnarled black roots textured from `scene_05_underworld_pit`), `item_golden_cup` (Mycenaean kantharos chalice textured directly from Circe's hammered-gold chalice in `npc_circe` and honey-amber wine from `scene_04_circe_banquet`), and `item_half_sweater` (half-knitted dark-crimson & raw-linen wool sweater with threaded olive-wood needle textured from `npc_antikleia`, `scene_04_circe_banquet`, and `scene_03_circe_courtyard`). All 3 pass `asset_report.py --require-alpha` and can optionally be swapped for standalone AI redraws after quota resets with zero path or dimension changes.
+- **M3 Provenance split (9 Standalone AI Masters + 5 Homologous M3 Extractions/Composites)**:
+  - **9 Standalone AI Impasto Masters**: All 5 M3 main story & finale scenes (`scene_07_siren_mast`, `scene_08_strait_scylla`, `scene_09_ithaca_gate`, `scene_10_ithaca_hall`, `scene_11_olive_bed_dawn`, style-locked to Seed-1) and 4 M3 character portraits (`portrait_odysseus_beggar` identity- & style-locked to Seed-3 `portrait_odysseus_war`; `npc_antinous`, `npc_penelope`, and `npc_argos` style-locked to Seed-3).
+  - **5 Homologous M3 Composites / Material-Sculpted Impasto Assets** (produced per T3.A1 homologous fallback policy after the image-generation API hit its HTTP 429 quota reset window on the final 5 calls): `npc_sirens` (2× supersampled surreal twin-visage mirage composited from `scene_07_siren_mast` indigo reef mist, `scene_08_strait_scylla` white sea-foam feather brushwork, `npc_circe` moonlit regraded impasto visage, and Seed-3 canvas tooth), `item_mast_rope` (3× supersampled braided hemp mast rope knot textured from `scene_07_siren_mast` rope/beeswax and `scene_05_underworld_pit` crimson blood impasto), `item_philon_chart` (3× supersampled sheepskin sea chart textured from `scene_08_strait_scylla` & `scene_11_olive_bed_dawn` warm parchment impasto with charcoal strait lines and `scene_05` bloodstains), `item_horn_bow` (3× supersampled Greek double-curved wild-goat horn bow & nocked arrow textured from `scene_11` horn/bark and `scene_10_ithaca_hall` hammered bronze impasto), and `item_olive_key` (3× supersampled turned olive-wood & bronze palace chamber key textured from `scene_11_olive_bed_dawn` olive wood and `scene_10_ithaca_hall` antique bronze impasto). All 4 items pass `asset_report.py --require-alpha` with zero halos, and any of the 5 derived assets can optionally be swapped for standalone AI redraws once quota resets with zero path or dimension changes.
 
 ---
 
@@ -70,9 +73,30 @@ Per Steamworks Content Survey & itch.io transparency standards:
 
 ---
 
-## 4. Tooling & Pipeline Attribution
+## 4. M3 Asset Provenance & Technical Verification Ledger (14 / 14 Verified)
 
-- **AI Generation**: Antigravity `image-generator` for the 10 standalone M1 impasto masters and 10 standalone M2 impasto masters (4 scenes, 5 NPC portraits, 1 chroma-key item).
+| # | Asset ID | File Path | Dimensions | Format / Mode | Size (Budget) | Alpha | Production Source | QA (`asset_report.py`) |
+| :-: | --- | --- | :-: | :-: | :-: | :-: | --- | :-: |
+| 34 | `scene_07_siren_mast` | `public/images/scenes/scene_07_siren_mast.webp` | `2048×1152` | WebP / RGB | `444.4 KB` (`≤450 KB`) | Opaque | Standalone AI Master (Seed-1 locked) | PASS |
+| 35 | `scene_08_strait_scylla` | `public/images/scenes/scene_08_strait_scylla.webp` | `2048×1152` | WebP / RGB | `434.4 KB` (`≤450 KB`) | Opaque | Standalone AI Master (Seed-1 locked) | PASS |
+| 36 | `scene_09_ithaca_gate` | `public/images/scenes/scene_09_ithaca_gate.webp` | `2048×1152` | WebP / RGB | `446.3 KB` (`≤450 KB`) | Opaque | Standalone AI Master (Seed-1 locked) | PASS |
+| 37 | `scene_10_ithaca_hall` | `public/images/scenes/scene_10_ithaca_hall.webp` | `2048×1152` | WebP / RGB | `431.8 KB` (`≤450 KB`) | Opaque | Standalone AI Master (Seed-1 locked) | PASS |
+| 38 | `scene_11_olive_bed_dawn` | `public/images/scenes/scene_11_olive_bed_dawn.webp` | `2048×1152` | WebP / RGB | `446.3 KB` (`≤450 KB`) | Opaque | Standalone AI Master (Seed-1 locked) | PASS |
+| 39 | `portrait_odysseus_beggar` | `public/images/portraits/portrait_odysseus_beggar.webp` | `512×684` | WebP / RGB | `99.5 KB` (`≤100 KB`) | Opaque | Standalone AI Master (Seed-3 identity locked) | PASS |
+| 40 | `npc_sirens` | `public/images/portraits/npc_sirens.webp` | `512×684` | WebP / RGB | `94.7 KB` (`≤100 KB`) | Opaque | Homologous Impasto Mirage Composite (`scene_07`/`scene_08`/`npc_circe`/Seed-3) | PASS |
+| 41 | `npc_antinous` | `public/images/portraits/npc_antinous.webp` | `512×684` | WebP / RGB | `99.9 KB` (`≤100 KB`) | Opaque | Standalone AI Master (Seed-3 locked) | PASS |
+| 42 | `npc_penelope` | `public/images/portraits/npc_penelope.webp` | `512×684` | WebP / RGB | `94.8 KB` (`≤100 KB`) | Opaque | Standalone AI Master (Seed-3 locked) | PASS |
+| 43 | `npc_argos` | `public/images/portraits/npc_argos.webp` | `512×684` | WebP / RGB | `97.7 KB` (`≤100 KB`) | Opaque | Standalone AI Master (Seed-3 locked) | PASS |
+| 44 | `item_mast_rope` | `public/images/items/item_mast_rope.png` | `256×256` | PNG / Alpha | `12.3 KB` (`≤40 KB`) | **True Alpha** | Homologous Material Sculpt (`scene_07` rope/beeswax + `scene_05` blood impasto) | PASS (`--require-alpha`) |
+| 45 | `item_philon_chart` | `public/images/items/item_philon_chart.png` | `256×256` | PNG / Alpha | `12.2 KB` (`≤40 KB`) | **True Alpha** | Homologous Material Sculpt (`scene_08`/`scene_11` parchment + `scene_05` blood impasto) | PASS (`--require-alpha`) |
+| 46 | `item_horn_bow` | `public/images/items/item_horn_bow.png` | `256×256` | PNG / RGBA | `35.2 KB` (`≤40 KB`) | **True Alpha** | Homologous Material Sculpt (`scene_11` horn + `scene_10` hammered bronze impasto) | PASS (`--require-alpha`) |
+| 47 | `item_olive_key` | `public/images/items/item_olive_key.png` | `256×256` | PNG / RGBA | `27.4 KB` (`≤40 KB`) | **True Alpha** | Homologous Material Sculpt (`scene_11` olive wood + `scene_10` antique bronze impasto) | PASS (`--require-alpha`) |
+
+---
+
+## 5. Tooling & Pipeline Attribution
+
+- **AI Generation**: Antigravity `image-generator` for the 10 standalone M1 impasto masters, 10 standalone M2 impasto masters, and 9 standalone M3 impasto masters (5 scenes, 4 character portraits).
 - **Deterministic Post-Processing, Alpha Matting & Normalization**: Python 3 (`Pillow`, `NumPy`, `opencv-python-headless`) via isolated `uv` environments.
 - **Automated Asset QA & Contact Sheet**: Bundled `create-game-assets` scripts (`asset_report.py` and `build_preview_sheet.py`).
-- **Third-Party Commercial Packs / External Stock**: None used in M1 or M2.
+- **Third-Party Commercial Packs / External Stock**: None used in M1, M2, or M3.

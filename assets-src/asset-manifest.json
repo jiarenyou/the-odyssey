@@ -4,7 +4,8 @@
   "contact_sheet": "assets-src/previews/m1-sheet.png",
   "contact_sheets": [
     "assets-src/previews/m1-sheet.png",
-    "assets-src/previews/m2-sheet.png"
+    "assets-src/previews/m2-sheet.png",
+    "assets-src/previews/m3-sheet.png"
   ],
   "assets": [
     {
@@ -1094,6 +1095,468 @@
         "in_engine_reviewed": false,
         "technical_checks_passed": true,
         "approved_by": "Track A Art Worker (2026-12-11)"
+      }
+    },
+    {
+      "id": "scene_07_siren_mast",
+      "role": "M3 Ch4 Act 1 main scene — Siren Black-Mirror Sea & Main Mast",
+      "path": "public/images/scenes/scene_07_siren_mast.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 455062,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "black-mirror-sea-chiaroscuro", "4-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch4 dead-calm black-mirror indigo sea & ship mast matching Seed-1 with 4 separated hotspots (center rope-lashed oak mast with yellow beeswax bowl, lower-left wax-plugged Philon and one-armed Castor at oars, upper-right pale bone reef & twin winged Siren silhouettes in mist, lower-right dark gunwale over obsidian mirror reflection)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "scene_08_strait_scylla",
+      "role": "M3 Ch4 Act 2 main scene — Strait of Scylla & Charybdis",
+      "path": "public/images/scenes/scene_08_strait_scylla.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 444776,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "storm-gorge-chiaroscuro", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch4 oppressive narrow black-basalt sea gorge matching Seed-1 with 5 separated hotspots (left churning Charybdis whirlpool, upper-right sheer cliff mist with looming Scylla serpentine silhouettes, lower-left white-bearded Philon straining at wooden tiller, lower-right one-armed Castor with sword shielding crouched sailors, center prow bronze compass & sea-chart command stand)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "scene_09_ithaca_gate",
+      "role": "M3 Ch5 Act 1 main scene — Ithaca Palace Gate & Old Hound Argos",
+      "path": "public/images/scenes/scene_09_ithaca_gate.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 457036,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "golden-slant-sunlight", "4-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 decayed Mycenaean Ithaca palace courtyard in poignant late-afternoon golden slant sun matching Seed-1 with 4 separated hotspots (lower-left emaciated old hound Argos beside straw heap, mid-left deep recessed shadowed stone colonnade alcove, right steps laughing arrogant suitor guards with wine cups, center rear smoky firelit double oak palace doors)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "scene_10_ithaca_hall",
+      "role": "M3 Ch5 Act 2 main scene — Smoky Palace Hall & Trial of the Bow",
+      "path": "public/images/scenes/scene_10_ithaca_hall.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 442182,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "hearth-smoke-chiaroscuro", "5-hotspot-separation", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 smoky Mycenaean banquet hall matching Seed-1 with 5 separated hotspots (left cluttered banquet table & purple-gold robed Antinous, lower-left overturned carved oak footstool & bread crumbs, center firelit stone pillar with ancient double-curved horn bow & straight aligned row of ringed upright bronze axes, right raised dais Queen Penelope beside upright weaving loom, far right-rear shadowed tapestry-curtained inner chamber door)"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "scene_11_olive_bed_dawn",
+      "role": "M3 Ch5 Finale main scene — Living Olive-Tree Bed in Morning Light",
+      "path": "public/images/scenes/scene_11_olive_bed_dawn.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "2048x1152",
+        "format": "webp",
+        "bytes": 456980,
+        "max_bytes": 460800,
+        "alpha": false,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-1-style-lock", "impasto-brushwork", "luminous-dawn-serenity", "ending-tableau", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-1) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 Finale luminous dawn stone bedchamber revealed after full UI unload in The Return ending: monumental living rooted olive-tree trunk carved into the linen-draped marriage bed with fresh tender pale-green olive leaves catching diagonal golden-white morning sunbeams, open arched stone window left framing calm azure Ithaca bay & white sails, stone bedside table right holding olive-wood ring and wooden weaving shuttle"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "portrait_odysseus_beggar",
+      "role": "M3 protagonist portrait — Disguised Beggar Odysseus",
+      "path": "public/images/portraits/portrait_odysseus_beggar.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 101892,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-identity-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (identity & style-locked to Seed-3 portrait_odysseus_war) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 disguised nameless beggar Odysseus matching portrait_odysseus_war exact facial structure and nose-bridge scar, ten years weathered by sea with silver-gray stubble, chapped lips, calm deep-sea eyes, and coarse ragged hemp hooded cloak over dark charcoal-umber Seed-3 impasto ground"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "npc_sirens",
+      "role": "M3 NPC portrait — Twin Siren Singers Mirage",
+      "path": "public/images/portraits/npc_sirens.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 96934,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "black-indigo-pearl-feathers", "surreal-twin-mirage", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-impasto-composite",
+        "url_or_tool": "Python Pillow/OpenCV/NumPy 2x supersampled homologous surreal composite from M3 scene_07_siren_mast mist, scene_08_strait_scylla sea-foam feather brushwork, npc_circe impasto visage & Seed-3 portrait_odysseus_war canvas tooth",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (derived from M1-M3 AI-generated impasto oil masters)",
+        "attribution": "Composited from approved AI impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous twin-visage surreal Siren mirage portrait after image-gen API hit HTTP 429 quota window: intertwining moonlit pearl-white & deep obsidian sea-indigo dual feminine visages emerging from scene_07 twilight reef mist with sweeping pearl-white impasto feather plumes sculpted from scene_08 sea-spray brushwork; eligible for standalone AI redraw after quota reset with zero path or dimension changes"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "npc_antinous",
+      "role": "M3 NPC portrait — Chief Suitor Antinous",
+      "path": "public/images/portraits/npc_antinous.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 102336,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 arrogant chief suitor Antinous 3:4 chest-up impasto oil portrait matching Seed-3 with glossy black curly hair, cold mocking sneer, sumptuous Tyrian purple-and-gold cloak pinned with bronze-gold clasp under warm 45-degree torchlight chiaroscuro"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "npc_penelope",
+      "role": "M3 NPC portrait — Queen Penelope of Ithaca",
+      "path": "public/images/portraits/npc_penelope.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 97054,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 Queen Penelope 3:4 chest-up impasto oil portrait matching Seed-3 with silver-streaked dark chestnut Mycenaean braided updo, restrained quiet royal gravity and sharp observant eyes, warm candlelight side-lighting, indigo-plum and ochre wool shawl"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "npc_argos",
+      "role": "M3 NPC portrait — Ancient Hunting Hound Argos",
+      "path": "public/images/portraits/npc_argos.webp",
+      "status": "approved",
+      "technical": {
+        "dimensions": "512x684",
+        "format": "webp",
+        "bytes": 100056,
+        "max_bytes": 102400,
+        "alpha": false,
+        "anchor": "top-center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["seed-3-style-lock", "45-deg-chiaroscuro", "impasto-bust", "no-text"],
+      "source": {
+        "kind": "ai-generated",
+        "production_method": "standalone-ai-impasto-master",
+        "url_or_tool": "Antigravity image-generator (style-locked to Seed-3) + Python Pillow Lanczos/WebP normalization",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (AI-generated pre-production asset)",
+        "attribution": "Generated for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Ch5 ancient twenty-year-old hunting hound Argos 3:4 impasto close-up bust matching Seed-3 with silver-frosted graying muzzle, weathered drooping ears, gaunt tawny-umber coat, and moist cloudy-aged loyal dark-amber eyes catching golden reflection"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "item_mast_rope",
+      "role": "M3 equippable item icon — Wax-Stained & Blood-Salted Hemp Mast Rope",
+      "path": "public/images/items/item_mast_rope.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 12572,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy 3x supersampled coiled hemp rope knot textured with pure braided hemp rope & yellow beeswax impasto from M3 scene_07_siren_mast and crimson blood impasto from scene_05_underworld_pit + edge color-bleed de-fringe alpha matte",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (derived from M2-M3 AI-generated impasto oil masters)",
+        "attribution": "Crafted from M3 scene_07_siren_mast & M2 scene_05_underworld_pit oil impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha coarse braided hemp mast rope knot smeared with golden beeswax and sea-salt crimson bloodstains after image-gen API hit HTTP 429 quota window; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "item_philon_chart",
+      "role": "M3 equippable item icon — Philon's Bloodstained Charcoal Sea Chart",
+      "path": "public/images/items/item_philon_chart.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 12479,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy 3x supersampled unfurled sheepskin sea chart textured with pure parchment impasto from M3 scene_08_strait_scylla & scene_11_olive_bed_dawn, charcoal strait reef markings, and dried crimson bloodstains from scene_05_underworld_pit + edge color-bleed de-fringe alpha matte",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (derived from M2-M3 AI-generated impasto oil masters)",
+        "attribution": "Crafted from M3 scene_08_strait_scylla, scene_11_olive_bed_dawn & M2 scene_05_underworld_pit oil impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha old sheepskin parchment sea chart marked with charcoal reef cliffs, Charybdis whirlpool, dashed navigation line, compass star, and dark bloodstained torn edges after image-gen API hit HTTP 429 quota window; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "item_horn_bow",
+      "role": "M3 equippable item icon — Ithaca Royal Double-Curved Wild-Goat Horn Bow",
+      "path": "public/images/items/item_horn_bow.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 36043,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy 3x supersampled Greek palintonos double-curved horn bow & nocked arrow textured with weathered horn/bark impasto from M3 scene_11_olive_bed_dawn and warm hammered bronze impasto from M3 scene_10_ithaca_hall + edge color-bleed de-fringe alpha matte",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (derived from M3 AI-generated impasto oil masters)",
+        "attribution": "Crafted from M3 scene_10_ithaca_hall & scene_11_olive_bed_dawn oil impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha royal Ithaca double-curved wild-goat horn bow with hammered bronze grip, taut sinew bowstring, and nocked bronze-tipped arrow after image-gen API hit HTTP 429 quota window; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
+      }
+    },
+    {
+      "id": "item_olive_key",
+      "role": "M3 equippable item icon — Polished Olive-Wood & Bronze Inner-Chamber Key",
+      "path": "public/images/items/item_olive_key.png",
+      "status": "approved",
+      "technical": {
+        "dimensions": "256x256",
+        "format": "png",
+        "bytes": 28066,
+        "max_bytes": 40960,
+        "alpha": true,
+        "anchor": "center",
+        "frames": 1,
+        "filtering": "linear"
+      },
+      "visual_locks": ["impasto-relic", "isolated-centered", "true-rgba-alpha", "no-text"],
+      "source": {
+        "kind": "ai-generated-derived",
+        "production_method": "homologous-material-sculpted-impasto",
+        "url_or_tool": "Python OpenCV/Pillow/NumPy 3x supersampled Mycenaean chamber key textured with warm polished olive-wood impasto from M3 scene_11_olive_bed_dawn and hammered antique bronze impasto from M3 scene_10_ithaca_hall + edge color-bleed de-fringe alpha matte",
+        "creator": "Track A Art Worker (M3)",
+        "created_at": "2026-12-15",
+        "license": "Project Proprietary (derived from M3 AI-generated impasto oil masters)",
+        "attribution": "Crafted from M3 scene_11_olive_bed_dawn & scene_10_ithaca_hall oil impasto masters for The Odyssey: Ship of Nobody",
+        "prompt_or_source_record": "Homologous true-alpha worn polished olive-wood handle and hammered antique bronze inner-chamber key with verdigris-patinated stepped bit teeth after image-gen API hit HTTP 429 quota window; verified with asset_report.py --require-alpha"
+      },
+      "verification": {
+        "native_scale_reviewed": true,
+        "in_engine_reviewed": false,
+        "technical_checks_passed": true,
+        "approved_by": "Track A Art Worker (2026-12-15)"
       }
     }
   ]
