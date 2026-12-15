@@ -261,24 +261,42 @@ export function DiceRollBanner({
         </div>
 
         {frame.revealMath && (
-          <div className="dice-math-line">
-            <span>
-              ({result.die1} + {result.die2})
-            </span>
-            <span>
-              {result.skillLevel >= 0
-                ? `+ 技能 ${result.skillLevel}`
-                : `- 技能 ${Math.abs(result.skillLevel)}`}
-            </span>
-            {modSum !== 0 && (
+          <>
+            <div className="dice-math-line">
               <span>
-                {modSum > 0 ? `+ 修正 ${modSum}` : `- 修正 ${Math.abs(modSum)}`}
+                ({result.die1} + {result.die2})
               </span>
+              <span>
+                {result.skillLevel >= 0
+                  ? `+ 技能 ${result.skillLevel}`
+                  : `- 技能 ${Math.abs(result.skillLevel)}`}
+              </span>
+              {modSum !== 0 && (
+                <span>
+                  {modSum > 0 ? `+ 修正 ${modSum}` : `- 修正 ${Math.abs(modSum)}`}
+                </span>
+              )}
+              <span>=</span>
+              <span className="dice-math-total">{result.total}</span>
+              <span style={{ color: 'var(--ink-read)' }}>vs DC {result.dc}</span>
+            </div>
+
+            {result.modifiers.length > 0 && (
+              <div className="dice-modifiers-breakdown" aria-label="本次检定修正明细">
+                {result.modifiers.map((mod) => (
+                  <span
+                    key={mod.id}
+                    className={`dice-mod-chip${
+                      mod.source === 'thought' ? ' dice-mod-chip--thought' : ''
+                    }${mod.delta < 0 ? ' dice-mod-chip--neg' : ''}`}
+                  >
+                    <span>{mod.label}</span>
+                    <strong>{mod.delta >= 0 ? `+${mod.delta}` : mod.delta}</strong>
+                  </span>
+                ))}
+              </div>
             )}
-            <span>=</span>
-            <span className="dice-math-total">{result.total}</span>
-            <span style={{ color: 'var(--ink-read)' }}>vs DC {result.dc}</span>
-          </div>
+          </>
         )}
 
         {frame.revealVerdict && (

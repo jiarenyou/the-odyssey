@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { Compiler } from 'inkjs/full';
 import { describe, expect, it } from 'vitest';
 import {
@@ -12,13 +14,18 @@ import {
   M2_THOUGHT_IDS,
   M3_ITEM_IDS,
   M3_SCENE_IDS,
+  M3_THOUGHT_IDS,
   OFFICIAL_ENDING_IDS,
   PORTRAIT_IMAGE_PATHS,
   SKILLS,
 } from '../../config/constants';
 import { exploreReachableEndings } from '../../../scripts/verify-story';
 import { getEffectiveSkillLevel, getMaxVital } from '../../kernel/characterEngine';
-import { createDefaultContentBundle, type ContentBundle } from '../../kernel/contentRegistry';
+import {
+  buildContentBundleFromSources,
+  createDefaultContentBundle,
+  type ContentBundle,
+} from '../../kernel/contentRegistry';
 import { EventBus } from '../../kernel/eventBus';
 import { GameController, resolveSpeakerMeta } from '../../kernel/gameController';
 import type { ActiveCheckDef, GameEventMap, SceneDef } from '../../kernel/types';
@@ -1058,5 +1065,169 @@ VAR gotSuitorsIntel = false
     for (const endingId of OFFICIAL_ENDING_IDS) {
       expect(reachable.has(endingId)).toBe(true);
     }
+  });
+
+  it('binds EXTERNAL thought_internalized in real compiled odyssey.ink.json for Ch4 sirens, Ch5 bow resonance, double-6 shatter & detours', () => {
+    const rootDir = path.resolve(__dirname, '../../..');
+    const contentDir = path.join(rootDir, 'src/content');
+    const scenesDir = path.join(contentDir, 'scenes');
+    const compiledStoryPath = path.join(
+      rootDir,
+      'src/story/compiled/odyssey.ink.json',
+    );
+    const contentModules: Record<string, unknown> = {};
+    for (const f of fs.readdirSync(contentDir)) {
+      if (!f.endsWith('.json')) continue;
+      contentModules[`/src/content/${f}`] = JSON.parse(
+        fs.readFileSync(path.join(contentDir, f), 'utf8').replace(/^\uFEFF/, ''),
+      );
+    }
+    const sceneModules: Record<string, unknown> = {};
+    for (const f of fs.readdirSync(scenesDir)) {
+      if (!f.endsWith('.json')) continue;
+      sceneModules[`/src/content/scenes/${f}`] = JSON.parse(
+        fs.readFileSync(path.join(scenesDir, f), 'utf8').replace(/^\uFEFF/, ''),
+      );
+    }
+    const storyRaw = fs
+      .readFileSync(compiledStoryPath, 'utf8')
+      .replace(/^\uFEFF/, '');
+    const realContent = buildContentBundleFromSources({
+      contentModules,
+      sceneModules,
+      storyModules: { '/src/story/compiled/odyssey.ink.json': storyRaw },
+    });
+
+    const makeRealController = (rngVal: number) => {
+      const storage = new MemoryStorage();
+      return new GameController({
+        content: realContent,
+        bridge: new InkBridge(realContent.compiledStory),
+        persistence: new PersistenceManager(storage),
+        checkpoints: new CheckpointManager(storage),
+        eventBus: new EventBus<GameEventMap>(),
+        rng: () => rngVal,
+        now: () => 1_700_000_000_000,
+      });
+    };
+
+    const drainToIdle = (ctrl: GameController, s: GameStoreState): GameStoreState => {
+      let cur = s;
+      let guard = 0;
+      while (cur.run.canContinue && guard < 60) {
+        guard += 1;
+        cur = ctrl.continueStory(cur);
+      }
+      return cur;
+    };
+
+    // --- A. 第四章：塞壬记忆攻心真正读取已内在化思维（th_outis + th_half_sweater）& 封口同步 & 岔路回溯 ---
+    const ch4Ctrl = makeRealController(0.99);
+    let ch4State = ch4Ctrl.startNewGame(
+      {
+        run: createInitialRunState(M1_ARCHETYPE_IDS.CUNNING_CAPTAIN),
+        meta: createInitialMetaState(),
+        ephemeral: createInitialEphemeralState(),
+      },
+      M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+      undefined,
+      M3_SCENE_IDS.SIREN_MAST,
+    );
+    ch4State = drainToIdle(ch4Ctrl, ch4State);
+    expect(ch4State.run.lastCheckpointId).toBe('ch4_siren_start');
+
+    // 先去主桅立誓封口【战神】
+    ch4State = ch4Ctrl.interactHotspot(ch4State, 'hs_siren_mast');
+    ch4State = drainToIdle(ch4Ctrl, ch4State);
+    ch4State = ch4Ctrl.selectChoice(ch4State, 0); // 立誓封口【战神】
+    ch4State = drainToIdle(ch4Ctrl, ch4State);
+    expect(ch4State.run.presentation.sealedAttribute).toBe('ares');
+    expect(ch4Ctrl.getBridge().getVariable('sealed_attr')).toBe('ares');
+
+    // 直面塞壬幻影：断言 EXTERNAL thought_internalized("th_outis") 与 ("th_half_sweater") 触发专属台词
+    ch4State = ch4Ctrl.interactHotspot(ch4State, 'hs_siren_phantoms');
+    ch4State = drainToIdle(ch4Ctrl, ch4State);
+    const sirenLineIds = ch4State.run.dialogueLog.map((e) => e.lineId);
+    expect(sirenLineIds).toContain('c4_sir_v1_outis');
+    expect(sirenLineIds).toContain('c4_sir_v3_sweater');
+    expect(sirenLineIds).not.toContain('c4_sir_v1_default');
+
+    // 验证第 4 章岔路 white_bone_reef 可正确回溯至 ch4_siren_start
+    const reefState = drainToIdle(ch4Ctrl, ch4Ctrl.selectChoice(ch4State, 1));
+    expect(reefState.ephemeral.screenMode).toBe('collapse_detour');
+    expect(reefState.run.presentation.activeDetourId).toBe('white_bone_reef');
+    const rolledBackSiren = ch4Ctrl.rollbackFromDetour(reefState);
+    expect(rolledBackSiren.ephemeral.screenMode).toBe('playing');
+    expect(rolledBackSiren.run.sceneId).toBe(M3_SCENE_IDS.SIREN_MAST);
+
+    // 切入双海怪海峡并验证 4.3 双 6 碎骰不锁白骰、解锁 th_mortal_boundary、且 all_knowing_hubris 可回溯
+    ch4Ctrl.getBridge().choosePath('ch4_strait_entry', true);
+    ch4State = drainToIdle(ch4Ctrl, ch4Ctrl.continueStory(ch4State));
+    expect(ch4State.run.sceneId).toBe(M3_SCENE_IDS.STRAIT_SCYLLA);
+    expect(ch4State.run.lastCheckpointId).toBe('ch4_strait_start');
+
+    ch4State = ch4Ctrl.interactHotspot(ch4State, 'hs_strait_helm');
+    ch4State = drainToIdle(ch4Ctrl, ch4State);
+    ch4State = ch4Ctrl.selectChoice(ch4State, 0); // chk_strait_impossible_chart with RNG 0.99 (6+6)
+    expect(ch4State.ephemeral.activeDiceRoll?.die1).toBe(6);
+    expect(ch4State.ephemeral.activeDiceRoll?.die2).toBe(6);
+    expect(ch4State.ephemeral.activeDiceRoll?.outcome).toBe('shattered');
+    expect(ch4State.run.lockedWhiteChecks.chk_strait_impossible_chart).toBeUndefined();
+    ch4State = drainToIdle(ch4Ctrl, ch4State);
+    expect(ch4State.run.thoughts[M3_THOUGHT_IDS.MORTAL_BOUNDARY]?.status).toBe('discovered');
+    expect(ch4State.run.dialogueLog.some((e) => e.lineId === 'c4_shat_01')).toBe(true);
+
+    // 验证海峡岔路 all_knowing_hubris 可正确回溯至 ch4_strait_start
+    const hubrisState = drainToIdle(ch4Ctrl, ch4Ctrl.selectChoice(ch4State, 2));
+    expect(hubrisState.ephemeral.screenMode).toBe('collapse_detour');
+    expect(hubrisState.run.presentation.activeDetourId).toBe('all_knowing_hubris');
+    const rolledBackStrait = ch4Ctrl.rollbackFromDetour(hubrisState);
+    expect(rolledBackStrait.ephemeral.screenMode).toBe('playing');
+    expect(rolledBackStrait.run.sceneId).toBe(M3_SCENE_IDS.STRAIT_SCYLLA);
+
+    // --- B. 第五章直达：预置 3 枚思维 + 乞丐肖像 + 古角弓拉弓触发全部 3 枚思维专属共鸣台词 ---
+    const ch5Ctrl = makeRealController(0.95);
+    let ch5State = ch5Ctrl.startNewGame(
+      {
+        run: createInitialRunState(M1_ARCHETYPE_IDS.HOMESICK_MORTAL),
+        meta: createInitialMetaState(),
+        ephemeral: createInitialEphemeralState(),
+      },
+      M1_ARCHETYPE_IDS.HOMESICK_MORTAL,
+      undefined,
+      M3_SCENE_IDS.ITHACA_GATE,
+    );
+    ch5State = drainToIdle(ch5Ctrl, ch5State);
+    expect(ch5State.run.presentation.protagonistForm).toBe('beggar');
+    expect(ch5State.run.thoughts[M1_THOUGHT_IDS.OUTIS]?.status).toBe('internalized');
+    expect(ch5State.run.thoughts[M2_THOUGHT_IDS.HALF_SWEATER]?.status).toBe('internalized');
+    expect(ch5State.run.thoughts[M3_THOUGHT_IDS.MORTAL_BOUNDARY]?.status).toBe('internalized');
+    expect(ch5Ctrl.getBridge().getVariable('toldCrewTruth')).toBe(true);
+    expect(ch5Ctrl.getBridge().getVariable('gotSuitorsIntel')).toBe(true);
+    expect(ch5Ctrl.getBridge().getVariable('sealed_attr')).toBe('');
+
+    // 进入烟火大厅并调查古角弓
+    ch5State = ch5Ctrl.interactHotspot(ch5State, 'hs_gate_hall_door');
+    ch5State = drainToIdle(ch5Ctrl, ch5State);
+    ch5State = ch5Ctrl.selectChoice(ch5State, 0);
+    ch5State = drainToIdle(ch5Ctrl, ch5State);
+    expect(ch5State.run.sceneId).toBe(M3_SCENE_IDS.ITHACA_HALL);
+
+    ch5State = ch5Ctrl.interactHotspot(ch5State, 'hs_hall_great_bow');
+    ch5State = drainToIdle(ch5Ctrl, ch5State);
+    const bowChoice = ch5State.run.currentChoices[0];
+    expect(bowChoice?.check?.checkId).toBe('chk_hall_string_bow');
+    const thoughtMods = bowChoice?.check?.modifiers.filter((m) => m.source === 'thought') ?? [];
+    expect(thoughtMods).toHaveLength(3);
+    expect(thoughtMods.every((m) => m.delta === 2)).toBe(true);
+
+    // 掷骰拉弓 -> 断言 3 枚已内在化思维与菲隆染血海图均触发专属共鸣台词！
+    ch5State = ch5Ctrl.selectChoice(ch5State, 0);
+    ch5State = drainToIdle(ch5Ctrl, ch5State);
+    const bowLineIds = ch5State.run.dialogueLog.map((e) => e.lineId);
+    expect(bowLineIds).toContain('c5_res_outis');
+    expect(bowLineIds).toContain('c5_res_sweater');
+    expect(bowLineIds).toContain('c5_res_bound');
+    expect(bowLineIds).toContain('c5_res_philon');
   });
 });

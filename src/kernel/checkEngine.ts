@@ -290,7 +290,7 @@ export function applyActiveCheckResult(
   const passed = isOutcomePassed(result.outcome);
   const nextLocked = { ...run.lockedWhiteChecks };
 
-  if (result.kind === 'white') {
+  if (result.kind === 'white' && !checkDef.shatterOnRoll) {
     if (passed) {
       delete nextLocked[result.checkId];
     } else {

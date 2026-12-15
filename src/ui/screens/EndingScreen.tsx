@@ -112,12 +112,16 @@ export function buildVoyageRecap(run: RunState): VoyageChoiceRecap[] {
     typeof run.storyFlags.circe_stay_stage === 'number'
       ? run.storyFlags.circe_stay_stage
       : run.presentation.circeStayStage;
-  if (run.storyFlags.stayedLong || circeStage >= 2) {
+  if (run.storyFlags.stayedLong === true || circeStage >= 2) {
     recaps.push({
       chapter: '第二章 · 喀耳刻之岛',
       summary: '在蜜酒与暖炉间久留忘返，付出年轻水手埃尔佩诺尔坠亡的代价。',
     });
-  } else if (run.thoughts[M2_THOUGHT_IDS.WARM_NEST] || run.storyFlags.leftCirceEarly) {
+  } else if (
+    run.thoughts[M2_THOUGHT_IDS.WARM_NEST] ||
+    run.storyFlags.leftCirceEarly ||
+    run.storyFlags.stayedLong === false
+  ) {
     recaps.push({
       chapter: '第二章 · 喀耳刻之岛',
       summary: '嚼碎苦草识破温水安逸，带着船员及时起锚离岛。',
@@ -125,7 +129,7 @@ export function buildVoyageRecap(run: RunState): VoyageChoiceRecap[] {
   }
 
   // 第三章：冥界亡母冷雾岸
-  if (run.thoughts[M2_THOUGHT_IDS.HALF_SWEATER] || run.storyFlags.letMotherGo) {
+  if (run.thoughts[M2_THOUGHT_IDS.HALF_SWEATER] || run.storyFlags.letMotherGo === true) {
     recaps.push({
       chapter: '第三章 · 亡母冷雾岸',
       summary: '垂下双手听完旧日琐事，静静目送母亲消散在冷雾中。',
@@ -141,12 +145,22 @@ export function buildVoyageRecap(run: RunState): VoyageChoiceRecap[] {
   }
 
   // 第四章：塞壬与斯库拉海峡
-  if (run.thoughts[M3_THOUGHT_IDS.MORTAL_BOUNDARY] || run.storyFlags.straitShattered) {
+  if (
+    run.thoughts[M3_THOUGHT_IDS.MORTAL_BOUNDARY] ||
+    run.storyFlags.ch4_strait_shattered === true ||
+    run.storyFlags.straitShattered === true
+  ) {
     recaps.push({
       chapter: '第四章 · 斯库拉海峡',
-      summary: '直面半空碎裂的骰骨，承认此处无解、凡人不是神。',
+      summary:
+        run.storyFlags.toldCrewTruth === true
+          ? '直面半空碎裂的骰骨，向全船坦白死局并接下老舵手菲隆留下的染血海图。'
+          : '直面半空碎裂的骰骨，承认此处无解、凡人不是神。',
     });
-  } else if (run.thoughts[M3_THOUGHT_IDS.WAX_OATH]) {
+  } else if (
+    run.thoughts[M3_THOUGHT_IDS.WAX_OATH] ||
+    run.storyFlags.ch4_sirens_passed === true
+  ) {
     recaps.push({
       chapter: '第四章 · 塞壬黑镜海',
       summary: '缚身主桅封口立誓，听完塞壬唱尽旧伤而未偏离航向。',
@@ -154,7 +168,21 @@ export function buildVoyageRecap(run: RunState): VoyageChoiceRecap[] {
   }
 
   // 第五章：伊塔卡宫门与大厅
-  if (run.thoughts[M3_THOUGHT_IDS.OLD_DOG_TAIL] || run.storyFlags.pettedArgosQuietly) {
+  if (run.storyFlags.ch5_argos_cold === true) {
+    recaps.push({
+      chapter: '第五章 · 伊塔卡宫门',
+      summary: '硬起心肠移开视线，默默越过干草堆旁垂暮的老猎犬阿尔戈斯。',
+    });
+  } else if (run.storyFlags.greetedArgos === true) {
+    recaps.push({
+      chapter: '第五章 · 伊塔卡宫门',
+      summary: '不顾守卫疑目当众抱住老猎犬阿尔戈斯，低唤旧名送它最后一程。',
+    });
+  } else if (
+    run.thoughts[M3_THOUGHT_IDS.OLD_DOG_TAIL] ||
+    run.storyFlags.pettedArgosQuietly === true ||
+    run.storyFlags.ch5_argos_resolved === true
+  ) {
     recaps.push({
       chapter: '第五章 · 伊塔卡宫门',
       summary: '借廊柱阴影假装系鞋带，悄然轻抚垂暮老猎犬阿尔戈斯。',

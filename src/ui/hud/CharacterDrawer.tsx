@@ -97,7 +97,23 @@ export function CharacterDrawer({
                           {attr.englishName}
                         </span>
                       </span>
-                      <span className="attr-group-val">基底 {attrVal}</span>
+                      <span className="attr-group-val">
+                        {run.presentation.sealedAttribute === attrId && (
+                          <span
+                            style={{
+                              marginRight: 6,
+                              padding: '1px 5px',
+                              fontSize: 10.5,
+                              color: '#f29b88',
+                              border: '1px solid rgba(200, 75, 49, 0.65)',
+                              background: 'rgba(200, 75, 49, 0.16)',
+                            }}
+                          >
+                            已封口 -2
+                          </span>
+                        )}
+                        基底 {attrVal}
+                      </span>
                     </div>
 
                     <div className="attr-skills-pair">

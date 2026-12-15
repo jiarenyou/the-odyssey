@@ -1736,6 +1736,41 @@
   color: var(--ink-bright);
 }
 
+.dice-modifiers-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.dice-mod-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-ink);
+}
+
+.dice-mod-chip strong {
+  color: #6cc29b;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-mod-chip--thought {
+  border-color: rgba(201, 154, 73, 0.55);
+  background: rgba(201, 154, 73, 0.1);
+  color: var(--ink-bright);
+}
+
+.dice-mod-chip--neg strong {
+  color: #e36a54;
+}
+
 .dice-verdict-box {
   margin-top: 10px;
   text-align: center;

@@ -10,6 +10,7 @@ import {
   M2_THOUGHT_IDS,
   M3_ITEM_IDS,
   M3_SCENE_IDS,
+  M3_THOUGHT_IDS,
   MAX_DIALOGUE_LOG,
   MAX_THOUGHT_SLOTS,
   PORTRAIT_IMAGE_PATHS,
@@ -693,6 +694,7 @@ export class GameController {
         storyFlags: {
           ...run.storyFlags,
           sealedAttr: flagVal,
+          sealed_attr: flagVal,
         },
         presentation: {
           ...run.presentation,
@@ -700,6 +702,7 @@ export class GameController {
         },
       };
       this.bridge.setVariableSafe('sealedAttr', flagVal);
+      this.bridge.setVariableSafe('sealed_attr', flagVal);
       if (prevSealed !== null && nextSealed === null) {
         const nextMaxHealth = getMaxVital(run, 'health', this.content);
         const nextMaxMorale = getMaxVital(run, 'morale', this.content);
@@ -1238,6 +1241,15 @@ export class GameController {
           health: Math.max(2, initialRun.supplies.health),
           morale: Math.max(2, initialRun.supplies.morale),
         },
+        storyFlags: {
+          ...initialRun.storyFlags,
+          shoutedName: false,
+          stayedLong: false,
+          letMotherGo: true,
+          gotSuitorsIntel: true,
+          sealedAttr: '',
+          sealed_attr: '',
+        },
         presentation: {
           ...initialRun.presentation,
           objectiveText: '缚身于主桅，穿过塞壬黑镜海与双海怪海峡。',
@@ -1254,6 +1266,7 @@ export class GameController {
       initialRun = this.preInternalizeThoughts(initialRun, [
         M1_THOUGHT_IDS.OUTIS,
         M2_THOUGHT_IDS.HALF_SWEATER,
+        M3_THOUGHT_IDS.MORTAL_BOUNDARY,
       ]);
       const targetScene = this.content.scenes[targetSceneId];
       initialRun = {
@@ -1268,7 +1281,15 @@ export class GameController {
         },
         storyFlags: {
           ...initialRun.storyFlags,
+          shoutedName: false,
+          stayedLong: false,
+          letMotherGo: true,
           gotSuitorsIntel: true,
+          toldCrewTruth: true,
+          ch4_sirens_passed: true,
+          ch4_strait_shattered: true,
+          sealedAttr: '',
+          sealed_attr: '',
         },
         presentation: {
           ...initialRun.presentation,
@@ -1284,8 +1305,8 @@ export class GameController {
 
     if (this.bridge.isLoaded()) {
       this.bridge.reset();
-      if (targetSceneId === M3_SCENE_IDS.ITHACA_GATE) {
-        this.bridge.setVariableSafe('gotSuitorsIntel', true);
+      for (const [flagKey, flagVal] of Object.entries(initialRun.storyFlags)) {
+        this.bridge.setVariableSafe(flagKey, flagVal);
       }
     }
 

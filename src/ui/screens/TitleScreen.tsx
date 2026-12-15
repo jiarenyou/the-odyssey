@@ -47,7 +47,7 @@ export const START_CHAPTER_OPTIONS: readonly StartChapterOption[] = [
   {
     sceneId: M3_SCENE_IDS.ITHACA_GATE,
     label: '第五章·伊塔卡终章',
-    shortNote: '乞丐归乡直达老狗、木凳红骰、思维拉弓与四大终局',
+    shortNote: '乞丐归乡直达老狗、木凳红骰、思维拉弓与四大终局（预置 3 枚内在化思维）',
   },
 ];
 
