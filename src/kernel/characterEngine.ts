@@ -90,6 +90,20 @@ export function getSkillModifierBreakdown(
     }
   }
 
+  // 4. 第 4 章塞壬桅杆立誓封口：被封口属性的 2 项技能临时 -2
+  const sealedAttr = run.presentation?.sealedAttribute ?? null;
+  if (sealedAttr) {
+    const skillMeta = content.skills[skillId] ?? SKILLS[skillId];
+    if (skillMeta.attribute === sealedAttr) {
+      breakdown.push({
+        id: `status:sealed_attr:${skillId}`,
+        label: '桅杆立誓封口',
+        delta: -2,
+        source: 'status',
+      });
+    }
+  }
+
   return breakdown;
 }
 
@@ -414,7 +428,9 @@ export function createRunStateFromArchetype(
       circeStayStage: 0,
       corruptedObjectiveText: null,
       motherEmbraceCount: 0,
+      sealedAttribute: null,
       hudShatterLevel: 0,
+      protagonistForm: 'war',
       activeDetourId: null,
       activeEndingId: null,
       ambienceId: initialScene?.ambience ?? 'amb_horse_creak',

@@ -2,15 +2,21 @@ import { Compiler } from 'inkjs/full';
 import { describe, expect, it } from 'vitest';
 import {
   DEFAULT_CAMERA,
+  ENDING_IDS,
   M1_ARCHETYPE_IDS,
   M1_ITEM_IDS,
   M1_SCENE_IDS,
   M1_THOUGHT_IDS,
   M2_ITEM_IDS,
   M2_SCENE_IDS,
+  M2_THOUGHT_IDS,
+  M3_ITEM_IDS,
+  M3_SCENE_IDS,
+  OFFICIAL_ENDING_IDS,
   PORTRAIT_IMAGE_PATHS,
   SKILLS,
 } from '../../config/constants';
+import { exploreReachableEndings } from '../../../scripts/verify-story';
 import { getEffectiveSkillLevel, getMaxVital } from '../../kernel/characterEngine';
 import { createDefaultContentBundle, type ContentBundle } from '../../kernel/contentRegistry';
 import { EventBus } from '../../kernel/eventBus';
@@ -784,5 +790,273 @@ VAR circe_stay_stage = 0
     );
     expect(fallbackCh2.run.sceneId).toBe(M2_SCENE_IDS.CIRCE_COURTYARD);
     expect(fallbackCh2.run.inventory).toContain(M1_ITEM_IDS.WINESKIN);
+  });
+});
+
+describe('M3 tags (#seal_attr, #hud_shatter, #protagonist), Ch4/Ch5 direct start, 4 endings & verifier', () => {
+  const M3_TEST_INK_SOURCE = `
+VAR last_check_passed = false
+VAR last_check_crit = "none"
+VAR sealedAttr = ""
+VAR gotSuitorsIntel = false
+
+-> ch4_siren_entry
+
+=== ch4_siren_entry ===
+黑铜镜般的海面寂静无声，船员们用蜂蜡塞紧双耳。 #id:m3_01 #spk:sirens #scene:scene_07_siren_mast #seal_attr:nostos
+你把思念封在喉咙深处，任由麻绳勒进肩骨。 #id:m3_02 #spk:odysseus
+塞壬的歌声散去，你解开封口，驶向双海怪海峡。 #id:m3_03 #spk:narrator #seal_attr:clear #scene:scene_08_strait_scylla
++ [算出全员生还的航道 #check:white:chk_strait_shatter]
+    -> ch4_drift
+
+=== ch4_drift ===
+浪头卷走了甲板上的行囊与器物。 #id:m3_04 #spk:narrator #hud_shatter:1
+九日漂流，你连记忆与本能都快握不住。 #id:m3_05 #spk:narrator #hud_shatter:2
+盐霜结满眼睫，只剩微弱呼吸。 #id:m3_06 #spk:narrator #hud_shatter:3
+你被黑浪冲上伊塔卡砾石滩。 #id:m3_07 #spk:narrator #hud_shatter:4
+-> ch5_gate_entry
+
+=== ch5_gate_entry ===
+正午暖阳晒在伊塔卡宫门石阶上。 #id:m3_08 #spk:argos #scene:scene_09_ithaca_gate #hud_shatter:0 #protagonist:beggar
+你披着发酸的旧毡，假装俯身系鞋带。 #id:m3_09 #spk:odysseus
+安提诺俄斯在门廊下冷笑。 #id:m3_10 #spk:antinous
+佩涅罗珀捧出沉重的角弓。 #id:m3_11 #spk:penelope #scene:scene_10_ithaca_hall
++ [放下脑海里所有的声音，走向活橄榄树婚床（归人）]
+    清晨海风吹开亚麻窗帘。这也是一种回家。 #id:end_home #spk:narrator #scene:scene_11_olive_bed_dawn #ending:homecomer
+    -> END
++ [以破城者之刃坐回石座（铁王座）]
+    大厅的血迹尚未擦净。这也是一种回家。 #id:end_iron #spk:narrator #ending:iron_throne
+    -> END
++ [举起温热金杯拥抱安宁（金杯王）]
+    炉火噼啪作响。这也是一种回家。 #id:end_cup #spk:narrator #ending:golden_cup_king
+    -> END
++ [转身合上门扉走回海岸（无名过客）]
+    海盐抹平了姓氏。这也是一种回家。 #id:end_name #spk:narrator #ending:nameless_stranger
+    -> END
+`;
+
+  function makeM3Harness(rngVal = 0.99) {
+    const compiled = new Compiler(M3_TEST_INK_SOURCE).Compile().ToJson();
+    if (typeof compiled !== 'string') {
+      throw new Error('Failed to compile M3 test ink fixture');
+    }
+    const storage = new MemoryStorage();
+    const bus = new EventBus<GameEventMap>();
+    const baseBundle = createDefaultContentBundle();
+    const content: ContentBundle = {
+      ...baseBundle,
+      checks: {
+        ...TEST_CHECKS,
+        chk_strait_shatter: {
+          id: 'chk_strait_shatter',
+          kind: 'white',
+          skill: 'logic',
+          tier: 'legendary',
+          dc: 20,
+          title: '算出全员生还的航道',
+          modifiers: [],
+          shatterOnRoll: true,
+        },
+      },
+      compiledStory: compiled,
+    };
+
+    const persistence = new PersistenceManager(storage);
+    const controller = new GameController({
+      content,
+      bridge: new InkBridge(compiled),
+      persistence,
+      checkpoints: new CheckpointManager(storage),
+      eventBus: bus,
+      rng: () => rngVal,
+      now: () => 1_700_000_000_000,
+    });
+
+    const initialState: GameStoreState = {
+      run: createInitialRunState(M1_ARCHETYPE_IDS.CUNNING_CAPTAIN),
+      meta: createInitialMetaState(),
+      ephemeral: createInitialEphemeralState(),
+    };
+
+    return { controller, bus, content, persistence, initialState };
+  }
+
+  it('parses M3 whitelisted tags (#seal_attr, #hud_shatter, #protagonist) and rejects invalid values', () => {
+    const parsed = parseLineTags([
+      'seal_attr:ares',
+      'hud_shatter:3',
+      'protagonist:beggar',
+    ]);
+    expect(parsed.sealAttr).toBe('ares');
+    expect(parsed.hudShatter).toBe(3);
+    expect(parsed.protagonistForm).toBe('beggar');
+    expect(parsed.unknownTags).toEqual([]);
+
+    expect(parseLineTags(['seal_attr:clear']).sealAttr).toBeNull();
+    expect(parseLineTags(['protagonist:war']).protagonistForm).toBe('war');
+
+    const bad = parseLineTags([
+      'seal_attr:zeus',
+      'hud_shatter:5',
+      'protagonist:king',
+    ]);
+    expect(bad.sealAttr).toBeUndefined();
+    expect(bad.hudShatter).toBeUndefined();
+    expect(bad.protagonistForm).toBeUndefined();
+    expect(bad.unknownTags).toEqual([
+      'seal_attr:zeus',
+      'hud_shatter:5',
+      'protagonist:king',
+    ]);
+  });
+
+  it('resolves all M3 NPC speakers and switches #spk:odysseus portrait in beggar form', () => {
+    const content = createDefaultContentBundle();
+    expect(resolveSpeakerMeta('sirens', content)).toMatchObject({
+      speakerName: '塞壬之歌',
+      portrait: PORTRAIT_IMAGE_PATHS.sirens,
+      accentColor: '#9FB8C8',
+    });
+    expect(resolveSpeakerMeta('antinous', content)).toMatchObject({
+      speakerName: '首席求婚者 · 安提诺俄斯',
+      portrait: PORTRAIT_IMAGE_PATHS.antinous,
+      accentColor: '#C84B31',
+    });
+    expect(resolveSpeakerMeta('penelope', content)).toMatchObject({
+      speakerName: '王后 · 佩涅罗珀',
+      portrait: PORTRAIT_IMAGE_PATHS.penelope,
+      accentColor: '#D8B46A',
+    });
+    expect(resolveSpeakerMeta('argos', content)).toMatchObject({
+      speakerName: '老猎犬 · 阿尔戈斯',
+      portrait: PORTRAIT_IMAGE_PATHS.argos,
+      accentColor: '#B59268',
+    });
+    expect(resolveSpeakerMeta('odysseus', content, 'war').portrait).toBe(
+      PORTRAIT_IMAGE_PATHS.odysseus,
+    );
+    expect(resolveSpeakerMeta('odysseus', content, 'beggar').portrait).toBe(
+      PORTRAIT_IMAGE_PATHS.odysseus_beggar,
+    );
+  });
+
+  it('handles #seal_attr -2 & clear, double-6 shattered roll, lossless #hud_shatter 0..4, #protagonist:beggar, and Ch4/Ch5 direct starts', () => {
+    const { controller, bus, content, initialState } = makeM3Harness(0.99);
+    const events: string[] = [];
+    bus.on('feel:shake', ({ intensity, reason }) =>
+      events.push(`shake:${intensity}:${reason ?? ''}`),
+    );
+    bus.on('audio:sfx', ({ sfxId }) => events.push(`sfx:${sfxId}`));
+    bus.on('audio:ambience', ({ ambienceId }) => events.push(`amb:${ambienceId}`));
+
+    // 1) 第四章直达初始化：预置 2 枚已内在化思维（th_outis + th_half_sweater）与基础补给/装备
+    let state = controller.startNewGame(
+      initialState,
+      M1_ARCHETYPE_IDS.CUNNING_CAPTAIN,
+      undefined,
+      M3_SCENE_IDS.SIREN_MAST,
+    );
+    expect(state.run.sceneId).toBe(M3_SCENE_IDS.SIREN_MAST);
+    expect(state.run.thoughts[M1_THOUGHT_IDS.OUTIS]?.status).toBe('internalized');
+    expect(state.run.thoughts[M2_THOUGHT_IDS.HALF_SWEATER]?.status).toBe('internalized');
+    expect(state.run.inventory).toContain(M2_ITEM_IDS.MOLY_HERB);
+    expect(state.run.supplies.health).toBeGreaterThanOrEqual(2);
+
+    // #seal_attr:nostos -> nostos 属性下 2 项技能（inland / empathy）临时 -2，且同步 sealedAttr
+    expect(state.run.presentation.sealedAttribute).toBe('nostos');
+    expect(state.run.storyFlags.sealedAttr).toBe('nostos');
+    // 诡计船长 nostos=3 + half_sweater(empathy +2, endurance +1) - seal_attr(2)
+    expect(getEffectiveSkillLevel(state.run, 'inland', content)).toBe(1); // 3 - 2
+    expect(getEffectiveSkillLevel(state.run, 'empathy', content)).toBe(3); // 3 + 2 - 2
+    // 非 nostos 技能不受封口影响（rhetoric = 4 + outis(2) = 6）
+    expect(getEffectiveSkillLevel(state.run, 'rhetoric', content)).toBe(6);
+    expect(state.run.dialogueLog[0]?.portrait).toBe(PORTRAIT_IMAGE_PATHS.sirens);
+
+    // 战士态奥德修斯仍用 war 肖像
+    state = controller.continueStory(state);
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.odysseus);
+
+    // #seal_attr:clear 解除封口，技能与定神上限完整恢复
+    state = controller.continueStory(state);
+    expect(state.run.presentation.sealedAttribute).toBeNull();
+    expect(state.run.storyFlags.sealedAttr).toBe('');
+    expect(getEffectiveSkillLevel(state.run, 'inland', content)).toBe(3);
+    expect(getEffectiveSkillLevel(state.run, 'empathy', content)).toBe(5);
+
+    // 2) 4.3 海峡不可能白骰：即使 RNG=0.99 掷出双 6，依然必返回 shattered
+    state = controller.selectChoice(state, 0);
+    expect(state.ephemeral.activeDiceRoll?.die1).toBe(6);
+    expect(state.ephemeral.activeDiceRoll?.die2).toBe(6);
+    expect(state.ephemeral.activeDiceRoll?.outcome).toBe('shattered');
+    expect(state.run.storyFlags.last_check_passed).toBe(false);
+    expect(state.run.storyFlags.last_check_crit).toBe('shattered');
+
+    // 3) 4.4 九日漂流 #hud_shatter:1..4 —— 震屏 + 碎裂音效，但底层背包/思维/技能 100% 零丢失
+    const invBefore = [...state.run.inventory];
+    const thoughtsBefore = { ...state.run.thoughts };
+    const ranksBefore = { ...state.run.skillRanks };
+
+    expect(state.run.presentation.hudShatterLevel).toBe(1);
+    expect(events).toContain('shake:medium:hud_shatter');
+    expect(events).toContain('sfx:hud_shatter');
+
+    state = controller.continueStory(state); // shatter 2
+    expect(state.run.presentation.hudShatterLevel).toBe(2);
+    state = controller.continueStory(state); // shatter 3
+    expect(state.run.presentation.hudShatterLevel).toBe(3);
+    state = controller.continueStory(state); // shatter 4
+    expect(state.run.presentation.hudShatterLevel).toBe(4);
+    expect(state.run.inventory).toEqual(invBefore);
+    expect(state.run.thoughts).toEqual(thoughtsBefore);
+    expect(state.run.skillRanks).toEqual(ranksBefore);
+
+    // 4) 第 5 章登岸伊塔卡：#hud_shatter:0 恢复 + #protagonist:beggar 自动切换乞丐肖像
+    state = controller.continueStory(state); // argos
+    expect(state.run.sceneId).toBe(M3_SCENE_IDS.ITHACA_GATE);
+    expect(state.run.presentation.hudShatterLevel).toBe(0);
+    expect(state.run.presentation.protagonistForm).toBe('beggar');
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.argos);
+
+    state = controller.continueStory(state); // odysseus beggar
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(
+      PORTRAIT_IMAGE_PATHS.odysseus_beggar,
+    );
+    state = controller.continueStory(state); // antinous
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.antinous);
+    state = controller.continueStory(state); // penelope
+    expect(state.run.dialogueLog.at(-1)?.portrait).toBe(PORTRAIT_IMAGE_PATHS.penelope);
+
+    // 5) 触发《归人》终局：记录 unlockedEndings 并切到晨光海风
+    state = controller.selectChoice(state, 0);
+    expect(state.ephemeral.screenMode).toBe('ending');
+    expect(state.run.presentation.activeEndingId).toBe(ENDING_IDS.HOMECOMER);
+    expect(state.meta.unlockedEndings).toContain(ENDING_IDS.HOMECOMER);
+    expect(events).toContain('amb:amb_ithaca_dawn');
+    expect(events).toContain('sfx:homecomer_breeze');
+
+    // 6) 第五章直达初始化：beggar 形态 + 2 枚内在化思维 + gotSuitorsIntel=true
+    const ch5Direct = makeM3Harness(0.5);
+    const ch5State = ch5Direct.controller.startNewGame(
+      ch5Direct.initialState,
+      M1_ARCHETYPE_IDS.HOMESICK_MORTAL,
+      undefined,
+      M3_SCENE_IDS.ITHACA_GATE,
+    );
+    expect(ch5State.run.sceneId).toBe(M3_SCENE_IDS.ITHACA_GATE);
+    expect(ch5State.run.presentation.protagonistForm).toBe('beggar');
+    expect(ch5State.run.storyFlags.gotSuitorsIntel).toBe(true);
+    expect(ch5State.run.inventory).toContain(M3_ITEM_IDS.PHILON_CHART);
+    expect(ch5State.run.thoughts[M1_THOUGHT_IDS.OUTIS]?.status).toBe('internalized');
+    expect(ch5State.run.thoughts[M2_THOUGHT_IDS.HALF_SWEATER]?.status).toBe('internalized');
+  });
+
+  it('verifies all 4 official endings are reachable via headless explorer', () => {
+    const { content } = makeM3Harness(0.95);
+    const errors: string[] = [];
+    const reachable = exploreReachableEndings(content, errors);
+    expect(errors).toEqual([]);
+    for (const endingId of OFFICIAL_ENDING_IDS) {
+      expect(reachable.has(endingId)).toBe(true);
+    }
   });
 });

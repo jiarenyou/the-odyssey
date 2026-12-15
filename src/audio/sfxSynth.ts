@@ -360,6 +360,84 @@ export function playProceduralSfx(
       return;
     }
 
+    case 'hud_shatter': {
+      // 第 4 章九日漂流：船板与玻璃状 HUD 剥落脆裂 + 浪花吞没声
+      const crack = ctx.createBufferSource();
+      crack.buffer = createNoiseBuffer(ctx, 0.36, 'white');
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(jitter(2400, 0.1), now);
+      bp.frequency.exponentialRampToValueAtTime(360, now + 0.34);
+      bp.Q.value = 1.6;
+      const cg = ctx.createGain();
+      cg.gain.setValueAtTime(0.24 * gainScale, now);
+      cg.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+      crack.connect(bp);
+      bp.connect(cg);
+      cg.connect(dest);
+      crack.start(now);
+
+      const wave = ctx.createBufferSource();
+      wave.buffer = createNoiseBuffer(ctx, 0.55, 'pink');
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(780, now + 0.04);
+      lp.frequency.exponentialRampToValueAtTime(160, now + 0.54);
+      const wg = ctx.createGain();
+      wg.gain.setValueAtTime(0.0001, now + 0.04);
+      wg.gain.linearRampToValueAtTime(0.16 * gainScale, now + 0.1);
+      wg.gain.exponentialRampToValueAtTime(0.0001, now + 0.54);
+      wave.connect(lp);
+      lp.connect(wg);
+      wg.connect(dest);
+      wave.start(now + 0.04);
+      return;
+    }
+
+    case 'bow_twang': {
+      // 第 5 章伊塔卡角弓拉满清鸣：金属质感弦振 + 泛音
+      [146.83, 293.66, 440, 587.33].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+        osc.frequency.setValueAtTime(jitter(freq * 1.03, 0.01), now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.12);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1800, now);
+        lp.frequency.exponentialRampToValueAtTime(420, now + 1.1);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime((0.14 / (idx + 1)) * gainScale, now + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(dest);
+        osc.start(now);
+        osc.stop(now + 1.3);
+      });
+      return;
+    }
+
+    case 'homecomer_breeze': {
+      // 《归人》终局：温柔晨光海风泛音（温暖清澈的大调五声和鸣）
+      const dawnNotes = [261.63, 329.63, 392, 523.25, 659.25];
+      dawnNotes.forEach((f, idx) => {
+        const t = now + idx * 0.22;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(jitter(f, 0.005), t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.08 * gainScale, t + 0.45);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(t);
+        osc.stop(t + 2.9);
+      });
+      return;
+    }
+
     case 'hotspot_click':
     case 'ui_click':
     default: {
@@ -403,42 +481,52 @@ export function startProceduralAmbience(
   let crackleTimer: number | null = null;
   let harmonicTimer: number | null = null;
 
-  const isSea = ambienceId.includes('sea') || ambienceId.includes('storm');
+  const isSea =
+    ambienceId.includes('sea') ||
+    ambienceId.includes('storm') ||
+    ambienceId.includes('maelstrom');
+  const isSiren = ambienceId.includes('siren');
+  const isDawn = ambienceId.includes('dawn');
   const isCirce = ambienceId.includes('circe') || ambienceId.includes('hearth');
   const isUnderworld =
     ambienceId.includes('underworld') ||
     ambienceId.includes('mist') ||
     ambienceId.includes('wind');
   const isFire =
-    isCirce || ambienceId.includes('fire') || ambienceId.includes('cave');
+    isCirce ||
+    ambienceId.includes('fire') ||
+    ambienceId.includes('cave') ||
+    ambienceId.includes('hall');
 
   const baseNoise = ctx.createBufferSource();
   baseNoise.buffer = createNoiseBuffer(
     ctx,
     4.0,
-    isSea || isUnderworld ? 'pink' : 'brown',
+    isSea || isUnderworld || isDawn ? 'pink' : 'brown',
   );
   baseNoise.loop = true;
 
   const filter = ctx.createBiquadFilter();
-  filter.type = isSea || isUnderworld ? 'bandpass' : 'lowpass';
-  filter.frequency.value = isSea
-    ? 420
-    : isUnderworld
-      ? 310
-      : isCirce
-        ? 250
-        : isFire
-          ? 280
-          : 190;
-  filter.Q.value = isUnderworld ? 1.85 : isSea ? 0.85 : 0.7;
+  filter.type = isSea || isUnderworld || isDawn ? 'bandpass' : 'lowpass';
+  filter.frequency.value = isDawn
+    ? 360
+    : isSea
+      ? 420
+      : isUnderworld
+        ? 310
+        : isCirce
+          ? 250
+          : isFire
+            ? 280
+            : 190;
+  filter.Q.value = isUnderworld ? 1.85 : isDawn ? 1.1 : isSea ? 0.85 : 0.7;
 
-  // LFO 缓慢呼吸（海浪起伏 / 冥河幽咽寒风 / 船舱木骨呼吸）
+  // LFO 缓慢呼吸（海浪起伏 / 冥河幽咽寒风 / 晨光海风 / 船舱木骨呼吸）
   const lfo = ctx.createOscillator();
   const lfoGain = ctx.createGain();
   lfo.type = 'sine';
-  lfo.frequency.value = isSea ? 0.16 : isUnderworld ? 0.11 : 0.09;
-  lfoGain.gain.value = isSea ? 220 : isUnderworld ? 145 : 65;
+  lfo.frequency.value = isDawn ? 0.08 : isSea ? 0.16 : isUnderworld ? 0.11 : 0.09;
+  lfoGain.gain.value = isDawn ? 110 : isSea ? 220 : isUnderworld ? 145 : 65;
   lfo.connect(lfoGain);
   lfoGain.connect(filter.frequency);
 
@@ -489,14 +577,18 @@ export function startProceduralAmbience(
     }, isCirce ? 440 : 360);
   }
 
-  // 喀耳刻温暖轻柔泛音（amb_circe_hearth：慵懒五度竖琴长音）
-  if (isCirce) {
-    const warmNotes = [220, 293.66, 329.63, 440];
+  // 喀耳刻温暖轻柔泛音 / 塞壬空灵冷冽泛音 / 《归人》伊塔卡晨光海风泛音
+  if (isCirce || isSiren || isDawn) {
+    const notes = isDawn
+      ? [261.63, 329.63, 392, 523.25]
+      : isSiren
+        ? [329.63, 392, 466.16, 587.33]
+        : [220, 293.66, 329.63, 440];
     let noteIndex = 0;
     harmonicTimer = window.setInterval(() => {
       if (ctx.state !== 'running') return;
       const t = ctx.currentTime;
-      const freq = warmNotes[noteIndex % warmNotes.length];
+      const freq = notes[noteIndex % notes.length];
       noteIndex += 1;
 
       const osc = ctx.createOscillator();
@@ -504,13 +596,13 @@ export function startProceduralAmbience(
       osc.type = 'sine';
       osc.frequency.setValueAtTime(jitter(freq, 0.006), t);
       hg.gain.setValueAtTime(0.0001, t);
-      hg.gain.linearRampToValueAtTime(0.055, t + 0.65);
-      hg.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+      hg.gain.linearRampToValueAtTime(isDawn ? 0.06 : isSiren ? 0.045 : 0.055, t + 0.75);
+      hg.gain.exponentialRampToValueAtTime(0.0001, t + 3.1);
       osc.connect(hg);
       hg.connect(masterGain);
       osc.start(t);
-      osc.stop(t + 2.9);
-    }, 3200);
+      osc.stop(t + 3.2);
+    }, isDawn ? 3600 : isSiren ? 2900 : 3200);
   }
 
   return {

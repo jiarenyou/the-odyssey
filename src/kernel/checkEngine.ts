@@ -98,11 +98,12 @@ export function isModifierRuleActive(
 }
 
 /**
- * 计算某项主动检定当前生效的全部动态修正列表（线索/器物/思维/状态/剧情）。
+ * 计算某项主动检定当前生效的全部动态修正列表（线索/器物/思维/状态/剧情 + 第 5 章思维合鸣拉弓修正）。
  */
 export function resolveCheckModifiers(
   checkDef: ActiveCheckDef,
   run: RunState,
+  content?: ContentBundle,
 ): CheckModifier[] {
   const active: CheckModifier[] = [];
   for (const rule of checkDef.modifiers) {
@@ -115,6 +116,21 @@ export function resolveCheckModifiers(
       });
     }
   }
+
+  const perThoughtBonus = checkDef.bonusPerInternalizedThought;
+  if (typeof perThoughtBonus === 'number' && perThoughtBonus !== 0) {
+    for (const progress of Object.values(run.thoughts)) {
+      if (progress.status !== 'internalized') continue;
+      const thDef = content?.thoughts[progress.thoughtId];
+      active.push({
+        id: `internalized_bow:${progress.thoughtId}`,
+        label: `已内在化：${thDef?.name ?? progress.thoughtId}`,
+        delta: perThoughtBonus,
+        source: 'thought',
+      });
+    }
+  }
+
   return active;
 }
 
@@ -178,7 +194,7 @@ export function buildChoiceCheckPreview(
   const kind = kindOverride ?? checkDef.kind;
   const skillDef = content.skills[checkDef.skill] ?? SKILLS[checkDef.skill];
   const effectiveSkillLevel = getCheckEffectiveSkill(run, checkDef, content);
-  const modifiers = resolveCheckModifiers(checkDef, run);
+  const modifiers = resolveCheckModifiers(checkDef, run, content);
   const modifierSum = sumCheckModifiers(modifiers);
   const chancePercent = calculate2d6Chance(
     effectiveSkillLevel,
@@ -233,7 +249,7 @@ export function rollActiveCheck(
 ): DiceRollResult {
   const kind = kindOverride ?? checkDef.kind;
   const effectiveSkill = getCheckEffectiveSkill(run, checkDef, content);
-  const modifiers = resolveCheckModifiers(checkDef, run);
+  const modifiers = resolveCheckModifiers(checkDef, run, content);
   const modifierSum = sumCheckModifiers(modifiers);
   const [die1, die2] = roll2d6(rng);
   const total = die1 + die2 + effectiveSkill + modifierSum;
@@ -322,7 +338,7 @@ export function getUnlockedRetryCheckIds(
     const def = content.checks[checkId];
     if (!def) continue;
     const effectiveSkill = getCheckEffectiveSkill(run, def, content);
-    const modifiers = resolveCheckModifiers(def, run);
+    const modifiers = resolveCheckModifiers(def, run, content);
     if (isWhiteCheckUnlocked(locked, effectiveSkill, modifiers)) {
       unlocked.push(checkId);
     }

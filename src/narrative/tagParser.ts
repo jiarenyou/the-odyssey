@@ -1,6 +1,8 @@
-import { SKILL_IDS } from '../config/constants';
+import { ATTRIBUTE_IDS, SKILL_IDS } from '../config/constants';
 import type {
+  AttributeId,
   CheckKind,
+  ProtagonistForm,
   ShakeIntensity,
   SkillId,
   VitalKind,
@@ -33,6 +35,9 @@ export interface ParsedLineTags {
   corruptObjective?: string | null;
   vitalRestoreAll: boolean;
   motherEmbrace?: number;
+  sealAttr?: AttributeId | null;
+  hudShatter?: number;
+  protagonistForm?: ProtagonistForm;
   clues: string[];
   itemsGive: string[];
   itemsEquip: string[];
@@ -52,10 +57,12 @@ export interface ParsedLineTags {
   unknownTags: string[];
 }
 
+const VALID_ATTRIBUTES = new Set<string>(ATTRIBUTE_IDS);
 const VALID_SKILLS = new Set<string>(SKILL_IDS);
 const VALID_CHECK_KINDS = new Set<string>(['white', 'red']);
 const VALID_VITALS = new Set<string>(['health', 'morale']);
 const VALID_SHAKES = new Set<string>(['light', 'medium', 'heavy']);
+const VALID_PROTAGONIST_FORMS = new Set<string>(['war', 'beggar']);
 
 const INLINE_CHECK_TAG_RE = /#check:(white|red):([A-Za-z0-9_-]+)/;
 
@@ -118,6 +125,11 @@ export function parseLineTags(
 
     if (tag === 'corrupt_objective') {
       result.corruptObjective = null;
+      continue;
+    }
+
+    if (tag === 'seal_attr') {
+      result.sealAttr = null;
       continue;
     }
 
@@ -204,6 +216,41 @@ export function parseLineTags(
           count <= 4
         ) {
           result.motherEmbrace = count;
+        } else {
+          result.unknownTags.push(tag);
+        }
+        break;
+      }
+      case 'seal_attr': {
+        const lower = rest.toLowerCase();
+        if (!lower || lower === 'clear') {
+          result.sealAttr = null;
+        } else if (VALID_ATTRIBUTES.has(lower)) {
+          result.sealAttr = lower as AttributeId;
+        } else {
+          result.unknownTags.push(tag);
+        }
+        break;
+      }
+      case 'hud_shatter': {
+        const level = Number(rest);
+        if (
+          rest.length > 0 &&
+          Number.isFinite(level) &&
+          Number.isInteger(level) &&
+          level >= 0 &&
+          level <= 4
+        ) {
+          result.hudShatter = level;
+        } else {
+          result.unknownTags.push(tag);
+        }
+        break;
+      }
+      case 'protagonist': {
+        const form = rest.toLowerCase();
+        if (VALID_PROTAGONIST_FORMS.has(form)) {
+          result.protagonistForm = form as ProtagonistForm;
         } else {
           result.unknownTags.push(tag);
         }
@@ -362,6 +409,9 @@ export function hasSideEffectTags(parsed: ParsedLineTags): boolean {
       parsed.corruptObjective !== undefined ||
       parsed.vitalRestoreAll ||
       parsed.motherEmbrace !== undefined ||
+      parsed.sealAttr !== undefined ||
+      parsed.hudShatter !== undefined ||
+      parsed.protagonistForm !== undefined ||
       parsed.clues.length > 0 ||
       parsed.itemsGive.length > 0 ||
       parsed.itemsEquip.length > 0 ||

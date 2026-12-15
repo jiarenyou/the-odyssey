@@ -146,14 +146,18 @@ function CheckModifierTooltip({ check }: { check: ChoiceCheckPreview }) {
   const circeStayStage = useGameStore(
     (s) => s.run.presentation.circeStayStage ?? 0,
   );
+  const sealedAttribute = useGameStore(
+    (s) => s.run.presentation.sealedAttribute ?? null,
+  );
   const skillDef = uiContentCatalog.skills[check.skill];
   const tierMeta = DIFFICULTY_TIERS[check.tier];
   const modSum = check.modifiers.reduce((s, m) => s + m.delta, 0);
-  const hasCirceDebuff =
-    circeStayStage > 0 && (skillDef?.attribute ?? check.attribute) !== 'soma';
-  const preDebuffSkillLevel = hasCirceDebuff
-    ? check.effectiveSkillLevel + circeStayStage
-    : check.effectiveSkillLevel;
+  const attr = skillDef?.attribute ?? check.attribute;
+  const hasCirceDebuff = circeStayStage > 0 && attr !== 'soma';
+  const hasSealedDebuff = sealedAttribute !== null && attr === sealedAttribute;
+  const statusDebuffSum =
+    (hasCirceDebuff ? circeStayStage : 0) + (hasSealedDebuff ? 2 : 0);
+  const preDebuffSkillLevel = check.effectiveSkillLevel + statusDebuffSum;
   const skillFormulaTerm =
     check.effectiveSkillLevel >= 0
       ? ` + ${check.effectiveSkillLevel}`
@@ -183,7 +187,7 @@ function CheckModifierTooltip({ check }: { check: ChoiceCheckPreview }) {
       <div className="check-tooltip-rows">
         <div className="check-tooltip-row">
           <span>
-            {hasCirceDebuff
+            {statusDebuffSum > 0
               ? `技能等级（${check.skillName} · 含器物与思维）`
               : `技能有效等级（${check.skillName}）`}
           </span>
@@ -207,8 +211,15 @@ function CheckModifierTooltip({ check }: { check: ChoiceCheckPreview }) {
           </div>
         )}
 
+        {hasSealedDebuff && (
+          <div className="check-tooltip-row">
+            <span>桅杆立誓封口（当前属性受限）</span>
+            <span className="check-tooltip-delta--neg">-2</span>
+          </div>
+        )}
+
         {check.modifiers.length === 0 ? (
-          !hasCirceDebuff && (
+          statusDebuffSum === 0 && (
             <div className="check-tooltip-row" style={{ color: 'var(--ink-muted)' }}>
               <span>暂无现场线索或状态修正</span>
               <span>+0</span>

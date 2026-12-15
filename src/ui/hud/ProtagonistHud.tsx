@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import {
-  M1_PORTRAIT_IDS,
-  PORTRAIT_IMAGE_PATHS,
+  ATTRIBUTES,
   VITAL_DANGER_DURATION_MS,
   XP_PER_SKILL_POINT,
 } from '../../config/constants';
@@ -13,7 +12,8 @@ import type {
 } from '../../kernel/types';
 import {
   computeSkillBreakdown,
-  resolveAssetUrl,
+  isBeggarProtagonistRun,
+  resolveProtagonistPortraitUrl,
   uiContentCatalog,
 } from '../data/uiContentCatalog';
 
@@ -36,10 +36,15 @@ export function ProtagonistHud({
   const [remainingMs, setRemainingMs] = useState(VITAL_DANGER_DURATION_MS);
   const resolvedKeyRef = useRef<string | null>(null);
 
+  const isBeggar = isBeggarProtagonistRun(run);
   const portraitUrl = useMemo(
-    () => resolveAssetUrl(PORTRAIT_IMAGE_PATHS[M1_PORTRAIT_IDS.ODYSSEUS]),
-    [],
+    () => resolveProtagonistPortraitUrl(run),
+    [run.sceneId, run.presentation.protagonistForm],
   );
+
+  useEffect(() => {
+    setPortraitFailed(false);
+  }, [portraitUrl]);
 
   const endurance = computeSkillBreakdown(run, 'endurance');
   const empathy = computeSkillBreakdown(run, 'empathy');
@@ -89,6 +94,9 @@ export function ProtagonistHud({
   const shatterLevel = Math.max(0, Math.min(4, run.presentation.hudShatterLevel));
   const shatterClass =
     shatterLevel > 0 ? ` protagonist-hud--shatter-${shatterLevel}` : '';
+  const sealedAttrDef = run.presentation.sealedAttribute
+    ? ATTRIBUTES[run.presentation.sealedAttribute]
+    : null;
 
   const dangerPct = vitalDanger
     ? Math.max(
@@ -104,33 +112,53 @@ export function ProtagonistHud({
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12 }}>
       <section
-        className={`protagonist-hud${shatterClass}`}
+        className={`protagonist-hud${shatterClass}${
+          isBeggar ? ' protagonist-hud--beggar' : ''
+        }`}
+        data-hud-shatter={shatterLevel}
+        data-protagonist-form={isBeggar ? 'beggar' : 'war'}
         aria-label="主角奥德修斯状态栏"
       >
+        {shatterLevel >= 3 && (
+          <svg
+            className="hud-salt-cracks"
+            viewBox="0 0 300 130"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 18 L48 34 L36 68 L74 96 M142 0 L132 36 L168 58 M298 22 L252 46 L272 88 L226 128"
+              fill="none"
+              stroke="rgba(182, 206, 224, 0.42)"
+              strokeWidth="1.2"
+            />
+          </svg>
+        )}
         <button
           type="button"
           className="protagonist-portrait-frame"
           style={{ padding: 0, textAlign: 'left' }}
+          disabled={shatterLevel >= 2}
           onClick={() => {
             audioEngine.playSfx('ui_click', 0.8);
             onOpenCharacter();
           }}
-          title="打开角色技能面板 (C)"
+          title={isBeggar ? '无名乞丐装束 · 打开角色技能面板 (C)' : '打开角色技能面板 (C)'}
         >
           {!portraitFailed && portraitUrl ? (
             <img
               src={portraitUrl}
-              alt="奥德修斯肖像"
+              alt={isBeggar ? '奥德修斯（老乞丐变装）肖像' : '奥德修斯肖像'}
               className="protagonist-portrait-img"
               onError={() => setPortraitFailed(true)}
             />
           ) : (
             <div className="protagonist-portrait-fallback">
-              <span>奥</span>
-              <span>ODYSSEUS</span>
+              <span>{isBeggar ? '丐' : '奥'}</span>
+              <span>{isBeggar ? 'OUTIS' : 'ODYSSEUS'}</span>
             </div>
           )}
-          {run.skillPoints > 0 && (
+          {run.skillPoints > 0 && shatterLevel < 2 && (
             <span
               className="protagonist-sp-badge"
               title={`可用技能点：${run.skillPoints}`}
@@ -142,8 +170,16 @@ export function ProtagonistHud({
 
         <div className="protagonist-stats-col">
           <div className="protagonist-name-row">
-            <span className="protagonist-name">奥德修斯</span>
-            <span className="protagonist-archetype-tag">{archetypeName}</span>
+            <span className="protagonist-name">
+              {isBeggar ? '无名乞丐' : '奥德修斯'}
+            </span>
+            <span className="protagonist-archetype-tag">
+              {sealedAttrDef
+                ? `封口：${sealedAttrDef.name} -2`
+                : isBeggar
+                  ? '伊塔卡归客'
+                  : archetypeName}
+            </span>
           </div>
 
           {/* 体格 Health */}

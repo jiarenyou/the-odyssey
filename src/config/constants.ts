@@ -248,7 +248,7 @@ export const DIFFICULTY_TIERS: Readonly<
 };
 
 // ============================================================================
-// M1 & M2 权威逻辑 ID 与生产美术资产路径映射（对齐 tech-architecture-v4.md §6）
+// M1 / M2 / M3 权威逻辑 ID 与生产美术资产路径映射（对齐 tech-architecture-v4.md §6）
 // ============================================================================
 
 export const M1_SCENE_IDS = {
@@ -267,7 +267,17 @@ export const M2_SCENE_IDS = {
 } as const;
 
 export type M2SceneId = (typeof M2_SCENE_IDS)[keyof typeof M2_SCENE_IDS];
-export type KnownSceneId = M1SceneId | M2SceneId;
+
+export const M3_SCENE_IDS = {
+  SIREN_MAST: 'scene_07_siren_mast',
+  STRAIT_SCYLLA: 'scene_08_strait_scylla',
+  ITHACA_GATE: 'scene_09_ithaca_gate',
+  ITHACA_HALL: 'scene_10_ithaca_hall',
+  OLIVE_BED_DAWN: 'scene_11_olive_bed_dawn',
+} as const;
+
+export type M3SceneId = (typeof M3_SCENE_IDS)[keyof typeof M3_SCENE_IDS];
+export type KnownSceneId = M1SceneId | M2SceneId | M3SceneId;
 
 export const SCENE_IMAGE_PATHS: Readonly<Record<KnownSceneId, string>> = {
   scene_00_trojan_horse: 'images/scenes/scene_00_trojan_horse.webp',
@@ -277,6 +287,11 @@ export const SCENE_IMAGE_PATHS: Readonly<Record<KnownSceneId, string>> = {
   scene_04_circe_banquet: 'images/scenes/scene_04_circe_banquet.webp',
   scene_05_underworld_pit: 'images/scenes/scene_05_underworld_pit.webp',
   scene_06_mother_mist: 'images/scenes/scene_06_mother_mist.webp',
+  scene_07_siren_mast: 'images/scenes/scene_07_siren_mast.webp',
+  scene_08_strait_scylla: 'images/scenes/scene_08_strait_scylla.webp',
+  scene_09_ithaca_gate: 'images/scenes/scene_09_ithaca_gate.webp',
+  scene_10_ithaca_hall: 'images/scenes/scene_10_ithaca_hall.webp',
+  scene_11_olive_bed_dawn: 'images/scenes/scene_11_olive_bed_dawn.webp',
 };
 
 export const M1_PORTRAIT_IDS = {
@@ -300,10 +315,22 @@ export const M2_PORTRAIT_IDS = {
 
 export type M2PortraitId =
   (typeof M2_PORTRAIT_IDS)[keyof typeof M2_PORTRAIT_IDS];
-export type KnownPortraitId = M1PortraitId | M2PortraitId;
+
+export const M3_PORTRAIT_IDS = {
+  ODYSSEUS_BEGGAR: 'odysseus_beggar',
+  SIRENS: 'sirens',
+  ANTINOUS: 'antinous',
+  PENELOPE: 'penelope',
+  ARGOS: 'argos',
+} as const;
+
+export type M3PortraitId =
+  (typeof M3_PORTRAIT_IDS)[keyof typeof M3_PORTRAIT_IDS];
+export type KnownPortraitId = M1PortraitId | M2PortraitId | M3PortraitId;
 
 export const PORTRAIT_IMAGE_PATHS: Readonly<Record<KnownPortraitId, string>> = {
   odysseus: 'images/portraits/portrait_odysseus_war.webp',
+  odysseus_beggar: 'images/portraits/portrait_odysseus_beggar.webp',
   philon: 'images/portraits/npc_philon.webp',
   castor: 'images/portraits/npc_castor.webp',
   elpenor: 'images/portraits/npc_elpenor.webp',
@@ -313,6 +340,10 @@ export const PORTRAIT_IMAGE_PATHS: Readonly<Record<KnownPortraitId, string>> = {
   agamemnon: 'images/portraits/npc_agamemnon.webp',
   antikleia: 'images/portraits/npc_antikleia.webp',
   tiresias: 'images/portraits/npc_tiresias.webp',
+  sirens: 'images/portraits/npc_sirens.webp',
+  antinous: 'images/portraits/npc_antinous.webp',
+  penelope: 'images/portraits/npc_penelope.webp',
+  argos: 'images/portraits/npc_argos.webp',
 };
 
 export const M1_ITEM_IDS = {
@@ -332,7 +363,16 @@ export const M2_ITEM_IDS = {
 } as const;
 
 export type M2ItemId = (typeof M2_ITEM_IDS)[keyof typeof M2_ITEM_IDS];
-export type KnownItemId = M1ItemId | M2ItemId;
+
+export const M3_ITEM_IDS = {
+  MAST_ROPE: 'item_mast_rope',
+  PHILON_CHART: 'item_philon_chart',
+  HORN_BOW: 'item_horn_bow',
+  OLIVE_KEY: 'item_olive_key',
+} as const;
+
+export type M3ItemId = (typeof M3_ITEM_IDS)[keyof typeof M3_ITEM_IDS];
+export type KnownItemId = M1ItemId | M2ItemId | M3ItemId;
 
 export const ITEM_IMAGE_PATHS: Readonly<Record<KnownItemId, string>> = {
   item_flat_shield: 'images/items/item_flat_shield.png',
@@ -343,6 +383,10 @@ export const ITEM_IMAGE_PATHS: Readonly<Record<KnownItemId, string>> = {
   item_golden_cup: 'images/items/item_golden_cup.png',
   item_half_sweater: 'images/items/item_half_sweater.png',
   item_golden_staff: 'images/items/item_golden_staff.png',
+  item_mast_rope: 'images/items/item_mast_rope.png',
+  item_philon_chart: 'images/items/item_philon_chart.png',
+  item_horn_bow: 'images/items/item_horn_bow.png',
+  item_olive_key: 'images/items/item_olive_key.png',
 };
 
 export const M1_THOUGHT_IDS = {
@@ -361,6 +405,31 @@ export const M2_THOUGHT_IDS = {
 } as const;
 
 export type M2ThoughtId = (typeof M2_THOUGHT_IDS)[keyof typeof M2_THOUGHT_IDS];
+
+export const M3_THOUGHT_IDS = {
+  WAX_OATH: 'th_wax_oath',
+  MORTAL_BOUNDARY: 'th_mortal_boundary',
+  OLD_DOG_TAIL: 'th_old_dog_tail',
+} as const;
+
+export type M3ThoughtId = (typeof M3_THOUGHT_IDS)[keyof typeof M3_THOUGHT_IDS];
+export type KnownThoughtId = M1ThoughtId | M2ThoughtId | M3ThoughtId;
+
+export const ENDING_IDS = {
+  HOMECOMER: 'homecomer',
+  IRON_THRONE: 'iron_throne',
+  GOLDEN_CUP_KING: 'golden_cup_king',
+  NAMELESS_STRANGER: 'nameless_stranger',
+} as const;
+
+export type EndingId = (typeof ENDING_IDS)[keyof typeof ENDING_IDS];
+
+export const OFFICIAL_ENDING_IDS = [
+  ENDING_IDS.HOMECOMER,
+  ENDING_IDS.IRON_THRONE,
+  ENDING_IDS.GOLDEN_CUP_KING,
+  ENDING_IDS.NAMELESS_STRANGER,
+] as const satisfies readonly EndingId[];
 
 export const M1_ARCHETYPE_IDS = {
   CITY_BREAKER: 'arch_city_breaker',

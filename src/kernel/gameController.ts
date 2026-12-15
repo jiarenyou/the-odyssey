@@ -1,10 +1,17 @@
 import {
   DEFAULT_CAMERA,
+  DEFAULT_THOUGHT_STEPS,
+  ENDING_IDS,
   M1_ITEM_IDS,
   M1_SCENE_IDS,
+  M1_THOUGHT_IDS,
   M2_ITEM_IDS,
   M2_SCENE_IDS,
+  M2_THOUGHT_IDS,
+  M3_ITEM_IDS,
+  M3_SCENE_IDS,
   MAX_DIALOGUE_LOG,
+  MAX_THOUGHT_SLOTS,
   PORTRAIT_IMAGE_PATHS,
   SKILLS,
 } from '../config/constants';
@@ -76,6 +83,7 @@ import type {
   GameEventMap,
   GameSettings,
   MetaState,
+  ProtagonistForm,
   RunState,
   SaveSlotId,
   SaveSlotMeta,
@@ -146,13 +154,42 @@ const KNOWN_NPC_META: Readonly<
     portrait: PORTRAIT_IMAGE_PATHS.tiresias,
     accentColor: '#C9A86A',
   },
-  penelope: { name: '佩涅罗珀', accentColor: '#7C6BA6' },
-  argos: { name: '老猎犬 · 阿尔戈斯', accentColor: '#B5966B' },
+  sirens: {
+    name: '塞壬之歌',
+    portrait: PORTRAIT_IMAGE_PATHS.sirens,
+    accentColor: '#9FB8C8',
+  },
+  antinous: {
+    name: '首席求婚者 · 安提诺俄斯',
+    portrait: PORTRAIT_IMAGE_PATHS.antinous,
+    accentColor: '#C84B31',
+  },
+  penelope: {
+    name: '王后 · 佩涅罗珀',
+    portrait: PORTRAIT_IMAGE_PATHS.penelope,
+    accentColor: '#D8B46A',
+  },
+  argos: {
+    name: '老猎犬 · 阿尔戈斯',
+    portrait: PORTRAIT_IMAGE_PATHS.argos,
+    accentColor: '#B59268',
+  },
 };
+
+export function isProtagonistBeggar(
+  run: Pick<RunState, 'sceneId' | 'presentation'>,
+): boolean {
+  return (
+    run.presentation.protagonistForm === 'beggar' ||
+    run.sceneId === M3_SCENE_IDS.ITHACA_GATE ||
+    run.sceneId === M3_SCENE_IDS.ITHACA_HALL
+  );
+}
 
 export function resolveSpeakerMeta(
   rawSpeakerId: string | undefined,
   content: ContentBundle,
+  protagonistForm: ProtagonistForm = 'war',
 ): SpeakerMeta {
   const speakerId = rawSpeakerId?.trim() || 'narrator';
 
@@ -164,13 +201,17 @@ export function resolveSpeakerMeta(
     };
   }
 
-  if (speakerId === 'odysseus') {
+  if (speakerId === 'odysseus' || speakerId === 'odysseus_beggar') {
+    const useBeggar =
+      speakerId === 'odysseus_beggar' || protagonistForm === 'beggar';
     return {
       speakerKind: 'odysseus',
       speakerId: 'odysseus',
       speakerName: '奥德修斯',
-      accentColor: '#E3A857',
-      portrait: PORTRAIT_IMAGE_PATHS.odysseus,
+      accentColor: useBeggar ? '#C9A86A' : '#E3A857',
+      portrait: useBeggar
+        ? PORTRAIT_IMAGE_PATHS.odysseus_beggar
+        : PORTRAIT_IMAGE_PATHS.odysseus,
     };
   }
 
@@ -640,6 +681,82 @@ export class GameController {
       }
     }
 
+    // #seal_attr:<ares|metis|soma|nostos|clear>（第 4 章塞壬桅杆立誓封口）
+    if (parsed.sealAttr !== undefined) {
+      const prevSealed = run.presentation.sealedAttribute ?? null;
+      const prevMaxHealth = getMaxVital(run, 'health', this.content);
+      const prevMaxMorale = getMaxVital(run, 'morale', this.content);
+      const nextSealed = parsed.sealAttr;
+      const flagVal = nextSealed ?? '';
+      run = {
+        ...run,
+        storyFlags: {
+          ...run.storyFlags,
+          sealedAttr: flagVal,
+        },
+        presentation: {
+          ...run.presentation,
+          sealedAttribute: nextSealed,
+        },
+      };
+      this.bridge.setVariableSafe('sealedAttr', flagVal);
+      if (prevSealed !== null && nextSealed === null) {
+        const nextMaxHealth = getMaxVital(run, 'health', this.content);
+        const nextMaxMorale = getMaxVital(run, 'morale', this.content);
+        const healthRecovery = Math.max(0, nextMaxHealth - prevMaxHealth);
+        const moraleRecovery = Math.max(0, nextMaxMorale - prevMaxMorale);
+        if (
+          (healthRecovery > 0 && run.health > 0) ||
+          (moraleRecovery > 0 && run.morale > 0)
+        ) {
+          run = {
+            ...run,
+            health:
+              healthRecovery > 0 && run.health > 0
+                ? Math.min(nextMaxHealth, run.health + healthRecovery)
+                : run.health,
+            morale:
+              moraleRecovery > 0 && run.morale > 0
+                ? Math.min(nextMaxMorale, run.morale + moraleRecovery)
+                : run.morale,
+          };
+        }
+      }
+      run = clampVitalsToMax(run, this.content);
+      run = this.refreshChoicesOnly(run);
+    }
+
+    // #hud_shatter:<0..4>（第 4 章九日漂流 HUD 逐件剥落碎裂——严禁删除底层数据）
+    if (parsed.hudShatter !== undefined) {
+      const prevLevel = run.presentation.hudShatterLevel ?? 0;
+      const nextLevel = Math.max(0, Math.min(4, Math.trunc(parsed.hudShatter)));
+      run = {
+        ...run,
+        presentation: {
+          ...run.presentation,
+          hudShatterLevel: nextLevel,
+        },
+      };
+      if (nextLevel > prevLevel) {
+        this.bus.emit('feel:shake', {
+          intensity: 'medium',
+          reason: 'hud_shatter',
+        });
+        this.bus.emit('audio:sfx', { sfxId: 'hud_shatter' });
+      }
+    }
+
+    // #protagonist:<war|beggar>（第 5 章主角乞丐变装肖像切换）
+    if (parsed.protagonistForm !== undefined) {
+      run = {
+        ...run,
+        presentation: {
+          ...run.presentation,
+          protagonistForm: parsed.protagonistForm,
+        },
+      };
+    }
+
     // #clue:<clueId>（幂等加入；后续同步 choice 预览自动解锁符合条件的白骰）
     for (const clueId of parsed.clues) {
       if (!run.clues.includes(clueId)) {
@@ -828,16 +945,29 @@ export class GameController {
         };
         metaChanged = true;
       }
+      const isHomecomer = parsed.endingId === ENDING_IDS.HOMECOMER;
       run = {
         ...run,
+        activeHotspotId: null,
         presentation: {
           ...run.presentation,
+          hudShatterLevel: 0,
           activeEndingId: parsed.endingId,
+          ...(isHomecomer ? { ambienceId: 'amb_ithaca_dawn' } : {}),
         },
       };
+      if (isHomecomer) {
+        this.bus.emit('audio:ambience', {
+          ambienceId: 'amb_ithaca_dawn',
+          fadeMs: 2500,
+        });
+        this.bus.emit('audio:sfx', { sfxId: 'homecomer_breeze', volume: 0.9 });
+      }
       ephemeral = {
         ...ephemeral,
         screenMode: 'ending',
+        activeDrawer: null,
+        tabHighlight: false,
       };
       shouldAutosave = true;
       haltedFlow = true;
@@ -900,7 +1030,11 @@ export class GameController {
       if (step.text.length > 0) {
         const effectiveSpeakerId =
           step.parsedTags.speakerId ?? step.passiveMeta?.skill ?? 'narrator';
-        const speaker = resolveSpeakerMeta(effectiveSpeakerId, this.content);
+        const speaker = resolveSpeakerMeta(
+          effectiveSpeakerId,
+          this.content,
+          isProtagonistBeggar(current.run) ? 'beggar' : 'war',
+        );
 
         newEntries.push({
           id: this.nextEntryId('dlg'),
@@ -981,6 +1115,37 @@ export class GameController {
     return res.run;
   }
 
+  private preInternalizeThoughts(
+    run: RunState,
+    thoughtIds: readonly string[],
+  ): RunState {
+    const nextThoughts = { ...run.thoughts };
+    const nextSlots = [...run.thoughtSlots];
+
+    for (const thoughtId of thoughtIds) {
+      const def = this.content.thoughts[thoughtId];
+      const stepsRequired = def?.stepsRequired ?? DEFAULT_THOUGHT_STEPS;
+      nextThoughts[thoughtId] = {
+        thoughtId,
+        status: 'internalized',
+        stepsDone: stepsRequired,
+        stepsRequired,
+      };
+      if (!nextSlots.includes(thoughtId) && nextSlots.length < MAX_THOUGHT_SLOTS) {
+        nextSlots.push(thoughtId);
+      }
+    }
+
+    return restoreAllVitals(
+      {
+        ...run,
+        thoughts: nextThoughts,
+        thoughtSlots: nextSlots,
+      },
+      this.content,
+    );
+  }
+
   // ============================================================================
   // 公开玩家动作（严格映射 GameStoreActions）
   // ============================================================================
@@ -1053,10 +1218,75 @@ export class GameController {
       preferredStartKnot = 'ch3_pit_entry';
       fallbackChapterIntro =
         '无风的铅灰海域尽头是焦黑冻土。祭血刚刚渗进浅坑，苍白冷雾里已响起无数低语。';
+    } else if (targetSceneId === M3_SCENE_IDS.SIREN_MAST) {
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.OLIVE_RING).run;
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.WINESKIN).run;
+      initialRun = giveItem(initialRun, M2_ITEM_IDS.MOLY_HERB).run;
+      initialRun = giveItem(initialRun, M2_ITEM_IDS.GOLDEN_STAFF).run;
+      initialRun = this.preInternalizeThoughts(initialRun, [
+        M1_THOUGHT_IDS.OUTIS,
+        M2_THOUGHT_IDS.HALF_SWEATER,
+      ]);
+      const targetScene = this.content.scenes[targetSceneId];
+      initialRun = {
+        ...initialRun,
+        sceneId: targetSceneId,
+        camera: targetScene
+          ? { ...targetScene.defaultCamera }
+          : { ...DEFAULT_CAMERA },
+        supplies: {
+          health: Math.max(2, initialRun.supplies.health),
+          morale: Math.max(2, initialRun.supplies.morale),
+        },
+        presentation: {
+          ...initialRun.presentation,
+          objectiveText: '缚身于主桅，穿过塞壬黑镜海与双海怪海峡。',
+          ambienceId: targetScene?.ambience ?? 'amb_siren_sea',
+        },
+      };
+      preferredStartKnot = 'ch4_siren_entry';
+      fallbackChapterIntro =
+        '海风在黑铜镜般的水面前戛然而止。船员们往耳中压紧蜂蜡，而粗麻绳正一圈圈勒紧你的双肩。';
+    } else if (targetSceneId === M3_SCENE_IDS.ITHACA_GATE) {
+      initialRun = giveItem(initialRun, M1_ITEM_IDS.OLIVE_RING).run;
+      initialRun = giveItem(initialRun, M2_ITEM_IDS.HALF_SWEATER).run;
+      initialRun = giveItem(initialRun, M3_ITEM_IDS.PHILON_CHART).run;
+      initialRun = this.preInternalizeThoughts(initialRun, [
+        M1_THOUGHT_IDS.OUTIS,
+        M2_THOUGHT_IDS.HALF_SWEATER,
+      ]);
+      const targetScene = this.content.scenes[targetSceneId];
+      initialRun = {
+        ...initialRun,
+        sceneId: targetSceneId,
+        camera: targetScene
+          ? { ...targetScene.defaultCamera }
+          : { ...DEFAULT_CAMERA },
+        supplies: {
+          health: Math.max(2, initialRun.supplies.health),
+          morale: Math.max(2, initialRun.supplies.morale),
+        },
+        storyFlags: {
+          ...initialRun.storyFlags,
+          gotSuitorsIntel: true,
+        },
+        presentation: {
+          ...initialRun.presentation,
+          protagonistForm: 'beggar',
+          objectiveText: '以无名乞丐之身潜入伊塔卡宫门，在求婚者环伺下重见佩涅罗珀。',
+          ambienceId: targetScene?.ambience ?? 'amb_ithaca_courtyard',
+        },
+      };
+      preferredStartKnot = 'ch5_gate_entry';
+      fallbackChapterIntro =
+        '二十年后的伊塔卡石阶晒着正午暖阳。你披着发酸的旧毡站在宫门外，粪堆旁的老猎犬缓缓竖起耳尖。';
     }
 
     if (this.bridge.isLoaded()) {
       this.bridge.reset();
+      if (targetSceneId === M3_SCENE_IDS.ITHACA_GATE) {
+        this.bridge.setVariableSafe('gotSuitorsIntel', true);
+      }
     }
 
     let nextState: GameStoreState = {

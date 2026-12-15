@@ -35,6 +35,52 @@ function DieCube({
   if (shatterSide === 'left') cls += ' die-cube--shattered-left';
   if (shatterSide === 'right') cls += ' die-cube--shattered-right';
 
+  if (shatterSide) {
+    return (
+      <div
+        className={`die-shatter-assembly die-shatter-assembly--${shatterSide}`}
+        aria-label={`骰面 ${face}（半空碎裂）`}
+      >
+        <div className={`${cls} die-cube--half-upper`}>
+          {Array.from({ length: 9 }, (_, cell) => (
+            <span
+              key={cell}
+              className={pips.includes(cell) ? 'die-pip' : undefined}
+            />
+          ))}
+        </div>
+        <div className={`${cls} die-cube--half-lower`} aria-hidden="true">
+          {Array.from({ length: 9 }, (_, cell) => (
+            <span
+              key={cell}
+              className={pips.includes(cell) ? 'die-pip' : undefined}
+            />
+          ))}
+        </div>
+        <svg
+          className="die-shatter-crack-svg"
+          viewBox="0 0 64 64"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 30 L22 24 L31 36 L44 26 L60 34"
+            fill="none"
+            stroke="#d8e6f2"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M31 36 L26 52 M36 31 L46 14"
+            fill="none"
+            stroke="rgba(182, 206, 224, 0.78)"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+          />
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div className={cls} aria-label={`骰面 ${face}`}>
       {Array.from({ length: 9 }, (_, cell) => (
@@ -185,7 +231,7 @@ export function DiceRollBanner({
           </button>
         </div>
 
-        <div className="dice-cubes-stage">
+        <div className={`dice-cubes-stage${isShattered ? ' dice-cubes-stage--shattered' : ''}`}>
           <DieCube
             face={frame.die1}
             isRed={result.kind === 'red'}
@@ -198,6 +244,20 @@ export function DiceRollBanner({
             rolling={frame.phase === 'rolling'}
             shatterSide={isShattered ? 'right' : null}
           />
+          {isShattered && (
+            <svg
+              className="dice-shatter-shards"
+              viewBox="0 0 240 100"
+              aria-hidden="true"
+            >
+              <line x1="88" y1="48" x2="26" y2="16" />
+              <line x1="94" y1="54" x2="36" y2="86" />
+              <line x1="120" y1="46" x2="112" y2="8" />
+              <line x1="124" y1="56" x2="132" y2="94" />
+              <line x1="152" y1="48" x2="214" y2="18" />
+              <line x1="146" y1="56" x2="206" y2="84" />
+            </svg>
+          )}
         </div>
 
         {frame.revealMath && (
@@ -223,13 +283,28 @@ export function DiceRollBanner({
 
         {frame.revealVerdict && (
           <div className="dice-verdict-box">
-            <div
-              className="dice-verdict-label"
-              style={{ color: presentation.color }}
-            >
-              {presentation.label}
-            </div>
-            <div className="dice-verdict-sub">{presentation.subtitle}</div>
+            {result.outcome === 'shattered' ? (
+              <>
+                <div className="dice-verdict-shattered-headline">
+                  「此处无解。你不是神。」
+                </div>
+                <div className="dice-verdict-sub">
+                  {result.die1 === 6 && result.die2 === 6
+                    ? '纵使掷出神佑双六（6 + 6），骰骨仍在半空迸裂成碎石。'
+                    : `双骰落定于 ${result.die1} + ${result.die2}，却在半空同时裂成碎石。`}
+                </div>
+              </>
+            ) : (
+              <>
+                <div
+                  className="dice-verdict-label"
+                  style={{ color: presentation.color }}
+                >
+                  {presentation.label}
+                </div>
+                <div className="dice-verdict-sub">{presentation.subtitle}</div>
+              </>
+            )}
           </div>
         )}
       </div>

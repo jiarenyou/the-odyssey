@@ -263,6 +263,81 @@ button:focus-visible,
   }
 }
 
+@keyframes odyssey-dice-half-upper {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(-5px, -9px) rotate(-12deg) scale(1.06);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate(-26px, -22px) rotate(-32deg) scale(0.76);
+    opacity: 0.24;
+  }
+}
+
+@keyframes odyssey-dice-half-lower {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  28% {
+    transform: translate(6px, 8px) rotate(11deg) scale(1.04);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate(28px, 26px) rotate(36deg) scale(0.72);
+    opacity: 0.18;
+  }
+}
+
+@keyframes odyssey-shards-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+}
+
+@keyframes odyssey-hud-peel {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+    filter: none;
+  }
+  35% {
+    opacity: 0.7;
+    transform: translateY(4px) rotate(-3deg) scale(0.96);
+    filter: grayscale(0.6);
+  }
+  100% {
+    opacity: 0.08;
+    transform: translateY(14px) rotate(-7deg) scale(0.86);
+    filter: grayscale(1) blur(0.6px);
+  }
+}
+
+@keyframes odyssey-shipwreck-breathe {
+  0%,
+  100% {
+    opacity: 0.44;
+    border-color: rgba(164, 188, 206, 0.34);
+  }
+  50% {
+    opacity: 0.62;
+    border-color: rgba(196, 218, 234, 0.56);
+  }
+}
+
 @keyframes odyssey-toast-in {
   from {
     opacity: 0;

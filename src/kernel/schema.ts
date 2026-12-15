@@ -67,6 +67,7 @@ export const dialogueSpeakerKindSchema = z.enum([
   'skill',
   'system',
 ]);
+export const protagonistFormSchema = z.enum(['war', 'beggar']);
 
 // ============================================================================
 // 静态内容配置 Schema（Track D src/content/*.json）
@@ -228,6 +229,7 @@ export const activeCheckDefSchema = z.object({
   title: z.string().min(1),
   modifiers: z.array(checkDynamicModifierRuleSchema).default([]),
   shatterOnRoll: z.boolean().optional(),
+  bonusPerInternalizedThought: z.number().int().optional(),
   xpOnSuccess: z.number().int().min(0).optional(),
   xpOnFail: z.number().int().min(0).optional(),
 });
@@ -327,7 +329,9 @@ export const presentationStateSchema = z.object({
   circeStayStage: z.number().int().min(0).max(10),
   corruptedObjectiveText: z.string().nullable().optional(),
   motherEmbraceCount: z.number().int().min(0).max(10).optional(),
+  sealedAttribute: attributeIdSchema.nullable().optional(),
   hudShatterLevel: z.number().int().min(0).max(10),
+  protagonistForm: protagonistFormSchema.optional(),
   activeDetourId: z.string().nullable().optional(),
   activeEndingId: z.string().nullable().optional(),
   ambienceId: z.string(),
