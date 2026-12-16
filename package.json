@@ -1,6 +1,6 @@
 {
   "name": "the-odyssey",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,9 @@
     "compile:ink": "tsx scripts/compile-ink.ts",
     "lint:content": "tsx scripts/lint-content.ts",
     "verify:story": "tsx scripts/verify-story.ts",
+    "verify:audio": "python3 scripts/verify-audio-loudness.py",
+    "subset:fonts": "uv run --with fonttools --with brotli python3 scripts/subset-fonts.py",
+    "package:itch": "tsx scripts/package-itch.ts",
     "check:all": "npm run compile:ink && npm run lint:content && npm run verify:story && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {

@@ -9,7 +9,7 @@
 // ============================================================================
 
 === ch4_siren_entry ===
-原本鼓满亚麻帆的顺风在一息之间断得干干净净。爱琴海在船头前方突然停止了起伏，摊成一面漆黑、沉重、映得出云影裂纹的青铜古镜。 #id:c4_siren_e01 #spk:narrator #scene:scene_07_siren_mast #amb:amb_storm_sea #circe_stage:0 #corrupt_objective:clear #objective:在主桅立誓封口并给船员塞上蜂蜡，扛过塞壬黑镜海的记忆攻心 #checkpoint:ch4_siren_start
+原本鼓满亚麻帆的顺风在一息之间断得干干净净。爱琴海在船头前方突然停止了起伏，摊成一面漆黑、沉重、映得出云影裂纹的青铜古镜。 #id:c4_siren_e01 #spk:narrator #scene:scene_07_siren_mast #amb:amb_siren_sea #circe_stage:0 #corrupt_objective:clear #objective:在主桅立誓封口并给船员塞上蜂蜡，扛过塞壬黑镜海的记忆攻心 #checkpoint:ch4_siren_start
 船帆软塌塌垂了下来，拍打松木桅杆的声响竟像某种沉闷的丧钟。百步之外的灰白水雾里，几座堆满晒干腿骨与碎船肋的荒礁静静浮出黑水。 #id:c4_siren_e02 #spk:narrator
 老舵手菲隆一把抓起甲板木钵里晒软的蜜黄蜂蜡，用力掰成手指粗的蜡团塞进双耳，冲你嘶哑喊了最后一句话：“船长！把你绑死之前，先把你脑子里最管不住的那张嘴封上——过了这片海，咱们可听不见你喊停！” #id:c4_siren_e03 #spk:philon
 { not stayedLong:

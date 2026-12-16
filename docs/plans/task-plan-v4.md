@@ -114,10 +114,10 @@ flowchart LR
 
 | 状态 | ID | 任务名称 | 依赖 | 产出与 DoD | Skill | 预估 |
 | :-: | :-: | --- | :-: | --- | --- | :-: |
-| [ ] | **T4.1** | 正式环境音景与交互 SFX 混音校准 | **G3** | 接入 5 章循环环境音 + 骰声/翻页/碎骰/濒危心跳/弓弦清鸣；总音频 < 8MB；`ffmpeg ebur128` 实测 `-24 LUFS (±2)`、真峰值 `≤ -1 dBTP`。 | `audio-design` | 5h |
-| [ ] | **T4.2** | 字体子集化、图片懒加载与性能优化 | T4.1 | `subset-fonts.py` 产出 Noto Serif/Sans SC 子集；按章预加载场景图（首屏仅加载标题+序章资产，控制首屏传输 < 4MB）。 | `itch-publish` | 3h |
-| [ ] | **T4.3** | Calm Mode、全键盘无障碍与多分辨率走查 | T4.2 | 纯键盘跑通全流程；Calm Mode 关闭震屏与高频粒子；`1280×720`、`1920×1080`、`2560×1080` 无裁切、热点零偏移。 | `a11y-debugging` | 4h |
-| [ ] | **T4.4** | `CREDITS.md` 终检与 itch.io `butler` 正式上线 | T4.3 | 全部 43 张图与音频均登记来源/许可证与 AI 披露；`butler validate ./dist` 退出 0；无痕窗口完整试玩后打 `v1.0.0` Tag。 | `itch-publish`、`create-game-assets` | 3h |
+| [x] | **T4.1** | 正式环境音景与交互 SFX 混音校准 | **G3** | 接入 5 章循环环境音 + 骰声/翻页/碎骰/濒危心跳/弓弦清鸣；总音频 < 8MB；`ffmpeg ebur128` 实测 `-24 LUFS (±2)`、真峰值 `≤ -1 dBTP`。 | `audio-design` | 5h |
+| [x] | **T4.2** | 字体子集化、图片懒加载与性能优化 | T4.1 | `subset-fonts.py` 产出 Noto Serif/Sans SC 子集；按章预加载场景图（首屏仅加载标题+序章资产，控制首屏传输 < 4MB）。 | `itch-publish` | 3h |
+| [x] | **T4.3** | Calm Mode、全键盘无障碍与多分辨率走查 | T4.2 | 纯键盘跑通全流程；Calm Mode 关闭震屏与高频粒子；`1280×720`、`1920×1080`、`2560×1080` 无裁切、热点零偏移。 | `a11y-debugging` | 4h |
+| [x] | **T4.4** | `CREDITS.md` 终检与 itch.io `butler` 正式上线 | T4.3 | 全部 47 张图与音频均登记来源/许可证与 AI 披露；`butler validate ./dist` 退出 0；无痕窗口完整试玩后打 `v1.0.0` Tag（待老板终审签字）。 | `itch-publish`、`create-game-assets` | 3h |
 
 ---
 
