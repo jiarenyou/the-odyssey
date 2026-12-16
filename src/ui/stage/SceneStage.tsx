@@ -8,7 +8,10 @@ import {
   getSceneFallbackGradient,
   resolveAssetUrl,
 } from '../data/uiContentCatalog';
-import { computeStageCameraMetrics } from './cameraMath';
+import {
+  computeStageCameraMetrics,
+  computeVisibleDesignBounds,
+} from './cameraMath';
 import { HotspotOverlay } from './HotspotOverlay';
 import { MotherMistOverlay } from './MotherMistOverlay';
 import { ParticleLayer } from './ParticleLayer';
@@ -129,6 +132,16 @@ export function SceneStage({
     [effectiveCamera, viewportSize.width, viewportSize.height],
   );
 
+  const visibleDesignBounds = useMemo(
+    () =>
+      computeVisibleDesignBounds(
+        metrics,
+        viewportSize.width,
+        viewportSize.height,
+      ),
+    [metrics, viewportSize.width, viewportSize.height],
+  );
+
   const shakeScale = shake.trauma > 0 ? 1.02 : 1;
   const shakeTransform =
     shake.trauma > 0
@@ -178,6 +191,7 @@ export function SceneStage({
             <img
               src={imageUrl}
               alt={`${scene.title} — 厚涂表现主义油画场景`}
+              decoding="async"
               className="scene-stage-painting"
               draggable={false}
               onError={() => setImgFailed(true)}
@@ -212,6 +226,7 @@ export function SceneStage({
             tabHighlight={tabHighlight}
             hoveredHotspotId={hoveredHotspotId}
             keyboardFocusId={keyboardFocusId}
+            visibleBounds={visibleDesignBounds}
             onSelectHotspot={handleHotspotClick}
             onHoverHotspot={onHoverHotspot}
           />

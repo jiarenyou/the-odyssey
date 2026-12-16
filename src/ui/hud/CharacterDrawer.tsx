@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import {
   ATTRIBUTE_IDS,
@@ -6,6 +6,7 @@ import {
   XP_PER_SKILL_POINT,
 } from '../../config/constants';
 import type { RunState, SkillId } from '../../kernel/types';
+import { useDialogFocusTrap } from '../data/keyboardA11y';
 import {
   computeAllEffectiveSkills,
   resolveAssetUrl,
@@ -25,6 +26,8 @@ export function CharacterDrawer({
 }: CharacterDrawerProps) {
   const [selectedSkill, setSelectedSkill] = useState<SkillId>('authority');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocusTrap(panelRef, true);
 
   const allBreakdowns = computeAllEffectiveSkills(run);
   const currentDef = uiContentCatalog.skills[selectedSkill];
@@ -48,7 +51,12 @@ export function CharacterDrawer({
       aria-label="角色与八大内心技能"
       onClick={onClose}
     >
-      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="drawer-panel"
+        onClick={(e) => e.stopPropagation()}
+      >
         <header className="drawer-header">
           <div className="drawer-title-group">
             <h2 className="drawer-title">内心声部矩阵</h2>
@@ -132,6 +140,7 @@ export function CharacterDrawer({
                           <button
                             key={skillId}
                             type="button"
+                            aria-pressed={isSelected}
                             className={`skill-portrait-card${
                               isSelected ? ' skill-portrait-card--selected' : ''
                             }`}
@@ -145,6 +154,8 @@ export function CharacterDrawer({
                                 <img
                                   src={imgUrl}
                                   alt={skill.name}
+                                  decoding="async"
+                                  loading="lazy"
                                   onError={() =>
                                     setFailedImages((prev) => ({
                                       ...prev,
@@ -207,6 +218,7 @@ export function CharacterDrawer({
                     <img
                       src={resolveAssetUrl(currentDef.portrait)}
                       alt={currentDef.name}
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({
                           ...prev,

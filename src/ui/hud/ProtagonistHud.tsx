@@ -149,6 +149,7 @@ export function ProtagonistHud({
             <img
               src={portraitUrl}
               alt={isBeggar ? '奥德修斯（老乞丐变装）肖像' : '奥德修斯肖像'}
+              decoding="async"
               className="protagonist-portrait-img"
               onError={() => setPortraitFailed(true)}
             />
@@ -280,11 +281,25 @@ export function ProtagonistHud({
               }
             }}
           >
-            {vitalDanger.canRescue && vitalDanger.availableSupplies > 0
-              ? vitalDanger.kind === 'health'
-                ? `紧急涂抹橄榄油膏 (+1 体格 · 余 ${vitalDanger.availableSupplies})`
-                : `嚼碎黑根白花草 (+1 定神 · 余 ${vitalDanger.availableSupplies})`
-              : '已无应急补给，撑不住了……'}
+            {vitalDanger.canRescue && vitalDanger.availableSupplies > 0 ? (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 6,
+                }}
+              >
+                <span>
+                  {vitalDanger.kind === 'health'
+                    ? `紧急涂抹橄榄油膏 (+1 体格 · 余 ${vitalDanger.availableSupplies})`
+                    : `嚼碎黑根白花草 (+1 定神 · 余 ${vitalDanger.availableSupplies})`}
+                </span>
+                <span className="action-bar-kbd">H</span>
+              </span>
+            ) : (
+              '已无应急补给，撑不住了……'
+            )}
           </button>
         </div>
       )}

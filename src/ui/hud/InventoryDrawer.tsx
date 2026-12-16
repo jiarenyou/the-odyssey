@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import { EQUIP_SLOT_IDS, EQUIP_SLOT_LABELS } from '../../config/constants';
 import type { EquipSlot, ItemDef, RunState, SkillId } from '../../kernel/types';
+import { useDialogFocusTrap } from '../data/keyboardA11y';
 import { resolveAssetUrl, uiContentCatalog } from '../data/uiContentCatalog';
 
 interface InventoryDrawerProps {
@@ -30,6 +31,8 @@ function ItemThumb({ item }: { item: ItemDef }) {
         <img
           src={url}
           alt={item.name}
+          decoding="async"
+          loading="lazy"
           onError={() => setFailed(true)}
         />
       ) : (
@@ -53,6 +56,9 @@ export function InventoryDrawer({
   onUnequipSlot,
   onClose,
 }: InventoryDrawerProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocusTrap(panelRef, true);
+
   const equippedIds = new Set(Object.values(run.equipped).filter(Boolean));
   const ownedItems = run.inventory
     .map((id) => uiContentCatalog.items[id])
@@ -66,7 +72,12 @@ export function InventoryDrawer({
       aria-label="随身器物与装备"
       onClick={onClose}
     >
-      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="drawer-panel"
+        onClick={(e) => e.stopPropagation()}
+      >
         <header className="drawer-header">
           <div className="drawer-title-group">
             <h2 className="drawer-title">随身器物与遗物</h2>

@@ -14,6 +14,7 @@ import { uiContentCatalog } from '../data/uiContentCatalog';
 interface DiceRollBannerProps {
   activeDiceRoll: DiceRollResult | null;
   calmMode: boolean;
+  isDrawerOpen?: boolean;
   onDismiss: () => void;
 }
 
@@ -96,6 +97,7 @@ function DieCube({
 export function DiceRollBanner({
   activeDiceRoll,
   calmMode,
+  isDrawerOpen = false,
   onDismiss,
 }: DiceRollBannerProps) {
   const [busRoll, setBusRoll] = useState<{
@@ -149,7 +151,7 @@ export function DiceRollBanner({
       calmMode,
       (nextFrame) => {
         setFrame(nextFrame);
-        if (nextFrame.revealVerdict) {
+        if (nextFrame.revealVerdict && !calmMode) {
           if (result.outcome === 'crit_fail' || result.outcome === 'shattered') {
             traumaShake.addIntensity('heavy');
           } else if (result.outcome === 'crit_success') {
@@ -165,6 +167,25 @@ export function DiceRollBanner({
     return cancel;
   }, [result, calmMode]);
 
+  // 骰果揭晓后支持 Space / Enter 快速收起，避免阻塞纯键盘推进流程
+  useEffect(() => {
+    if (!result || !frame?.revealVerdict || isDrawerOpen) {
+      return undefined;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (e.code === 'Space' || e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        setBusRoll(null);
+        onDismiss();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener('keydown', onKeyDown, { capture: true });
+  }, [result, frame?.revealVerdict, isDrawerOpen, onDismiss]);
+
   if (!result || !frame) {
     return null;
   }
@@ -176,6 +197,7 @@ export function DiceRollBanner({
   const cardOutcomeClass = frame.revealVerdict
     ? ` dice-banner-card--${result.outcome}`
     : '';
+  const calmCardClass = calmMode ? ' dice-banner-card--calm' : '';
 
   const handleDismiss = () => {
     setBusRoll(null);
@@ -195,7 +217,7 @@ export function DiceRollBanner({
       }}
     >
       <div
-        className={`dice-banner-card${cardOutcomeClass}`}
+        className={`dice-banner-card${cardOutcomeClass}${calmCardClass}`}
         onClick={(e) => {
           if (frame.revealVerdict) {
             handleDismiss();
@@ -227,7 +249,7 @@ export function DiceRollBanner({
               handleDismiss();
             }}
           >
-            {frame.revealVerdict ? '继续 (Esc)' : '收起'}
+            {frame.revealVerdict ? '继续 (Space / Esc)' : '收起'}
           </button>
         </div>
 
@@ -235,16 +257,16 @@ export function DiceRollBanner({
           <DieCube
             face={frame.die1}
             isRed={result.kind === 'red'}
-            rolling={frame.phase === 'rolling'}
+            rolling={!calmMode && frame.phase === 'rolling'}
             shatterSide={isShattered ? 'left' : null}
           />
           <DieCube
             face={frame.die2}
             isRed={result.kind === 'red'}
-            rolling={frame.phase === 'rolling'}
+            rolling={!calmMode && frame.phase === 'rolling'}
             shatterSide={isShattered ? 'right' : null}
           />
-          {isShattered && (
+          {isShattered && !calmMode && (
             <svg
               className="dice-shatter-shards"
               viewBox="0 0 240 100"

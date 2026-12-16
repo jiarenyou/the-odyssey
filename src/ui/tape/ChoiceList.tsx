@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import { DIFFICULTY_TIERS } from '../../config/constants';
 import type { ChoiceCheckPreview, ChoiceOptionView } from '../../kernel/types';
@@ -8,6 +8,7 @@ import { uiContentCatalog } from '../data/uiContentCatalog';
 interface ChoiceListProps {
   choices: ChoiceOptionView[];
   disabled?: boolean;
+  keyboardSelectedIndex?: number;
   onSelectChoice: (choiceIndex: number) => void;
 }
 
@@ -48,15 +49,34 @@ function DiceGlyph({ cracked }: { cracked: boolean }) {
 export function ChoiceList({
   choices,
   disabled = false,
+  keyboardSelectedIndex = -1,
   onSelectChoice,
 }: ChoiceListProps) {
   const [hoveredCheck, setHoveredCheck] = useState<ChoiceCheckPreview | null>(
     null,
   );
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  // 键盘 ↑/↓ 切换选项时，清理鼠标悬停覆盖态并滚动当前高亮选项入视口
+  useEffect(() => {
+    setHoveredCheck(null);
+    if (keyboardSelectedIndex >= 0) {
+      const btn = buttonRefs.current[keyboardSelectedIndex];
+      if (btn && typeof btn.scrollIntoView === 'function') {
+        btn.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }, [keyboardSelectedIndex, choices]);
 
   if (choices.length === 0) {
     return null;
   }
+
+  const keyboardCheck =
+    keyboardSelectedIndex >= 0
+      ? choices[keyboardSelectedIndex]?.check ?? null
+      : null;
+  const activeTooltipCheck = hoveredCheck ?? keyboardCheck;
 
   return (
     <>
@@ -64,10 +84,12 @@ export function ChoiceList({
         {choices.map((choice, idx) => {
           const check = choice.check;
           const isLocked = Boolean(choice.disabled || check?.isLocked);
+          const isKeyboardSelected = idx === keyboardSelectedIndex;
           const hotkey = idx < 9 ? idx + 1 : null;
 
           let btnClass = 'choice-btn';
           if (choice.wasChosen) btnClass += ' choice-btn--chosen';
+          if (isKeyboardSelected) btnClass += ' choice-btn--keyboard-focus';
           if (check) {
             if (check.kind === 'red') {
               btnClass += ' choice-btn--red';
@@ -88,7 +110,12 @@ export function ChoiceList({
           return (
             <button
               key={`${choice.index}-${idx}`}
+              ref={(el) => {
+                buttonRefs.current[idx] = el;
+              }}
               type="button"
+              role="option"
+              aria-selected={isKeyboardSelected}
               className={btnClass}
               disabled={disabled || isLocked}
               onMouseEnter={() => setHoveredCheck(check ?? null)}
@@ -137,7 +164,7 @@ export function ChoiceList({
         })}
       </div>
 
-      {hoveredCheck && <CheckModifierTooltip check={hoveredCheck} />}
+      {activeTooltipCheck && <CheckModifierTooltip check={activeTooltipCheck} />}
     </>
   );
 }
