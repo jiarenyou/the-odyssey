@@ -3,6 +3,14 @@ import { audioEngine } from '../../audio/AudioEngine';
 import { ENDING_IDS, M1_SCENE_IDS, M3_SCENE_IDS } from '../../config/constants';
 import type { HotspotDef } from '../../kernel/types';
 import { useGameStore } from '../../state/store';
+import {
+  getScenePrefetchUrls,
+  scheduleIdlePreload,
+} from '../data/assetPreloader';
+import {
+  getNextCircularIndex,
+  isEditableKeyboardTarget,
+} from '../data/keyboardA11y';
 import { uiContentCatalog } from '../data/uiContentCatalog';
 import { BottomActionBar } from '../hud/BottomActionBar';
 import { CharacterDrawer } from '../hud/CharacterDrawer';
@@ -47,6 +55,7 @@ export function DiscoShell() {
   const clearSystemNotice = useGameStore((s) => s.clearSystemNotice);
 
   const [keyboardFocusId, setKeyboardFocusId] = useState<string | null>(null);
+  const [keyboardChoiceIdx, setKeyboardChoiceIdx] = useState<number>(-1);
   const [homecomerUnloaded, setHomecomerUnloaded] = useState(false);
   const tabPinnedRef = useRef(false);
 
@@ -111,14 +120,27 @@ export function DiscoShell() {
     );
   }, [scene.hotspots, run.activeHotspotId]);
 
-  // 场景切换时清理键盘焦点并同步环境音
+  // 场景切换时清理键盘焦点、同步环境音并按章静默预热相邻下一场景与本场景 NPC 肖像
   useEffect(() => {
     setKeyboardFocusId(null);
+    setKeyboardChoiceIdx(-1);
     audioEngine.setAmbience(
       run.presentation.ambienceId || scene.ambience || 'amb_horse_creak',
       900,
     );
   }, [scene.id, scene.ambience, run.presentation.ambienceId]);
+
+  useEffect(() => {
+    if (isEndingMode) {
+      return undefined;
+    }
+    return scheduleIdlePreload(getScenePrefetchUrls(scene.id));
+  }, [scene.id, isEndingMode]);
+
+  // 选项列表变化或进入继续段时重置键盘选项游标
+  useEffect(() => {
+    setKeyboardChoiceIdx(-1);
+  }, [run.currentChoices, run.canContinue]);
 
   // Toast / System Notice 自动淡出（无条件重建定时器，100% 兼容 React 18 StrictMode）
   const activeNoticeText = ephemeral.systemNotice ?? ephemeral.toastMessage;
@@ -140,21 +162,10 @@ export function DiscoShell() {
     [interactHotspot],
   );
 
-  // 全局桌面快捷键与无障碍导航（Tab / ←→ / Enter / Esc / Space / 1~9 / C / I / T）
+  // 全局桌面快捷键与无障碍导航（Tab / ←→[] / ↑↓ / Enter / Esc / Space / 1~9 / H / C / I / T）
   useEffect(() => {
-    const isEditable = (target: EventTarget | null): boolean => {
-      if (!(target instanceof HTMLElement)) return false;
-      const tag = target.tagName;
-      return (
-        tag === 'INPUT' ||
-        tag === 'TEXTAREA' ||
-        tag === 'SELECT' ||
-        target.isContentEditable
-      );
-    };
-
     const onKeyDown = (e: KeyboardEvent) => {
-      if (isEditable(e.target)) return;
+      if (isEditableKeyboardTarget(e.target)) return;
 
       // 终局模式下屏蔽玩法快捷键，仅保留 Esc 关闭弹窗
       if (isEndingMode) {
@@ -165,7 +176,7 @@ export function DiscoShell() {
         return;
       }
 
-      // Tab：全场热点高亮扫描（阻止焦点逃逸出画布）
+      // Tab：当抽屉/弹窗打开时交由弹窗内部焦点陷阱自由切换；主舞台时高亮全场热点并防止焦点跑丢
       if (e.key === 'Tab') {
         if (ephemeral.activeDrawer !== null) return;
         e.preventDefault();
@@ -185,6 +196,8 @@ export function DiscoShell() {
           dismissDiceOverlay();
         } else if (run.activeHotspotId !== null) {
           setKeyboardFocusId(null);
+          setKeyboardChoiceIdx(-1);
+          setHoveredHotspot(null);
           exitHotspotFocus();
         } else {
           setActiveDrawer('save');
@@ -197,39 +210,122 @@ export function DiscoShell() {
         return;
       }
 
-      // 方向键 ←/→ 切换可见热点焦点
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        if (visibleHotspots.length === 0) return;
-        e.preventDefault();
-        const idx = visibleHotspots.findIndex((h) => h.id === keyboardFocusId);
-        const delta = e.key === 'ArrowRight' ? 1 : -1;
-        const nextIdx =
-          idx === -1
-            ? 0
-            : (idx + delta + visibleHotspots.length) % visibleHotspots.length;
-        const nextHs = visibleHotspots[nextIdx];
-        setKeyboardFocusId(nextHs.id);
-        setHoveredHotspot(nextHs.id);
-        return;
-      }
+      const lower = e.key.toLowerCase();
 
-      // Enter 激活当前键盘聚焦的热点
+      // 濒危 3.5 秒窗口快捷自救（H 键一键使用应急补给）
       if (
-        e.key === 'Enter' &&
-        keyboardFocusId &&
-        !(document.activeElement instanceof HTMLButtonElement)
+        lower === 'h' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        ephemeral.vitalDanger &&
+        ephemeral.vitalDanger.canRescue &&
+        ephemeral.vitalDanger.availableSupplies > 0
       ) {
-        const hs = visibleHotspots.find((h) => h.id === keyboardFocusId);
-        if (hs) {
-          e.preventDefault();
-          audioEngine.playSfx('hotspot_click', 0.9);
-          handleSelectHotspot(hs);
+        e.preventDefault();
+        const ok = useEmergencySupply(ephemeral.vitalDanger.kind);
+        if (ok) {
+          audioEngine.playSfx('vital_rescue', 1);
         }
         return;
       }
 
+      // 方向键 ←/→ 或 [ / ] 在当前场景可见热点之间循环切换焦点
+      if (
+        e.key === 'ArrowRight' ||
+        e.key === 'ArrowLeft' ||
+        e.key === ']' ||
+        e.key === '['
+      ) {
+        if (visibleHotspots.length === 0) return;
+        e.preventDefault();
+        const idx = visibleHotspots.findIndex((h) => h.id === keyboardFocusId);
+        const delta: 1 | -1 =
+          e.key === 'ArrowRight' || e.key === ']' ? 1 : -1;
+        const nextIdx = getNextCircularIndex(idx, visibleHotspots.length, delta);
+        const nextHs = visibleHotspots[nextIdx];
+        if (nextHs) {
+          if (document.activeElement instanceof HTMLButtonElement) {
+            document.activeElement.blur();
+          }
+          setKeyboardChoiceIdx(-1);
+          setKeyboardFocusId(nextHs.id);
+          setHoveredHotspot(nextHs.id);
+        }
+        return;
+      }
+
+      // 方向键 ↑/↓ 在右侧对话选项之间移动高亮并展开对应检定修正浮层
+      if (
+        (e.key === 'ArrowDown' || e.key === 'ArrowUp') &&
+        !run.canContinue &&
+        !ephemeral.isRollingDice &&
+        run.currentChoices.length > 0
+      ) {
+        e.preventDefault();
+        const delta: 1 | -1 = e.key === 'ArrowDown' ? 1 : -1;
+        const nextIdx = getNextCircularIndex(
+          keyboardChoiceIdx,
+          run.currentChoices.length,
+          delta,
+        );
+        if (document.activeElement instanceof HTMLButtonElement) {
+          document.activeElement.blur();
+        }
+        setKeyboardFocusId(null);
+        setHoveredHotspot(null);
+        setKeyboardChoiceIdx(nextIdx);
+        return;
+      }
+
+      // Enter：优先激活当前键盘聚焦热点 -> 确认当前 ↑/↓ 高亮选项 -> 推进对话
+      if (e.key === 'Enter' && !e.repeat) {
+        if (ephemeral.activeDiceRoll !== null) {
+          return;
+        }
+        if (keyboardFocusId) {
+          const hs = visibleHotspots.find((h) => h.id === keyboardFocusId);
+          if (hs) {
+            e.preventDefault();
+            audioEngine.playSfx('hotspot_click', 0.9);
+            handleSelectHotspot(hs);
+            return;
+          }
+        }
+        if (
+          keyboardChoiceIdx >= 0 &&
+          !run.canContinue &&
+          !ephemeral.isRollingDice &&
+          run.currentChoices.length > 0
+        ) {
+          const choice = run.currentChoices[keyboardChoiceIdx];
+          if (choice && !choice.disabled && !choice.check?.isLocked) {
+            e.preventDefault();
+            audioEngine.playSfx(choice.check ? 'dice_roll' : 'page_turn', 0.85);
+            setKeyboardChoiceIdx(-1);
+            selectChoice(choice.index);
+            return;
+          }
+        }
+        if (
+          run.canContinue &&
+          !ephemeral.isRollingDice &&
+          !(document.activeElement instanceof HTMLButtonElement)
+        ) {
+          e.preventDefault();
+          audioEngine.playSfx('dialogue_advance', 0.75);
+          continueStory();
+          return;
+        }
+      }
+
       // Space 推进对话
-      if (e.code === 'Space' && run.canContinue && !ephemeral.isRollingDice) {
+      if (
+        e.code === 'Space' &&
+        run.canContinue &&
+        !ephemeral.isRollingDice &&
+        ephemeral.activeDiceRoll === null
+      ) {
         e.preventDefault();
         audioEngine.playSfx('dialogue_advance', 0.75);
         continueStory();
@@ -247,20 +343,20 @@ export function DiscoShell() {
         if (choice && !choice.disabled && !choice.check?.isLocked) {
           e.preventDefault();
           audioEngine.playSfx(choice.check ? 'dice_roll' : 'page_turn', 0.85);
+          setKeyboardChoiceIdx(-1);
           selectChoice(choice.index);
         }
         return;
       }
 
       // 抽屉快捷键 C / I / T（受第 4 章九日漂流 HUD 剥落阶段约束）
-      const lower = e.key.toLowerCase();
-      if (lower === 'c' && !e.metaKey && !e.ctrlKey && hudShatterLevel < 2) {
+      if (lower === 'c' && !e.metaKey && !e.ctrlKey && !e.altKey && hudShatterLevel < 2) {
         e.preventDefault();
         setActiveDrawer('character');
-      } else if (lower === 'i' && !e.metaKey && !e.ctrlKey && hudShatterLevel < 1) {
+      } else if (lower === 'i' && !e.metaKey && !e.ctrlKey && !e.altKey && hudShatterLevel < 1) {
         e.preventDefault();
         setActiveDrawer('inventory');
-      } else if (lower === 't' && !e.metaKey && !e.ctrlKey && hudShatterLevel < 2) {
+      } else if (lower === 't' && !e.metaKey && !e.ctrlKey && !e.altKey && hudShatterLevel < 2) {
         e.preventDefault();
         setActiveDrawer('thoughts');
       }
@@ -284,11 +380,13 @@ export function DiscoShell() {
     ephemeral.activeDrawer,
     ephemeral.activeDiceRoll,
     ephemeral.isRollingDice,
+    ephemeral.vitalDanger,
     run.activeHotspotId,
     run.canContinue,
     run.currentChoices,
     visibleHotspots,
     keyboardFocusId,
+    keyboardChoiceIdx,
     setTabHighlight,
     setActiveDrawer,
     dismissDiceOverlay,
@@ -297,6 +395,7 @@ export function DiscoShell() {
     handleSelectHotspot,
     continueStory,
     selectChoice,
+    useEmergencySupply,
   ]);
 
   const objectiveText =
@@ -448,6 +547,7 @@ export function DiscoShell() {
           canContinue={isEndingMode ? false : run.canContinue}
           isRollingDice={ephemeral.isRollingDice}
           activeHotspotLabel={activeHotspotLabel}
+          keyboardChoiceIndex={keyboardChoiceIdx}
           settings={settings}
           onContinue={continueStory}
           onSelectChoice={selectChoice}
@@ -458,6 +558,7 @@ export function DiscoShell() {
       <DiceRollBanner
         activeDiceRoll={ephemeral.activeDiceRoll}
         calmMode={settings.calmMode}
+        isDrawerOpen={ephemeral.activeDrawer !== null}
         onDismiss={dismissDiceOverlay}
       />
 

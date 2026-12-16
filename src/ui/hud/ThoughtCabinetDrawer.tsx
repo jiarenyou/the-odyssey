@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import { DEFAULT_THOUGHT_STEPS, MAX_THOUGHT_SLOTS } from '../../config/constants';
 import type { RunState, SkillId, ThoughtDef, ThoughtProgress } from '../../kernel/types';
+import { useDialogFocusTrap } from '../data/keyboardA11y';
 import { uiContentCatalog } from '../data/uiContentCatalog';
 
 interface ThoughtCabinetDrawerProps {
@@ -26,6 +28,9 @@ export function ThoughtCabinetDrawer({
   onForgetThought,
   onClose,
 }: ThoughtCabinetDrawerProps) {
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocusTrap(panelRef, true);
+
   const slottedIds = run.thoughtSlots.slice(0, MAX_THOUGHT_SLOTS);
   const emptySlotsCount = Math.max(0, MAX_THOUGHT_SLOTS - slottedIds.length);
 
@@ -48,7 +53,12 @@ export function ThoughtCabinetDrawer({
       aria-label="思维阁"
       onClick={onClose}
     >
-      <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className="drawer-panel"
+        onClick={(e) => e.stopPropagation()}
+      >
         <header className="drawer-header">
           <div className="drawer-title-group">
             <h2 className="drawer-title">思维阁</h2>

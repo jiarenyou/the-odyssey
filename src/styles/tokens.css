@@ -144,9 +144,14 @@ button {
 }
 
 button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+[role='button']:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--bronze-bright);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(227, 168, 87, 0.24);
 }
 
 /* 细窄古铜滚条（仅允许内部局部容器滚动，严禁整页滚动） */
@@ -410,4 +415,93 @@ button:focus-visible,
 [data-calm-mode='true'] *::after {
   animation-duration: 0.001ms !important;
   animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+
+[data-calm-mode='true'] .scene-stage-camera-layer {
+  transition: none !important;
+}
+
+[data-calm-mode='true'] .hotspot-polygon--tab-unvisited {
+  animation: none !important;
+  stroke-opacity: 0.95;
+  filter: drop-shadow(0 0 6px rgba(227, 168, 87, 0.65));
+}
+
+[data-calm-mode='true'] .choice-btn--white-retry {
+  animation: none !important;
+  box-shadow: 0 0 0 2px var(--check-white-retry);
+}
+
+[data-calm-mode='true'] .disco-vital-danger-vignette {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+[data-calm-mode='true'] .disco-vital-danger-vignette--health {
+  box-shadow:
+    inset 0 0 0 4px rgba(200, 75, 49, 0.92),
+    inset 0 0 44px rgba(200, 75, 49, 0.34);
+}
+
+[data-calm-mode='true'] .disco-vital-danger-vignette--morale {
+  box-shadow:
+    inset 0 0 0 4px rgba(74, 110, 169, 0.92),
+    inset 0 0 44px rgba(74, 110, 169, 0.34);
+}
+
+[data-calm-mode='true'] .objective-capsule--corrupted-glow .objective-text,
+[data-calm-mode='true'] .protagonist-hud--shatter-3,
+[data-calm-mode='true'] .objective-capsule--shattered,
+[data-calm-mode='true'] .die-cube--rolling,
+[data-calm-mode='true'] .die-cube--half-upper,
+[data-calm-mode='true'] .die-cube--half-lower,
+[data-calm-mode='true'] .die-shatter-crack-svg,
+[data-calm-mode='true'] .dice-shatter-shards {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-camera: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scene-stage-camera-layer {
+    transition: none !important;
+  }
+
+  .hotspot-polygon--tab-unvisited {
+    animation: none !important;
+    stroke-opacity: 0.95;
+  }
+
+  .choice-btn--white-retry {
+    animation: none !important;
+    box-shadow: 0 0 0 2px var(--check-white-retry);
+  }
+
+  .disco-vital-danger-vignette {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .disco-vital-danger-vignette--health {
+    box-shadow:
+      inset 0 0 0 4px rgba(200, 75, 49, 0.92),
+      inset 0 0 44px rgba(200, 75, 49, 0.34);
+  }
+
+  .disco-vital-danger-vignette--morale {
+    box-shadow:
+      inset 0 0 0 4px rgba(74, 110, 169, 0.92),
+      inset 0 0 44px rgba(74, 110, 169, 0.34);
+  }
 }

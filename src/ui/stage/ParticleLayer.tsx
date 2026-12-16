@@ -98,6 +98,13 @@ function getParticleCount(preset: ParticlePreset): number {
   }
 }
 
+export function shouldAnimateParticles(
+  preset: ParticlePreset,
+  calmMode: boolean,
+): boolean {
+  return !calmMode && getParticleCount(preset) > 0;
+}
+
 export function ParticleLayer({ preset, calmMode }: ParticleLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -108,10 +115,10 @@ export function ParticleLayer({ preset, calmMode }: ParticleLayerProps) {
     if (!ctx) return;
 
     ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
-    const count = getParticleCount(preset);
-    if (count === 0 || calmMode) {
+    if (!shouldAnimateParticles(preset, calmMode)) {
       return;
     }
+    const count = getParticleCount(preset);
 
     const particles: Particle[] = Array.from({ length: count }, () =>
       spawnParticle(preset, true),
@@ -192,6 +199,8 @@ export function ParticleLayer({ preset, calmMode }: ParticleLayerProps) {
       width={LOGICAL_W}
       height={LOGICAL_H}
       className="scene-particle-canvas"
+      data-calm-mode={calmMode ? 'true' : 'false'}
+      data-preset={preset}
       aria-hidden="true"
     />
   );

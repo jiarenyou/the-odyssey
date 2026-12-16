@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import {
   ATTRIBUTE_IDS,
@@ -11,6 +11,14 @@ import {
 } from '../../config/constants';
 import type { AttributeId, SaveSlotMeta } from '../../kernel/types';
 import { useGameStore } from '../../state/store';
+import {
+  getTitlePrefetchUrls,
+  scheduleIdlePreload,
+} from '../data/assetPreloader';
+import {
+  getNextCircularIndex,
+  isEditableKeyboardTarget,
+} from '../data/keyboardA11y';
 import { resolveAssetUrl, uiContentCatalog } from '../data/uiContentCatalog';
 
 const TOTAL_ATTRIBUTE_BUDGET = 12;
@@ -84,11 +92,17 @@ export function TitleScreen() {
   const [selectedStartSceneId, setSelectedStartSceneId] = useState<string>(
     M1_SCENE_IDS.TROJAN_HORSE,
   );
+  const chapterBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const bgCandidates = [
     resolveAssetUrl(SCENE_IMAGE_PATHS.scene_02_cliff_deck),
     resolveAssetUrl(SCENE_IMAGE_PATHS.scene_00_trojan_horse),
   ];
+
+  // 空闲时仅预取当前所选起始章节的首张场景图与主角肖像，严控首屏流量 < 4MB
+  useEffect(() => {
+    return scheduleIdlePreload(getTitlePrefetchUrls(selectedStartSceneId));
+  }, [selectedStartSceneId]);
 
   const existingSaves = useMemo<SaveSlotMeta[]>(() => {
     return listSaves()
@@ -123,11 +137,36 @@ export function TitleScreen() {
     });
   };
 
-  const handleStart = () => {
+  const handleStart = useCallback(() => {
     audioEngine.unlock();
     audioEngine.playSfx('dice_success', 0.85);
     startNewGame(selectedArchetype.id, customAttrs, selectedStartSceneId);
-  };
+  }, [startNewGame, selectedArchetype.id, customAttrs, selectedStartSceneId]);
+
+  // 标题屏快捷 Enter：当焦点不在其他特定按钮或输入框上时，一键以所选预设与章节启航
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) {
+        return;
+      }
+      if (isEditableKeyboardTarget(e.target)) {
+        return;
+      }
+      if (
+        e.target instanceof HTMLButtonElement ||
+        e.target instanceof HTMLAnchorElement
+      ) {
+        return;
+      }
+      if (remainingPoints > 0) {
+        return;
+      }
+      e.preventDefault();
+      handleStart();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleStart, remainingPoints]);
 
   const selectedChapterOption =
     START_CHAPTER_OPTIONS.find((opt) => opt.sceneId === selectedStartSceneId) ??
@@ -139,6 +178,7 @@ export function TitleScreen() {
         <img
           src={bgCandidates[bgIndex]}
           alt=""
+          decoding="async"
           className="title-bg-image"
           onError={() => setBgIndex((i) => i + 1)}
         />
@@ -251,7 +291,9 @@ export function TitleScreen() {
               color: 'var(--ink-muted)',
             }}
           >
-            <span>操作提示：按住 Tab 扫描油画热点 · 1~9 选择分支 · Space 继续</span>
+            <span>
+              操作提示：Tab 扫描热点 · ←/→ 切热点 · ↑/↓ 或 1~9 选分支 · Space/Enter 确认
+            </span>
             <span style={{ fontFamily: 'var(--font-display)' }}>v4.0 · FULL 5 CHAPTERS</span>
           </div>
         </section>
@@ -291,6 +333,7 @@ export function TitleScreen() {
                 <button
                   key={arch.id}
                   type="button"
+                  aria-pressed={isSelected}
                   className={`archetype-card${isSelected ? ' archetype-card--selected' : ''}`}
                   onClick={() => handleSelectArchetype(arch.id)}
                 >
@@ -305,6 +348,7 @@ export function TitleScreen() {
                         <img
                           src={sigUrl}
                           alt={sigSkill?.name ?? arch.name}
+                          decoding="async"
                           onError={() =>
                             setFailedPortraits((prev) => ({
                               ...prev,
@@ -491,12 +535,36 @@ export function TitleScreen() {
                 {selectedChapterOption.shortNote}
               </span>
             </div>
-            <div className="title-chapter-segments">
-              {START_CHAPTER_OPTIONS.map((opt) => {
+            <div
+              className="title-chapter-segments"
+              onKeyDown={(e) => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const currentIdx = START_CHAPTER_OPTIONS.findIndex(
+                  (o) => o.sceneId === selectedStartSceneId,
+                );
+                const nextIdx = getNextCircularIndex(
+                  currentIdx,
+                  START_CHAPTER_OPTIONS.length,
+                  e.key === 'ArrowRight' ? 1 : -1,
+                );
+                const nextOpt = START_CHAPTER_OPTIONS[nextIdx];
+                if (nextOpt) {
+                  audioEngine.unlock();
+                  audioEngine.playSfx('ui_click', 0.72);
+                  setSelectedStartSceneId(nextOpt.sceneId);
+                  chapterBtnRefs.current[nextIdx]?.focus();
+                }
+              }}
+            >
+              {START_CHAPTER_OPTIONS.map((opt, idx) => {
                 const isActive = opt.sceneId === selectedStartSceneId;
                 return (
                   <button
                     key={opt.sceneId}
+                    ref={(el) => {
+                      chapterBtnRefs.current[idx] = el;
+                    }}
                     type="button"
                     role="radio"
                     aria-checked={isActive}
@@ -516,16 +584,7 @@ export function TitleScreen() {
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginTop: 'auto',
-              paddingTop: 10,
-              borderTop: '1px solid var(--border-ink)',
-            }}
-          >
+          <div className="title-presets-footer">
             <button
               type="button"
               className="odyssey-btn odyssey-btn--ghost"
@@ -540,7 +599,7 @@ export function TitleScreen() {
               disabled={remainingPoints > 0}
               onClick={handleStart}
             >
-              {remainingPoints > 0 ? `请分配剩余 ${remainingPoints} 点` : '踏上归途 ▸'}
+              {remainingPoints > 0 ? `请分配剩余 ${remainingPoints} 点` : '踏上归途 ▸ (Enter)'}
             </button>
           </div>
         </section>

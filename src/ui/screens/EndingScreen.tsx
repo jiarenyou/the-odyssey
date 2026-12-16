@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import {
   ENDING_IDS,
@@ -10,6 +10,10 @@ import {
   type EndingId,
 } from '../../config/constants';
 import type { MetaState, RunState } from '../../kernel/types';
+import {
+  isEditableKeyboardTarget,
+  useDialogFocusTrap,
+} from '../data/keyboardA11y';
 import {
   computeAllEffectiveSkills,
   uiContentCatalog,
@@ -253,6 +257,36 @@ export function EndingScreen({
     useState<HomecomerFadePhase>('fading');
   const [memoryDrawerOpen, setMemoryDrawerOpen] = useState(false);
   const [cardCollapsed, setCardCollapsed] = useState(false);
+  const memoryDrawerRef = useRef<HTMLElement | null>(null);
+  useDialogFocusTrap(memoryDrawerRef, memoryDrawerOpen);
+
+  // 终局屏键盘无障碍：Esc 关闭记忆抽屉；《归人》印记浮现后 Enter 可展开回忆或使用 Tab 聚焦操作按钮
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isEditableKeyboardTarget(e.target)) return;
+      if (e.key === 'Escape' && memoryDrawerOpen) {
+        e.preventDefault();
+        e.stopPropagation();
+        setMemoryDrawerOpen(false);
+        return;
+      }
+      if (
+        e.key === 'Enter' &&
+        !e.repeat &&
+        isHomecomer &&
+        homecomerPhase === 'whisper' &&
+        !memoryDrawerOpen &&
+        !(e.target instanceof HTMLButtonElement)
+      ) {
+        e.preventDefault();
+        audioEngine.playSfx('page_turn', 0.75);
+        setMemoryDrawerOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown, { capture: true });
+    return () =>
+      window.removeEventListener('keydown', onKeyDown, { capture: true });
+  }, [isHomecomer, homecomerPhase, memoryDrawerOpen]);
 
   // 《归人》2.5s 全 UI 卸载 -> 2.5s 纯油画静谧呼吸 -> 极克制羊皮纸印记浮现（100% 兼容 StrictMode）
   useEffect(() => {
@@ -357,6 +391,8 @@ export function EndingScreen({
             onClick={() => setMemoryDrawerOpen(false)}
           >
             <aside
+              ref={memoryDrawerRef}
+              tabIndex={-1}
               className="homecomer-memory-drawer"
               onClick={(e) => e.stopPropagation()}
             >

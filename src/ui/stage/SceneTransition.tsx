@@ -53,6 +53,8 @@ export function SceneTransition({
         e.key === 'Escape' ||
         e.key === 'Tab'
       ) {
+        e.preventDefault();
+        e.stopPropagation();
         setDismissedKey(bannerKey);
       }
     };

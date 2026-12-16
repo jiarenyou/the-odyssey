@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import type { GameSettings, SaveSlotId, SaveSlotMeta } from '../../kernel/types';
+import { useDialogFocusTrap } from '../data/keyboardA11y';
 
 interface PauseSaveModalProps {
   settings: GameSettings;
@@ -47,6 +48,8 @@ export function PauseSaveModal({
   const [activeTab, setActiveTab] = useState<'saves' | 'settings'>('saves');
   const [refreshTick, setRefreshTick] = useState(0);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocusTrap(panelRef, true);
 
   // refreshTick ensures listSaves re-reads localStorage after save/delete
   const saves = refreshTick >= 0 ? listSaves() : [];
@@ -84,6 +87,8 @@ export function PauseSaveModal({
       onClick={onClose}
     >
       <div
+        ref={panelRef}
+        tabIndex={-1}
         className="drawer-panel drawer-panel--narrow"
         onClick={(e) => e.stopPropagation()}
       >
@@ -108,6 +113,7 @@ export function PauseSaveModal({
         >
           <button
             type="button"
+            aria-pressed={activeTab === 'saves'}
             className={`odyssey-btn${activeTab === 'saves' ? ' odyssey-btn--primary' : ' odyssey-btn--ghost'}`}
             onClick={() => setActiveTab('saves')}
           >
@@ -115,6 +121,7 @@ export function PauseSaveModal({
           </button>
           <button
             type="button"
+            aria-pressed={activeTab === 'settings'}
             className={`odyssey-btn${activeTab === 'settings' ? ' odyssey-btn--primary' : ' odyssey-btn--ghost'}`}
             onClick={() => setActiveTab('settings')}
           >
@@ -354,6 +361,7 @@ export function PauseSaveModal({
                 </div>
                 <button
                   type="button"
+                  aria-pressed={settings.calmMode}
                   className={`odyssey-btn${
                     settings.calmMode ? ' odyssey-btn--primary' : ' odyssey-btn--ghost'
                   }`}

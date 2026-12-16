@@ -84,7 +84,10 @@ class TraumaShakeController {
   }
 
   addIntensity(intensity: ShakeIntensity): void {
-    if (this.calmMode) return;
+    if (this.calmMode) {
+      this.reset();
+      return;
+    }
     const amount = TRAUMA_AMOUNTS[intensity] ?? 0.35;
     this.trauma = Math.min(1, this.trauma + amount);
     this.startLoop();
@@ -103,7 +106,11 @@ class TraumaShakeController {
   subscribe(listener: ShakeListener): () => void {
     this.ensureBusSubscribed();
     this.listeners.add(listener);
-    listener({ x: 0, y: 0, rotationDeg: 0, trauma: this.trauma });
+    listener(
+      this.calmMode
+        ? { x: 0, y: 0, rotationDeg: 0, trauma: 0 }
+        : { x: 0, y: 0, rotationDeg: 0, trauma: this.trauma },
+    );
     return () => {
       this.listeners.delete(listener);
     };
@@ -116,6 +123,10 @@ class TraumaShakeController {
   }
 
   private startLoop(): void {
+    if (this.calmMode) {
+      this.reset();
+      return;
+    }
     if (this.rafId !== null || typeof requestAnimationFrame !== 'function') {
       return;
     }

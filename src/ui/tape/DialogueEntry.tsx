@@ -142,6 +142,8 @@ export function DialogueEntry({
             <img
               src={portraitUrl}
               alt={`${skillDef?.name ?? entry.speakerName} 人格肖像`}
+              decoding="async"
+              loading={isLatest ? 'eager' : 'lazy'}
               onError={() => setImgFailed(true)}
             />
           ) : (
@@ -197,6 +199,8 @@ export function DialogueEntry({
           <img
             src={portraitUrl}
             alt={`${entry.speakerName} 肖像`}
+            decoding="async"
+            loading={isLatest ? 'eager' : 'lazy'}
             onError={() => setImgFailed(true)}
           />
         ) : (

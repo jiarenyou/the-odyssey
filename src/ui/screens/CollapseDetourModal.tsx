@@ -1,5 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { audioEngine } from '../../audio/AudioEngine';
 import { useGameStore } from '../../state/store';
+import {
+  isEditableKeyboardTarget,
+  useDialogFocusTrap,
+} from '../data/keyboardA11y';
 
 interface DetourCopy {
   eyebrow: string;
@@ -63,6 +68,24 @@ export function CollapseDetourModal() {
   const run = useGameStore((s) => s.run);
   const rollbackFromDetour = useGameStore((s) => s.rollbackFromDetour);
   const returnToTitle = useGameStore((s) => s.returnToTitle);
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  useDialogFocusTrap(cardRef, true);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || isEditableKeyboardTarget(e.target)) {
+        return;
+      }
+      if (e.target instanceof HTMLButtonElement) {
+        return;
+      }
+      e.preventDefault();
+      audioEngine.playSfx('page_turn', 0.9);
+      rollbackFromDetour();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [rollbackFromDetour]);
 
   const detourId = run.presentation.activeDetourId ?? (
     run.health <= 0 ? 'vital_health_collapse' : 'vital_morale_collapse'
@@ -77,7 +100,12 @@ export function CollapseDetourModal() {
 
   return (
     <div className="summary-screen" role="dialog" aria-modal="true" aria-label={copy.title}>
-      <div className="summary-card" style={{ maxWidth: 620 }}>
+      <div
+        ref={cardRef}
+        tabIndex={-1}
+        className="summary-card"
+        style={{ maxWidth: 620 }}
+      >
         <div
           style={{
             fontFamily: 'var(--font-display)',
@@ -144,7 +172,7 @@ export function CollapseDetourModal() {
               rollbackFromDetour();
             }}
           >
-            回溯至本幕最近检查点 ↺
+            回溯至本幕最近检查点 ↺ (Enter)
           </button>
         </div>
       </div>

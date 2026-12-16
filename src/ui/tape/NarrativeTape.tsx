@@ -16,6 +16,7 @@ interface NarrativeTapeProps {
   canContinue: boolean;
   isRollingDice: boolean;
   activeHotspotLabel: string | null;
+  keyboardChoiceIndex?: number;
   settings: GameSettings;
   onContinue: () => void;
   onSelectChoice: (choiceIndex: number) => void;
@@ -28,6 +29,7 @@ export function NarrativeTape({
   canContinue,
   isRollingDice,
   activeHotspotLabel,
+  keyboardChoiceIndex = -1,
   settings,
   onContinue,
   onSelectChoice,
@@ -58,10 +60,10 @@ export function NarrativeTape({
         </div>
         <span className="tape-header-hint">
           {canContinue
-            ? 'Space 继续'
+            ? 'Space / Enter 继续'
             : currentChoices.length > 0
-              ? '1~9 选择'
-              : 'Tab 扫描现场'}
+              ? '↑↓ / 1~9 选择'
+              : 'Tab / ←→ 扫描热点'}
         </span>
       </header>
 
@@ -106,6 +108,7 @@ export function NarrativeTape({
           <ChoiceList
             choices={currentChoices}
             disabled={isRollingDice}
+            keyboardSelectedIndex={keyboardChoiceIndex}
             onSelectChoice={onSelectChoice}
           />
         ) : (
@@ -119,8 +122,8 @@ export function NarrativeTape({
               padding: '4px 2px',
             }}
           >
-            <span>点击左侧油画中的人物或器物展开调查</span>
-            <span className="action-bar-kbd">TAB</span>
+            <span>按 Tab 扫描并用 ←/→ + Enter 或点击油画热点展开调查</span>
+            <span className="action-bar-kbd">TAB / ←→</span>
           </div>
         )}
       </footer>
