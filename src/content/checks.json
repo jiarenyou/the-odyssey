@@ -1,0 +1,1141 @@
+[
+  {
+    "id": "chk_horse_inland_listen",
+    "kind": "white",
+    "skill": "inland",
+    "tier": "easy",
+    "dc": 8,
+    "title": "贴近木缝，倾听特洛伊火光深处的声音",
+    "modifiers": [
+      {
+        "id": "mod_horse_inland_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_horse_inland_castor",
+        "label": "察觉卡斯托攥盾时的颤抖",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_castor_fear"
+      },
+      {
+        "id": "mod_horse_inland_philon",
+        "label": "听菲隆说起归乡潮汐",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_philon_tide"
+      }
+    ],
+    "xpOnSuccess": 15,
+    "xpOnFail": 5
+  },
+  {
+    "id": "chk_horse_kick_hatch",
+    "kind": "red",
+    "skill": "authority",
+    "tier": "trivial",
+    "dc": 6,
+    "title": "踹开木马舱门，让特洛伊记住你的名字",
+    "modifiers": [
+      {
+        "id": "mod_horse_hatch_scout",
+        "label": "透过木缝看清城内火势",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_fire_watch"
+      },
+      {
+        "id": "mod_horse_hatch_tide",
+        "label": "与菲隆核对好海滩潮汐",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_horse_philon_tide"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 15
+  },
+  {
+    "id": "chk_cave_calm_crew",
+    "kind": "white",
+    "skill": "empathy",
+    "tier": "medium",
+    "dc": 10,
+    "title": "稳住蜷在岩壁下的船员",
+    "modifiers": [
+      {
+        "id": "mod_cave_calm_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_cave_calm_boulder",
+        "label": "摸清封洞巨石的出路思路",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_boulder"
+      },
+      {
+        "id": "mod_cave_calm_wine",
+        "label": "手握伊斯马罗斯烈酒囊",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_wineskin"
+      },
+      {
+        "id": "mod_cave_calm_sheep",
+        "label": "察觉绵羊群可作掩护",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_sheep"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 5
+  },
+  {
+    "id": "chk_cave_outis",
+    "kind": "white",
+    "skill": "rhetoric",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "微笑举杯：“我的名字叫无名（Outis）。”",
+    "modifiers": [
+      {
+        "id": "mod_outis_boulder",
+        "label": "调查过封洞巨石（绝不能硬杀巨人）",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_cave_boulder"
+      },
+      {
+        "id": "mod_outis_shield",
+        "label": "调查过被踩扁的青铜盾（看清蛮力死路）",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_cave_flat_shield"
+      },
+      {
+        "id": "mod_outis_sheep",
+        "label": "调查过粗毛绵羊群（留好脱身暗道）",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_sheep"
+      },
+      {
+        "id": "mod_outis_wine",
+        "label": "随身携带伊斯马罗斯烈酒囊",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_wineskin"
+      },
+      {
+        "id": "mod_outis_crew",
+        "label": "已稳住岩壁下的船员",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_crew_steady"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_deck_steady_castor",
+    "kind": "white",
+    "skill": "authority",
+    "tier": "medium",
+    "dc": 10,
+    "title": "喝住双目通红的卡斯托",
+    "modifiers": [
+      {
+        "id": "mod_castor_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_castor_splash",
+        "label": "测算过船尾巨石落点",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_splash"
+      },
+      {
+        "id": "mod_castor_philon",
+        "label": "见过菲隆磨出血泡的双手",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_philon_oar"
+      },
+      {
+        "id": "mod_castor_elpenor",
+        "label": "读懂埃尔佩诺尔发抖的眼泪",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_elpenor_fear"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 5
+  },
+  {
+    "id": "chk_deck_silent_row",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "empathy",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "咬紧牙关，低头沉默划桨",
+    "modifiers": [
+      {
+        "id": "mod_silent_philon_oar",
+        "label": "调查过菲隆磨出血泡的船桨",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_deck_philon_oar"
+      },
+      {
+        "id": "mod_silent_elpenor",
+        "label": "安抚过发抖的埃尔佩诺尔",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_elpenor_fear"
+      },
+      {
+        "id": "mod_silent_castor",
+        "label": "已稳住卡斯托的军心",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_castor_steady"
+      },
+      {
+        "id": "mod_silent_crew_cave",
+        "label": "洞穴里结下的同舟默契",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_crew_steady"
+      },
+      {
+        "id": "mod_silent_shield_penalty",
+        "label": "装备：踩扁的青铜盾（战神傲气反噬）",
+        "delta": -1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_silent_outis_thought",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_deck_sea_chantey",
+    "kind": "red",
+    "skill": "rhetoric",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "喊起船工号子，用全船怒吼淹没咒骂",
+    "modifiers": [
+      {
+        "id": "mod_chantey_splash",
+        "label": "摸清船尾浪柱节奏与海风方向",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_deck_splash"
+      },
+      {
+        "id": "mod_chantey_castor",
+        "label": "压住卡斯托，让全船听你起拍",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_deck_castor_steady"
+      },
+      {
+        "id": "mod_chantey_crew",
+        "label": "洞穴里攒下的船员默契",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_cave_crew_steady"
+      },
+      {
+        "id": "mod_chantey_wine",
+        "label": "随身携带伊斯马罗斯烈酒囊",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_wineskin"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_circe_cup_see_through",
+    "kind": "white",
+    "skill": "logic",
+    "secondarySkill": "rhetoric",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "盯住金杯里反常的蜜泡与她指尖药粉，当场戳穿魔药",
+    "modifiers": [
+      {
+        "id": "mod_circe_cup_ring",
+        "label": "调查过肥猪脚踝上的特洛伊青铜脚环",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_pig_bronze_ring"
+      },
+      {
+        "id": "mod_circe_cup_moly",
+        "label": "拔取并嗅辨过黑根白花草的解毒苦香",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_moly_antidote"
+      },
+      {
+        "id": "mod_circe_cup_crew",
+        "label": "听取过菲隆与卡斯托对失踪先遣队的复盘",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_courtyard_crew_warn"
+      },
+      {
+        "id": "mod_circe_cup_herb_inv",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_circe_cup_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_circe_oath_blade",
+    "kind": "red",
+    "skill": "authority",
+    "secondarySkill": "halflife",
+    "tier": "medium",
+    "dc": 10,
+    "title": "寒光抵喉，逼喀耳刻以诸神之名起誓归还船员人形",
+    "modifiers": [
+      {
+        "id": "mod_circe_oath_pigs",
+        "label": "亲眼认出猪圈里的特洛伊老兵",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pig_bronze_ring"
+      },
+      {
+        "id": "mod_circe_oath_moly",
+        "label": "口含黑根白花草压住了魔药甜毒",
+        "delta": 2,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_circe_oath_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_circe_oath_curse",
+        "label": "已内在化：《破城者的诅咒》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_city_breaker_curse"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 15
+  },
+  {
+    "id": "chk_banquet_suitors_intel",
+    "kind": "white",
+    "skill": "rhetoric",
+    "secondarySkill": "logic",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "借敬酒话锋套出喀耳刻隐瞒的伊塔卡宫殿近况",
+    "modifiers": [
+      {
+        "id": "mod_suitors_hearth",
+        "label": "识破火盆甜烟里掺着的紫杉迷粉",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_hearth_smoke"
+      },
+      {
+        "id": "mod_suitors_circe",
+        "label": "察觉女神绵长岁月里的孤寂",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_circe_loneliness"
+      },
+      {
+        "id": "mod_suitors_moly",
+        "label": "随身佩戴：黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_suitors_cup_pen",
+        "label": "持握：喀耳刻的蜜酒金杯（酒气松懈）",
+        "delta": -1,
+        "source": "item",
+        "requiresEquippedItem": "item_golden_cup"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_banquet_weigh_anchor",
+    "kind": "white",
+    "skill": "authority",
+    "secondarySkill": "empathy",
+    "tier": "medium",
+    "dc": 10,
+    "title": "压住恋栈温床的船员，立下起锚拔寨的军令",
+    "modifiers": [
+      {
+        "id": "mod_anchor_barnacles",
+        "label": "指给众人看铁锚上疯长的藤壶与锈斑",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_barnacles"
+      },
+      {
+        "id": "mod_anchor_elpenor",
+        "label": "见过露台屋檐上醉醺醺的埃尔佩诺尔",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_banquet_elpenor_roof"
+      },
+      {
+        "id": "mod_anchor_oar",
+        "label": "持握：血泡旧船桨",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_blistered_oar"
+      },
+      {
+        "id": "mod_anchor_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_anchor_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_banquet_break_spell",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "inland",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "咬破舌尖，在蜜酒温水淹过脖颈前硬生生砍断缆绳",
+    "modifiers": [
+      {
+        "id": "mod_break_barnacles",
+        "label": "铁锚藤壶刺醒了被温水泡麻的神经",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_barnacles"
+      },
+      {
+        "id": "mod_break_hearth",
+        "label": "认清火盆甜香不过是温柔的慢性毒药",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_banquet_hearth_smoke"
+      },
+      {
+        "id": "mod_break_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 2,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_break_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_break_cup_pen",
+        "label": "持握：喀耳刻的蜜酒金杯（余温牵绊）",
+        "delta": -1,
+        "source": "item",
+        "requiresEquippedItem": "item_golden_cup"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_pit_achilles_reply",
+    "kind": "red",
+    "skill": "authority",
+    "secondarySkill": "inland",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "迎着阿喀琉斯冰冷的嘲讽，直面自己胸口的英雄执念",
+    "modifiers": [
+      {
+        "id": "mod_achilles_trench",
+        "label": "在祭血坑前守住了生者与死者的界线",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_blood_trench"
+      },
+      {
+        "id": "mod_achilles_offering",
+        "label": "按古老仪轨献上了黑羊与大麦",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_black_sheep"
+      },
+      {
+        "id": "mod_achilles_curse",
+        "label": "已内在化：《破城者的诅咒》",
+        "delta": 2,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_city_breaker_curse"
+      },
+      {
+        "id": "mod_achilles_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      },
+      {
+        "id": "mod_achilles_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_pit_shade_steady",
+    "kind": "white",
+    "skill": "empathy",
+    "secondarySkill": "endurance",
+    "tier": "medium",
+    "dc": 10,
+    "title": "顶住冥河透骨寒意，接下故人亡魂血淋淋的嘱托",
+    "modifiers": [
+      {
+        "id": "mod_shade_trench",
+        "label": "稳住剑锋，未让死雾淹过脚踝",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_blood_trench"
+      },
+      {
+        "id": "mod_shade_offering",
+        "label": "带着黑羊祭碗旁的苦草祭香",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_black_sheep"
+      },
+      {
+        "id": "mod_shade_moly",
+        "label": "随身携带黑根白花草（苦味护心）",
+        "delta": 2,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_shade_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_mist_mother_listen",
+    "kind": "white",
+    "skill": "empathy",
+    "secondarySkill": "inland",
+    "tier": "medium",
+    "dc": 10,
+    "title": "按住急于伸出的双臂，静下呼吸听清她在冷雾里的轻声絮语",
+    "modifiers": [
+      {
+        "id": "mod_mother_reeds",
+        "label": "从结霜芦苇与浮冰读懂死雾留不住体温",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_mist_frost_reeds"
+      },
+      {
+        "id": "mod_mother_sweater",
+        "label": "认出她怀中那件织了一半的暗红旧毛衣",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_mist_sweater_stitch"
+      },
+      {
+        "id": "mod_mother_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_mother_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_mother_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_mist_mother_grasp",
+    "kind": "red",
+    "skill": "halflife",
+    "secondarySkill": "endurance",
+    "tier": "formidable",
+    "dc": 14,
+    "title": "不顾一切最后一次扑上去，死命抓向她的衣角！",
+    "modifiers": [
+      {
+        "id": "mod_grasp_reeds",
+        "label": "哪怕见过冥河浮冰，十指仍不肯信命",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_mist_frost_reeds"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_mist_tiresias_oracle",
+    "kind": "white",
+    "skill": "inland",
+    "secondarySkill": "logic",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "凝视盲眼先知背后的暗涌，记住归途与内陆船桨的神谕",
+    "modifiers": [
+      {
+        "id": "mod_oracle_trench",
+        "label": "见过血坑前亡魂聚散的古老规矩",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_pit_blood_trench"
+      },
+      {
+        "id": "mod_oracle_reeds",
+        "label": "感受过冥河冷流渗过靴底的节律",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_mist_frost_reeds"
+      },
+      {
+        "id": "mod_oracle_suitors",
+        "label": "已从喀耳刻口中探得伊塔卡求婚者暗流",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_suitors_intel"
+      },
+      {
+        "id": "mod_oracle_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_oracle_sweater",
+        "label": "已内在化：《半截旧毛衣》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_half_sweater"
+      },
+      {
+        "id": "mod_oracle_ash",
+        "label": "已内在化：《抓不住的灰》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_ungraspable_ash"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_siren_mirror_read",
+    "kind": "white",
+    "skill": "inland",
+    "secondarySkill": "logic",
+    "tier": "medium",
+    "dc": 10,
+    "title": "凝视黑曜石镜面静水，从扭曲倒影里辨出塞壬歌声的暗潮漏洞",
+    "modifiers": [
+      {
+        "id": "mod_siren_mirror_rowers",
+        "label": "看清耳塞蜂蜡的船员全然不受海面异象扰动",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_siren_rowers_wax"
+      },
+      {
+        "id": "mod_siren_mirror_rope",
+        "label": "随身携带浸蜡桅杆粗麻绳",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_mast_rope"
+      },
+      {
+        "id": "mod_siren_mirror_staff",
+        "label": "持握：先知的黄金路引木杖",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_golden_staff"
+      },
+      {
+        "id": "mod_siren_mirror_moly",
+        "label": "随身携带黑根白花草",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_moly_herb"
+      },
+      {
+        "id": "mod_siren_mirror_oath",
+        "label": "已内在化：《蜂蜡与麻绳的誓言》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_wax_oath"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_siren_endure_song",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "inland",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "死咬麻绳勒出的血味，扛住塞壬直刺记忆缝隙的合声",
+    "modifiers": [
+      {
+        "id": "mod_siren_endure_oath",
+        "label": "已在主桅立誓封口并系死麻绳",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_siren_mast_oath"
+      },
+      {
+        "id": "mod_siren_endure_mirror",
+        "label": "从黑镜水面识破塞壬借回声伪装旧梦的伎俩",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_siren_mirror_flaw"
+      },
+      {
+        "id": "mod_siren_endure_rowers",
+        "label": "记牢菲隆与卡斯托耳塞蜂蜡后铁打的誓约",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_siren_rowers_wax"
+      },
+      {
+        "id": "mod_siren_endure_rope",
+        "label": "佩戴：浸蜡桅杆粗麻绳",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_mast_rope"
+      },
+      {
+        "id": "mod_siren_endure_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_strait_steady_castor",
+    "kind": "white",
+    "skill": "authority",
+    "secondarySkill": "empathy",
+    "tier": "medium",
+    "dc": 10,
+    "title": "喝住右舷按剑发红眼的卡斯托，让他在迷雾扑下前稳住盾阵",
+    "modifiers": [
+      {
+        "id": "mod_strait_castor_cliffs",
+        "label": "已摸清右舷峭壁浓雾中六道巨影的伏击高度",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_strait_cliffs"
+      },
+      {
+        "id": "mod_strait_castor_philon",
+        "label": "与死压舵柄的菲隆核对好船速与转向极限",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_strait_philon_helm"
+      },
+      {
+        "id": "mod_strait_castor_shield",
+        "label": "持握：踩扁的青铜盾",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_flat_shield"
+      },
+      {
+        "id": "mod_strait_castor_oar",
+        "label": "持握：血泡旧船桨",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_blistered_oar"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_strait_impossible_chart",
+    "kind": "white",
+    "skill": "logic",
+    "secondarySkill": "rhetoric",
+    "tier": "legendary",
+    "dc": 20,
+    "title": "调动全部海图经验，算出零伤亡穿过海峡的完美航线",
+    "shatterOnRoll": true,
+    "modifiers": [
+      {
+        "id": "mod_impossible_whirlpool",
+        "label": "测算过卡律布狄斯吞吐黑水的呼吸间隔",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_strait_whirlpool"
+      },
+      {
+        "id": "mod_impossible_cliffs",
+        "label": "标出右舷峭壁六道巨影的扑击死角",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_strait_cliffs"
+      },
+      {
+        "id": "mod_impossible_philon",
+        "label": "老舵手菲隆死压舵柄换来的半丈余量",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_strait_philon_helm"
+      },
+      {
+        "id": "mod_impossible_castor",
+        "label": "卡斯托在右舷稳住的青铜盾线",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_strait_castor_shield"
+      },
+      {
+        "id": "mod_impossible_staff",
+        "label": "随身携带先知的黄金路引木杖",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_golden_staff"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 25
+  },
+  {
+    "id": "chk_gate_shadow_spot",
+    "kind": "white",
+    "skill": "logic",
+    "secondarySkill": "inland",
+    "tier": "medium",
+    "dc": 10,
+    "title": "借石廊幽暗死角测算守卫视线与阶梯盲区",
+    "modifiers": [
+      {
+        "id": "mod_gate_shadow_suitors",
+        "label": "早已掌握伊塔卡求婚者盘踞宫门的暗讯",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_banquet_suitors_intel"
+      },
+      {
+        "id": "mod_gate_shadow_agamemnon",
+        "label": "铭记阿伽门农“暗入家门、先观敌情”的血训",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_pit_agamemnon_warn"
+      },
+      {
+        "id": "mod_gate_shadow_chart",
+        "label": "随身携带老舵手染血海图",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_philon_chart"
+      },
+      {
+        "id": "mod_gate_shadow_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      },
+      {
+        "id": "mod_gate_shadow_boundary",
+        "label": "已内在化：《凡人的边界》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_mortal_boundary"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_gate_bluff_guards",
+    "kind": "white",
+    "skill": "rhetoric",
+    "secondarySkill": "endurance",
+    "tier": "medium",
+    "dc": 10,
+    "title": "弓腰装聋作哑，用老乞丐的浑话搪塞醉醺醺的求婚者守卫",
+    "modifiers": [
+      {
+        "id": "mod_gate_bluff_blindspot",
+        "label": "已摸清宫门廊柱的视线死角与醉汉反应迟滞",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_gate_blind_spot"
+      },
+      {
+        "id": "mod_gate_bluff_outis",
+        "label": "已内在化：《无名之身 Outis》",
+        "delta": 2,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_outis"
+      },
+      {
+        "id": "mod_gate_bluff_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      },
+      {
+        "id": "mod_gate_bluff_sweater",
+        "label": "披挂：织了一半的旧毛衣",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_half_sweater"
+      }
+    ],
+    "xpOnSuccess": 20,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_hall_stool_endure",
+    "kind": "red",
+    "skill": "endurance",
+    "secondarySkill": "empathy",
+    "tier": "challenging",
+    "dc": 12,
+    "title": "咽下喉头铁锈，弯腰拾起沾灰的麦饼屑退回石柱阴影",
+    "modifiers": [
+      {
+        "id": "mod_stool_angle",
+        "label": "提前看过脚凳落点与石板地上的麦饼屑",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_hall_footstool_angle"
+      },
+      {
+        "id": "mod_stool_blindspot",
+        "label": "熟悉宫门与大厅石柱间的隐身死角",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_gate_blind_spot"
+      },
+      {
+        "id": "mod_stool_salt",
+        "label": "已内在化：《咽下的盐》",
+        "delta": 2,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_swallowed_salt"
+      },
+      {
+        "id": "mod_stool_dog",
+        "label": "已内在化：《粪堆旁摇动的尾巴》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_old_dog_tail"
+      },
+      {
+        "id": "mod_stool_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_stool_argos_alert",
+        "label": "宫门公开唤狗引来求婚者守卫紧盯怀疑",
+        "delta": -2,
+        "source": "story",
+        "requiresFlag": "greetedArgos"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 20
+  },
+  {
+    "id": "chk_hall_penelope_riddle",
+    "kind": "white",
+    "skill": "empathy",
+    "secondarySkill": "rhetoric",
+    "tier": "challenging",
+    "dc": 11,
+    "title": "隔着炉火暗语对答，让佩涅罗珀从乞丐声音里听出二十年前的旧痕",
+    "modifiers": [
+      {
+        "id": "mod_penelope_loom",
+        "label": "看懂高阶织机上夜拆昼织的细密旧线头",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_hall_penelope_loom"
+      },
+      {
+        "id": "mod_penelope_ring",
+        "label": "佩戴：磨损的橄榄木婚戒",
+        "delta": 2,
+        "source": "item",
+        "requiresEquippedItem": "item_olive_ring"
+      },
+      {
+        "id": "mod_penelope_sweater",
+        "label": "披挂：织了一半的旧毛衣",
+        "delta": 1,
+        "source": "item",
+        "requiresEquippedItem": "item_half_sweater"
+      },
+      {
+        "id": "mod_penelope_th_sweater",
+        "label": "已内在化：《半截旧毛衣》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_half_sweater"
+      },
+      {
+        "id": "mod_penelope_th_dog",
+        "label": "已内在化：《粪堆旁摇动的尾巴》",
+        "delta": 1,
+        "source": "thought",
+        "requiresThoughtInternalized": "th_old_dog_tail"
+      }
+    ],
+    "xpOnSuccess": 25,
+    "xpOnFail": 10
+  },
+  {
+    "id": "chk_hall_string_bow",
+    "kind": "red",
+    "skill": "authority",
+    "secondarySkill": "endurance",
+    "tier": "formidable",
+    "dc": 14,
+    "title": "把二十年归途上每一道伤痕与念想搭上弓弦，拉满古角弓！",
+    "bonusPerInternalizedThought": 2,
+    "modifiers": [
+      {
+        "id": "mod_bow_balance",
+        "label": "细细验过古角弓虫蛀与十二把铁斧孔的准线",
+        "delta": 2,
+        "source": "clue",
+        "requiresClue": "clue_hall_bow_balance"
+      },
+      {
+        "id": "mod_bow_penelope",
+        "label": "炉边暗语唤醒了沉睡二十年的归家誓约",
+        "delta": 1,
+        "source": "clue",
+        "requiresClue": "clue_hall_penelope_loom"
+      },
+      {
+        "id": "mod_bow_horn_bow",
+        "label": "持握：伊塔卡古角弓",
+        "delta": 2,
+        "source": "item",
+        "requiresEquippedItem": "item_horn_bow"
+      },
+      {
+        "id": "mod_bow_philon_chart",
+        "label": "随身携带老舵手染血海图",
+        "delta": 1,
+        "source": "item",
+        "requiresInventoryItem": "item_philon_chart"
+      }
+    ],
+    "xpOnSuccess": 35,
+    "xpOnFail": 25
+  }
+]

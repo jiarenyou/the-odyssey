@@ -1,0 +1,115 @@
+{
+  "id": "scene_02_cliff_deck",
+  "chapter": 1,
+  "chapterLabel": "第一章 · 离岸逃亡",
+  "title": "离岸逃亡甲板",
+  "subtitle": "黑海翻涌，瞎眼巨人在远方悬崖上举起礁石，辱骂顺着海风砸在你的耳膜上。",
+  "image": "images/scenes/scene_02_cliff_deck.webp",
+  "ambience": "amb_storm_sea",
+  "particlePreset": "sea_spray",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch1_deck_entry",
+  "hotspots": [
+    {
+      "id": "hs_deck_splash",
+      "kind": "inspect",
+      "label": "船尾十步外的浪柱",
+      "subtitle": "巨石砸入黑海掀起的白浪尚未落尽",
+      "polygon": "1465,45 1745,45 1840,260 1820,555 1255,565 1240,290 1365,135",
+      "labelAnchor": {
+        "x": 1500,
+        "y": 430
+      },
+      "focusCamera": {
+        "x": 0.81,
+        "y": 0.28,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch1_deck_hs_splash",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_deck_prow_cliff",
+      "kind": "travel",
+      "label": "船头火把与悬崖方向",
+      "subtitle": "火把在狂风中爆响，悬崖上的诅咒正等着你的回答",
+      "polygon": "275,55 405,60 645,105 635,345 480,535 235,555 245,220",
+      "labelAnchor": {
+        "x": 455,
+        "y": 345
+      },
+      "focusCamera": {
+        "x": 0.24,
+        "y": 0.28,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch1_deck_hs_prow_cliff",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_deck_silent_row",
+        "chk_deck_sea_chantey"
+      ]
+    },
+    {
+      "id": "hs_deck_philon_oar",
+      "kind": "talk",
+      "label": "菲隆磨出血泡的船桨",
+      "subtitle": "老舵手紧攥木柄，指节被海盐蛰得渗血",
+      "polygon": "585,495 755,500 895,695 865,935 555,1055 75,1055 65,925 400,670",
+      "labelAnchor": {
+        "x": 655,
+        "y": 465
+      },
+      "focusCamera": {
+        "x": 0.3,
+        "y": 0.72,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch1_deck_hs_philon_oar",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_deck_castor",
+      "kind": "talk",
+      "label": "卡斯托通红的双眼",
+      "subtitle": "独臂老兵死死按着剑柄，咬得牙床发白",
+      "polygon": "980,295 1105,300 1205,465 1215,935 905,945 915,645 895,470",
+      "labelAnchor": {
+        "x": 1055,
+        "y": 265
+      },
+      "focusCamera": {
+        "x": 0.55,
+        "y": 0.56,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch1_deck_hs_castor",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_deck_steady_castor"
+      ]
+    },
+    {
+      "id": "hs_deck_elpenor",
+      "kind": "talk",
+      "label": "发抖的埃尔佩诺尔",
+      "subtitle": "少年死抱缆绳，湿发贴在发青的额角",
+      "polygon": "1410,605 1555,610 1740,625 1755,895 1705,1055 1305,1055 1320,765",
+      "labelAnchor": {
+        "x": 1495,
+        "y": 585
+      },
+      "focusCamera": {
+        "x": 0.8,
+        "y": 0.76,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch1_deck_hs_elpenor",
+      "conditionVar": null
+    }
+  ]
+}
