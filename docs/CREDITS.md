@@ -1,7 +1,7 @@
 # Credits, Provenance & AI Disclosure Ledger — 《奥德赛：无名之舟》v4.0
 
-> **Last updated**: 2026-12-15  
-> **Scope**: M1 + M2 + M3 Complete 1.0 Production Visual Gallery (`47` raster impasto oil assets total: `20` M1 = `2.37 MB` / `2,488,984 bytes`; `13` M2 = `2.15 MB` / `2,257,426 bytes`; `14` M3 = `2.71 MB` / `2,843,468 bytes`; cumulative `7.24 MB` / `7,589,878 bytes`)  
+> **Last updated**: 2026-12-16  
+> **Scope**: Complete 1.0 Production Asset Ledger — `47` raster impasto oil assets (`20` M1 = `2.37 MB` / `2,488,984 bytes`; `13` M2 = `2.15 MB` / `2,257,426 bytes`; `14` M3 = `2.71 MB` / `2,843,468 bytes`; cumulative `7.24 MB` / `7,589,878 bytes`, 29 standalone AI masters + 18 homologous extractions/composites, 0 byte mismatches), `17` mastered production audio assets (`7` seamless ambience loops + `10` stereo SFX = `1.92 MB` / `2,015,301 bytes`), and `3` self-hosted SIL OFL 1.1 WOFF2 font subsets + `fonts.css` (`0.87 MB` / `908,264 bytes`)  
 > **Machine-readable manifest**: [`assets-src/asset-manifest.json`](../assets-src/asset-manifest.json)  
 > **Contact sheets**: [`assets-src/previews/m1-sheet.png`](../assets-src/previews/m1-sheet.png) · [`assets-src/previews/m2-sheet.png`](../assets-src/previews/m2-sheet.png) · [`assets-src/previews/m3-sheet.png`](../assets-src/previews/m3-sheet.png)
 
@@ -94,9 +94,58 @@ Per Steamworks Content Survey & itch.io transparency standards:
 
 ---
 
-## 5. Tooling & Pipeline Attribution
+## 5. Production Audio Soundscapes & SFX Ledger (17 / 17 Verified)
 
-- **AI Generation**: Antigravity `image-generator` for the 10 standalone M1 impasto masters, 10 standalone M2 impasto masters, and 9 standalone M3 impasto masters (5 scenes, 4 character portraits).
-- **Deterministic Post-Processing, Alpha Matting & Normalization**: Python 3 (`Pillow`, `NumPy`, `opencv-python-headless`) via isolated `uv` environments.
-- **Automated Asset QA & Contact Sheet**: Bundled `create-game-assets` scripts (`asset_report.py` and `build_preview_sheet.py`).
-- **Third-Party Commercial Packs / External Stock**: None used in M1, M2, or M3.
+- **Origin & Licensing Declaration**: **100% original procedural DSP masters — zero third-party commercial sample packs, zero external stock audio, and zero runtime AI audio generation.** Every ambience loop and SFX is deterministically synthesized from physical/acoustic DSP models (modal resonators, spectral pink/brown noise shaping, Karplus-Strong / additive Greek lyre harmonics, vocal-formant filters, and stereo convolution reverb) via [`scripts/generate-audio.py`](../scripts/generate-audio.py) (`NumPy` + `SciPy`) and encoded as 44.1 kHz stereo MP3 (`libmp3lame`, `128 kbps`, Xing header) for 100% native `decodeAudioData` compatibility across macOS Safari WebKit, Chromium, Firefox, and itch.io.
+- **Loudness & Headroom Verification (`scripts/verify-audio-loudness.py`, FFmpeg `ebur128=peak=true`)**:
+  - **120-Second Representative Gameplay Mix Session** (all 7 ambience loops crossfaded across Chapters 0–5 + dialogue page turns + 2d6 rolls & outcomes + 4.3 Strait shatter + vital-danger heartbeat with `ambienceDuck` + 5.3 Horn Bow twang + 5.4 *Homecomer* breeze, mixed through the exact runtime 4-bus `DEFAULT_SETTINGS` graph and `-1.5 dB` Master Limiter): **`-24.90 LUFS`** (target `-24.0 ± 2.0 LUFS`) · **`-4.60 dBTP`** (target `≤ -1.0 dBTP`) — **PASS**.
+  - **Total `public/audio/` footprint**: **`1.92 MB`** (`2,015,301 bytes`) / **`8.00 MB` budget** — **PASS**.
+
+| # | Category | Asset ID | File Path | Duration | Size | Integrated (`I`) | True Peak | Gate |
+| :-: | :-: | --- | --- | :-: | :-: | :-: | :-: | :-: |
+| 1 | Ambience | `amb_horse_creak` | `public/audio/ambience/amb_horse_creak.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.50 LUFS` | `-10.10 dBTP` | PASS |
+| 2 | Ambience | `amb_cave_fire` | `public/audio/ambience/amb_cave_fire.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.50 LUFS` | `-11.40 dBTP` | PASS |
+| 3 | Ambience | `amb_storm_sea` | `public/audio/ambience/amb_storm_sea.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.40 LUFS` | `-9.40 dBTP` | PASS |
+| 4 | Ambience | `amb_circe_hearth` | `public/audio/ambience/amb_circe_hearth.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.40 LUFS` | `-12.90 dBTP` | PASS |
+| 5 | Ambience | `amb_underworld_wind` | `public/audio/ambience/amb_underworld_wind.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.40 LUFS` | `-14.30 dBTP` | PASS |
+| 6 | Ambience | `amb_siren_sea` | `public/audio/ambience/amb_siren_sea.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.50 LUFS` | `-13.40 dBTP` | PASS |
+| 7 | Ambience | `amb_ithaca_dawn` | `public/audio/ambience/amb_ithaca_dawn.mp3` | `16.00s` (loop) | `251.1 KB` | `-24.40 LUFS` | `-12.90 dBTP` | PASS |
+| 8 | SFX | `dice_clatter` | `public/audio/sfx/dice_clatter.mp3` | `0.78s` | `13.1 KB` | `-21.60 LUFS` | `-2.70 dBTP` | PASS |
+| 9 | SFX | `dice_crit_success` | `public/audio/sfx/dice_crit_success.mp3` | `1.65s` | `27.0 KB` | `-20.50 LUFS` | `-9.90 dBTP` | PASS |
+| 10 | SFX | `dice_success` | `public/audio/sfx/dice_success.mp3` | `0.90s` | `15.1 KB` | `-21.50 LUFS` | `-10.40 dBTP` | PASS |
+| 11 | SFX | `dice_fail` | `public/audio/sfx/dice_fail.mp3` | `0.52s` | `9.0 KB` | `-21.40 LUFS` | `-10.40 dBTP` | PASS |
+| 12 | SFX | `dice_crit_fail` | `public/audio/sfx/dice_crit_fail.mp3` | `1.15s` | `19.2 KB` | `-19.90 LUFS` | `-7.40 dBTP` | PASS |
+| 13 | SFX | `dice_shatter` | `public/audio/sfx/dice_shatter.mp3` | `1.45s` | `23.7 KB` | `-19.40 LUFS` | `-6.40 dBTP` | PASS |
+| 14 | SFX | `page_turn` | `public/audio/sfx/page_turn.mp3` | `0.26s` | `4.9 KB` | `(<0.4s BS.1770)` | `-12.00 dBTP` | PASS |
+| 15 | SFX | `vital_danger` | `public/audio/sfx/vital_danger.mp3` | `0.95s` | `16.0 KB` | `-19.50 LUFS` | `-5.00 dBTP` | PASS |
+| 16 | SFX | `bow_twang` | `public/audio/sfx/bow_twang.mp3` | `1.65s` | `27.0 KB` | `-19.90 LUFS` | `-7.70 dBTP` | PASS |
+| 17 | SFX | `homecomer_breeze` | `public/audio/sfx/homecomer_breeze.mp3` | `3.50s` | `55.6 KB` | `-23.50 LUFS` | `-13.70 dBTP` | PASS |
+
+---
+
+## 6. Self-Hosted Subsets & Open-Source Font Licenses
+
+All UI and narrative typography is self-hosted in `public/fonts/` via [`scripts/subset-fonts.py`](../scripts/subset-fonts.py) (`fontTools.subset` + `brotli`) with relative `@font-face` paths in [`public/fonts/fonts.css`](../public/fonts/fonts.css) (`font-display: swap`), guaranteeing zero external CDN requests on itch.io and in fully offline environments.
+
+- **Scanned Character Corpus**: `2,848` unique code points across `index.html` and `src/**/*.{ts,tsx,json,ink}` (`2,625` unique CJK Hanzi + `223` ASCII, Latin, numeric, and Chinese/editorial punctuation characters).
+- **Total `public/fonts/` footprint**: **`887.0 KB`** (`0.87 MB` / `908,264 bytes`, including `fonts.css`) / **`1.50 MB` budget** — **PASS** (all WOFF2 files verified with valid `wOF2` header magic and `2,625 / 2,625` = `100%` CJK Hanzi coverage).
+
+| Font Family | Output File | Format / Weight | Glyphs | CJK Covered | Size | Upstream Copyright & License |
+| --- | --- | :-: | :-: | :-: | :-: | --- |
+| **Noto Serif SC** | `public/fonts/NotoSerifSC-Subset.woff2` | WOFF2 / Static 400 | `2,868` | `2,625 / 2,625` | `487.4 KB` | Copyright © Google LLC & Adobe (Source Han Serif) — **SIL Open Font License 1.1 (OFL-1.1)** |
+| **Noto Sans SC** | `public/fonts/NotoSansSC-Subset.woff2` | WOFF2 / Static 400 | `2,867` | `2,625 / 2,625` | `377.0 KB` | Copyright © Google LLC & Adobe (Source Han Sans) — **SIL Open Font License 1.1 (OFL-1.1)** |
+| **Cinzel** | `public/fonts/Cinzel-Subset.woff2` | WOFF2 / Variable 500–700 | `197` | Latin/Display | `21.7 KB` | Copyright © Natanael Gama (Ndiscover) — **SIL Open Font License 1.1 (OFL-1.1)** |
+| **Stylesheet** | `public/fonts/fonts.css` | CSS (`@font-face`) | — | — | `0.8 KB` | Project self-hosted declaration (`./*.woff2`, `font-display: swap`) |
+
+> **SIL Open Font License 1.1 Notice**: The subsetted fonts retain their original open-source names and may be freely redistributed bundled with the game under the terms of the [SIL Open Font License, Version 1.1](https://openfontlicense.org/open-font-license-official-text/). Source font binaries are cached outside the repository (`/tmp/odyssey-font-src`) during build/subsetting and are not committed to Git.
+
+---
+
+## 7. Tooling & Pipeline Attribution
+
+- **AI Generation**: Antigravity `image-generator` for the 10 standalone M1 impasto masters, 10 standalone M2 impasto masters, and 9 standalone M3 impasto masters (29 standalone masters + 18 homologous extractions/composites = 47 verified visual assets).
+- **Deterministic Visual Post-Processing, Alpha Matting & Normalization**: Python 3 (`Pillow`, `NumPy`, `opencv-python-headless`) via isolated `uv` environments.
+- **Original Audio DSP Synthesis, Mastering & Loudness Metering**: Python 3 (`NumPy`, `SciPy`) + `FFmpeg` (`libmp3lame`, ITU-R BS.1770 `ebur128=peak=true`) via [`scripts/generate-audio.py`](../scripts/generate-audio.py) and [`scripts/verify-audio-loudness.py`](../scripts/verify-audio-loudness.py).
+- **Self-Hosted Font Subsetting**: Python 3 (`fontTools`, `brotli`) via [`scripts/subset-fonts.py`](../scripts/subset-fonts.py).
+- **Automated Asset QA, Contact Sheets & itch.io Packaging**: Bundled `create-game-assets` scripts (`asset_report.py`, `build_preview_sheet.py`) and itch.io `butler` v15.32.0 offline validation via [`scripts/package-itch.ts`](../scripts/package-itch.ts) and [`.itch.toml`](../.itch.toml).
+- **Third-Party Commercial Packs / External Stock**: None used across visuals or audio; fonts are strictly open-source SIL OFL 1.1.

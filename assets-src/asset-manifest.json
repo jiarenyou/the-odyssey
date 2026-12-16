@@ -1559,5 +1559,270 @@
         "approved_by": "Track A Art Worker (2026-12-15)"
       }
     }
-  ]
+  ],
+  "audio_verification": {
+    "verified_at": "2026-12-16",
+    "generator_script": "scripts/generate-audio.py",
+    "verifier_script": "scripts/verify-audio-loudness.py",
+    "total_bytes": 2015301,
+    "budget_bytes": 8388608,
+    "session_120s_mix": {
+      "duration_sec": 119.97,
+      "integrated_lufs": -24.9,
+      "true_peak_dbtp": -4.6,
+      "target_lufs": "-24.0 +/- 2.0",
+      "max_true_peak_dbtp": -1.0,
+      "passed": true
+    }
+  },
+  "audio_assets": [
+    {
+      "id": "amb_horse_creak",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_horse_creak.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.5,
+      "true_peak_dbtp": -10.1,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "amb_cave_fire",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_cave_fire.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.5,
+      "true_peak_dbtp": -11.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "amb_storm_sea",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_storm_sea.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.4,
+      "true_peak_dbtp": -9.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "amb_circe_hearth",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_circe_hearth.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.4,
+      "true_peak_dbtp": -12.9,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "amb_underworld_wind",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_underworld_wind.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.4,
+      "true_peak_dbtp": -14.3,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "amb_siren_sea",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_siren_sea.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.5,
+      "true_peak_dbtp": -13.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "amb_ithaca_dawn",
+      "category": "ambience",
+      "path": "public/audio/ambience/amb_ithaca_dawn.mp3",
+      "duration_sec": 16.0,
+      "bytes": 257088,
+      "integrated_lufs": -24.4,
+      "true_peak_dbtp": -12.9,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "dice_clatter",
+      "category": "sfx",
+      "path": "public/audio/sfx/dice_clatter.mp3",
+      "duration_sec": 0.78,
+      "bytes": 13418,
+      "integrated_lufs": -21.6,
+      "true_peak_dbtp": -2.7,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "dice_crit_success",
+      "category": "sfx",
+      "path": "public/audio/sfx/dice_crit_success.mp3",
+      "duration_sec": 1.65,
+      "bytes": 27629,
+      "integrated_lufs": -20.5,
+      "true_peak_dbtp": -9.9,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "dice_success",
+      "category": "sfx",
+      "path": "public/audio/sfx/dice_success.mp3",
+      "duration_sec": 0.9,
+      "bytes": 15508,
+      "integrated_lufs": -21.5,
+      "true_peak_dbtp": -10.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "dice_fail",
+      "category": "sfx",
+      "path": "public/audio/sfx/dice_fail.mp3",
+      "duration_sec": 0.52,
+      "bytes": 9239,
+      "integrated_lufs": -21.4,
+      "true_peak_dbtp": -10.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "dice_crit_fail",
+      "category": "sfx",
+      "path": "public/audio/sfx/dice_crit_fail.mp3",
+      "duration_sec": 1.15,
+      "bytes": 19688,
+      "integrated_lufs": -19.9,
+      "true_peak_dbtp": -7.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "dice_shatter",
+      "category": "sfx",
+      "path": "public/audio/sfx/dice_shatter.mp3",
+      "duration_sec": 1.45,
+      "bytes": 24285,
+      "integrated_lufs": -19.4,
+      "true_peak_dbtp": -6.4,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "page_turn",
+      "category": "sfx",
+      "path": "public/audio/sfx/page_turn.mp3",
+      "duration_sec": 0.26,
+      "bytes": 5059,
+      "integrated_lufs": null,
+      "true_peak_dbtp": -12.0,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "vital_danger",
+      "category": "sfx",
+      "path": "public/audio/sfx/vital_danger.mp3",
+      "duration_sec": 0.95,
+      "bytes": 16344,
+      "integrated_lufs": -19.5,
+      "true_peak_dbtp": -5.0,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "bow_twang",
+      "category": "sfx",
+      "path": "public/audio/sfx/bow_twang.mp3",
+      "duration_sec": 1.65,
+      "bytes": 27629,
+      "integrated_lufs": -19.9,
+      "true_peak_dbtp": -7.7,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    },
+    {
+      "id": "homecomer_breeze",
+      "category": "sfx",
+      "path": "public/audio/sfx/homecomer_breeze.mp3",
+      "duration_sec": 3.5,
+      "bytes": 56886,
+      "integrated_lufs": -23.5,
+      "true_peak_dbtp": -13.7,
+      "source": "Original procedural DSP synthesis (scripts/generate-audio.py, zero third-party samples)",
+      "license": "Project Proprietary",
+      "passed": true
+    }
+  ],
+  "font_assets": {
+    "verified_at": "2026-12-16",
+    "subset_script": "scripts/subset-fonts.py",
+    "stylesheet": "public/fonts/fonts.css",
+    "unique_chars_scanned": 2848,
+    "cjk_hanzi_covered": 2625,
+    "total_bytes": 908264,
+    "budget_bytes": 1572864,
+    "files": [
+      {
+        "family": "Noto Serif SC",
+        "path": "public/fonts/NotoSerifSC-Subset.woff2",
+        "format": "woff2",
+        "weight": "400",
+        "bytes": 499124,
+        "glyphs": 2868,
+        "covered_cjk": 2625,
+        "license": "SIL Open Font License 1.1 (OFL-1.1)",
+        "copyright": "Google LLC & Adobe (Source Han Serif)"
+      },
+      {
+        "family": "Noto Sans SC",
+        "path": "public/fonts/NotoSansSC-Subset.woff2",
+        "format": "woff2",
+        "weight": "400",
+        "bytes": 386092,
+        "glyphs": 2867,
+        "covered_cjk": 2625,
+        "license": "SIL Open Font License 1.1 (OFL-1.1)",
+        "copyright": "Google LLC & Adobe (Source Han Sans)"
+      },
+      {
+        "family": "Cinzel",
+        "path": "public/fonts/Cinzel-Subset.woff2",
+        "format": "woff2",
+        "weight": "500 700",
+        "bytes": 22184,
+        "glyphs": 197,
+        "covered_cjk": 0,
+        "license": "SIL Open Font License 1.1 (OFL-1.1)",
+        "copyright": "Natanael Gama (Ndiscover)"
+      }
+    ]
+  }
 }
