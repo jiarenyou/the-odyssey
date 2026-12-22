@@ -1,0 +1,112 @@
+{
+  "id": "scene_03_circe_courtyard",
+  "chapter": 2,
+  "chapterLabel": "第二章 · 艾艾亚岛",
+  "title": "喀耳刻庭院与猪圈",
+  "subtitle": "温暖如春的大理石回廊飘着烤松木与蜂蜜酒香，石阶下几头肥猪的脚踝却闪着青铜冷光。",
+  "image": "images/scenes/scene_03_circe_courtyard.webp",
+  "ambience": "amb_circe_hearth",
+  "particlePreset": "dust_motes",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch2_courtyard_entry",
+  "hotspots": [
+    {
+      "id": "hs_courtyard_circe",
+      "kind": "talk",
+      "label": "石阶上捧金杯的喀耳刻",
+      "subtitle": "赤足踩在暖白大理石上，微笑着递来盛满蜜酒的金爵",
+      "polygon": "1085,180 1195,185 1255,345 1265,725 1175,865 1075,865 1045,525 1035,415 920,375 920,295 1045,305",
+      "labelAnchor": {
+        "x": 1030,
+        "y": 195
+      },
+      "focusCamera": {
+        "x": 0.59,
+        "y": 0.48,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch2_courtyard_hs_circe",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_circe_cup_see_through",
+        "chk_circe_oath_blade"
+      ]
+    },
+    {
+      "id": "hs_courtyard_pigs",
+      "kind": "inspect",
+      "label": "戴青铜脚环的肥猪",
+      "subtitle": "挤在回廊石槽边焦躁拱地，湿漉漉的眼里竟带着惊惶的人神",
+      "polygon": "220,515 350,485 620,495 765,575 745,715 585,765 320,745 190,635",
+      "labelAnchor": {
+        "x": 495,
+        "y": 445
+      },
+      "focusCamera": {
+        "x": 0.27,
+        "y": 0.6,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch2_courtyard_hs_pigs",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_courtyard_moly",
+      "kind": "inspect",
+      "label": "石缝里的黑根白花草",
+      "subtitle": "墙脚湿苔间孤零零立着一株乌黑根须、牛奶白花的奇草",
+      "polygon": "265,830 335,765 445,765 495,840 475,925 365,945 255,915",
+      "labelAnchor": {
+        "x": 465,
+        "y": 740
+      },
+      "focusCamera": {
+        "x": 0.22,
+        "y": 0.82,
+        "zoom": 1.34
+      },
+      "inkKnot": "ch2_courtyard_hs_moly",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_courtyard_crew",
+      "kind": "talk",
+      "label": "警惕按剑的菲隆与卡斯托",
+      "subtitle": "背靠廊柱绷紧肩背，死死盯着院中反常的寂静与肥猪",
+      "polygon": "1590,305 1735,315 1845,435 1875,775 1865,1030 1530,1045 1410,945 1420,565 1455,405 1565,410",
+      "labelAnchor": {
+        "x": 1445,
+        "y": 355
+      },
+      "focusCamera": {
+        "x": 0.82,
+        "y": 0.62,
+        "zoom": 1.28
+      },
+      "inkKnot": "ch2_courtyard_hs_crew",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_courtyard_arch",
+      "kind": "travel",
+      "label": "后方暖光宴厅拱门",
+      "subtitle": "透出蜜糖琥珀般的壁炉柔光与隐约竖琴声",
+      "polygon": "1245,45 1445,40 1455,475 1265,485 1240,260",
+      "labelAnchor": {
+        "x": 1405,
+        "y": 90
+      },
+      "focusCamera": {
+        "x": 0.69,
+        "y": 0.28,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch2_courtyard_hs_arch",
+      "conditionVar": null
+    }
+  ]
+}

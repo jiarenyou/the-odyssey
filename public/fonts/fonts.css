@@ -1,0 +1,28 @@
+/* ============================================================================
+ * 《奥德赛：无名之舟》v4.0 — 自托管 WOFF2 字体子集声明（M4 Track A · T4.2）
+ * 全部字体均采用 SIL Open Font License 1.1 开源字体子集化，零外部网络请求。
+ * ============================================================================ */
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./NotoSerifSC-Subset.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./NotoSansSC-Subset.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cinzel';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('./Cinzel-Subset.woff2') format('woff2');
+}

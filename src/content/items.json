@@ -1,0 +1,169 @@
+[
+  {
+    "id": "item_olive_ring",
+    "name": "磨损的橄榄木婚戒",
+    "englishName": "Worn Olive-Wood Ring",
+    "slot": "worn",
+    "icon": "images/items/item_olive_ring.png",
+    "description": "老舵手菲隆替你妥善收了十年的伊塔卡橄榄木指环，内圈被汗水、海盐与岁月磨得温润发亮。",
+    "flavorText": "它不值半枚银币，戴在长满剑茧的无名指上还有点松。可只要指腹蹭到那道木纹，你就还能想起屋檐下的晚风。",
+    "skillModifiers": {
+      "empathy": 1
+    },
+    "grantsTag": "keepsake_ithaca"
+  },
+  {
+    "id": "item_flat_shield",
+    "name": "踩扁的青铜盾",
+    "englishName": "Crushed Bronze Shield",
+    "slot": "hand",
+    "icon": "images/items/item_flat_shield.png",
+    "description": "卡斯托从特洛伊背回来的圆盾，如今被独眼巨人一脚碾成了薄锡片般的波浪状，盾缘还沾着干涸的暗红血泥。",
+    "flavorText": "拎着它既挡不住巨石，也挡不住神怒，但它沉甸甸的铁锈味总在提醒你：你曾经攻陷过世上最坚固的城墙。",
+    "skillModifiers": {
+      "authority": 1,
+      "logic": -1
+    },
+    "grantsTag": "troy_pride"
+  },
+  {
+    "id": "item_wineskin",
+    "name": "伊斯马罗斯烈酒囊",
+    "englishName": "Ismaros Wineskin",
+    "slot": "keepsake",
+    "icon": "images/items/item_wineskin.png",
+    "description": "阿波罗祭司马拉昂赠出的陈年红酒皮囊。未经二十份清水稀释便烈如熔铜，拔开木塞三步之外就能闻见甘甜与焦灼。",
+    "flavorText": "既能灌倒一头吃人的独眼巨兽，也能把一个想家的船长灌得暂时忘记海上有多少暗礁。",
+    "skillModifiers": {
+      "electrochem": 1,
+      "rhetoric": 1
+    },
+    "grantsTag": "maron_wine"
+  },
+  {
+    "id": "item_blistered_oar",
+    "name": "血泡旧船桨",
+    "englishName": "Blistered Ash Oar",
+    "slot": "hand",
+    "icon": "images/items/item_blistered_oar.png",
+    "description": "菲隆递来的白蜡木旧桨，握柄处缠着浸透海盐与血痂的粗麻布，木身沉重，却比青铜剑更懂怎么把活人划出绝境。",
+    "flavorText": "没有吟游诗人会为一把磨烂虎口的船桨写赞歌。但此刻，它是这艘船上唯一还在推着大家回家的东西。",
+    "skillModifiers": {
+      "endurance": 1,
+      "empathy": 1
+    },
+    "grantsTag": "philon_vow"
+  },
+  {
+    "id": "item_moly_herb",
+    "name": "黑根白花草",
+    "englishName": "Moly Herb",
+    "slot": "keepsake",
+    "icon": "images/items/item_moly_herb.png",
+    "description": "从艾艾亚岛大理石墙缝里硬扯出的奇异草茎。根须乌黑如烧焦的铁丝，顶端却开着一朵牛奶般冰冷洁白的小花，掐断时渗出呛人的苦汁。",
+    "flavorText": "凡人单靠蛮力拔不净它的黑根。把它贴身收着，每当蜂蜜酒和软榻让你眼皮发沉时，那股钻鼻的清苦就会狠狠掐你一把。",
+    "skillModifiers": {
+      "inland": 1,
+      "logic": 1
+    },
+    "grantsTag": "moly_antidote"
+  },
+  {
+    "id": "item_golden_cup",
+    "name": "喀耳刻的蜜酒金杯",
+    "englishName": "Circe's Honeyed Chalice",
+    "slot": "hand",
+    "icon": "images/items/item_golden_cup.png",
+    "description": "艾艾亚女巫亲手斟满过的宽口金爵。杯壁錾着舒展的葡萄藤与盘卧狮群，哪怕倒空了，凑近唇边仍能嗅到普拉姆诺斯烈酒、白奶酪与金黄蜂蜜的余甜。",
+    "flavorText": "端着它的时候，全世界的风浪都矮了半截。可你的骨头也跟着一点点变软，软得快握不住粗糙的船桨。",
+    "skillModifiers": {
+      "electrochem": 2,
+      "endurance": -1
+    },
+    "grantsTag": "circe_chalice"
+  },
+  {
+    "id": "item_half_sweater",
+    "name": "织了一半的旧毛衣",
+    "englishName": "Half-Knitted Wool Tunic",
+    "slot": "cloak",
+    "icon": "images/items/item_half_sweater.png",
+    "description": "你在冥河冷雾岸边记住的那件暗红粗羊毛衣的残影与念想。领口拆了三次重织，只怕粗毛线扎疼儿子的后颈，右袖却永远停在了半截。",
+    "flavorText": "披上它压根挡不住王侯间的刀剑，也撑不起破城者的威风。但它让你的肩背终于记起，这副皮囊曾经也是一个母亲的孩子。",
+    "skillModifiers": {
+      "empathy": 2,
+      "authority": -1
+    },
+    "grantsTag": "mother_warmth"
+  },
+  {
+    "id": "item_golden_staff",
+    "name": "先知的黄金路引木杖",
+    "englishName": "Tiresias's Golden Staff",
+    "slot": "hand",
+    "icon": "images/items/item_golden_staff.png",
+    "description": "忒拜盲眼先知特瑞西阿斯在冥河尽头留下的手杖。枯老的橄榄木心外包着暗哑黄金，杖头冰凉，握在掌心时隐约有潮水拍击礁石的低频震颤。",
+    "flavorText": "它不会替你劈开塞壬的黑海，也不会替你省掉海峡的血债。它只是冷冷地戳在甲板上提醒你：前方每一步都是明码标价。",
+    "skillModifiers": {
+      "inland": 1,
+      "logic": 1
+    },
+    "grantsTag": "tiresias_oracle"
+  },
+  {
+    "id": "item_mast_rope",
+    "name": "浸蜡桅杆粗麻绳",
+    "englishName": "Wax-Soaked Mast Rope",
+    "slot": "worn",
+    "icon": "images/items/item_mast_rope.png",
+    "description": "在塞壬黑镜海前亲手绕上腕骨与胸膛的粗麻缆绳，绳股间浸透了温软蜂蜡与勒出的暗红血痕。",
+    "flavorText": "把它系紧在手腕上，不是为了证明你有多勇猛，而是因为你终于肯承认：面对某些声音，你信不过下一刻的自己。",
+    "skillModifiers": {
+      "endurance": 2,
+      "electrochem": -1
+    },
+    "grantsTag": "mast_oath"
+  },
+  {
+    "id": "item_philon_chart",
+    "name": "老舵手染血海图",
+    "englishName": "Philon's Bloodied Sea Chart",
+    "slot": "keepsake",
+    "icon": "images/items/item_philon_chart.png",
+    "description": "老舵手菲隆留在甲板上的旧羊皮海图，边角沾着咸涩海水与一道发暗的血掌印，伊塔卡的港口礁石被他用木炭描了三遍。",
+    "flavorText": "海图上标着十年的暗礁与季风，唯独没标哪一块悬崖会吞掉活人。可他直到最后一息，指尖依然按着归港的航线。",
+    "skillModifiers": {
+      "empathy": 2,
+      "logic": 1
+    },
+    "grantsTag": "philon_chart"
+  },
+  {
+    "id": "item_horn_bow",
+    "name": "伊塔卡古角弓",
+    "englishName": "Great Horn Bow of Ithaca",
+    "slot": "hand",
+    "icon": "images/items/item_horn_bow.png",
+    "description": "沉睡在内室木架上整整二十年的野山羊角复合长弓。弓臂乌黑油亮，未经火烤抹油便硬如铁梁，寻常壮汉连半寸都掰不动。",
+    "flavorText": "它不认特洛伊的战功，也不认酒桌上的大话。只有沾满海盐、老茧与悔意的那双旧手，才能听见弓弦如燕鸣般清亮地合上。",
+    "skillModifiers": {
+      "authority": 2,
+      "endurance": 1
+    },
+    "grantsTag": "ithaca_bow"
+  },
+  {
+    "id": "item_olive_key",
+    "name": "橄榄木内室铜钥",
+    "englishName": "Olive-Wood Chamber Key",
+    "slot": "keepsake",
+    "icon": "images/items/item_olive_key.png",
+    "description": "一柄打磨得温润发亮的青铜长钥，钥柄嵌着一小截伊塔卡老橄榄木，常年贴身放在织机旁的亚麻布囊里。",
+    "flavorText": "它能推开挂着织锦帷幔的内室暗门，却拧不开二十年隔阂出来的沉默。真正能让那扇门向你敞开的，是屋里那棵谁也搬不动的树。",
+    "skillModifiers": {
+      "inland": 1,
+      "empathy": 1
+    },
+    "grantsTag": "olive_chamber"
+  }
+]

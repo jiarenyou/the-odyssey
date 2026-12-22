@@ -1,0 +1,114 @@
+{
+  "id": "scene_08_strait_scylla",
+  "chapter": 4,
+  "chapterLabel": "第四章 · 铁律与边界",
+  "title": "斯库拉与卡律布狄斯海峡",
+  "subtitle": "黑岩劈出一线狭长海峡：左舷是吞海黑水巨涡，右舷湿黑峭壁浓雾中垂下六道巨影。",
+  "image": "images/scenes/scene_08_strait_scylla.webp",
+  "ambience": "amb_storm_sea",
+  "particlePreset": "sea_spray",
+  "defaultCamera": {
+    "x": 0.5,
+    "y": 0.5,
+    "zoom": 1.0
+  },
+  "entryKnot": "ch4_strait_entry",
+  "hotspots": [
+    {
+      "id": "hs_strait_whirlpool",
+      "kind": "inspect",
+      "label": "吞海黑水大漩涡 · 卡律布狄斯",
+      "subtitle": "左舷海面塌陷成一口深不见底的黑水漏斗，白沫轰鸣着撕扯每一寸船底龙骨",
+      "polygon": "170,380 790,390 770,635 165,675",
+      "labelAnchor": {
+        "x": 575,
+        "y": 385
+      },
+      "focusCamera": {
+        "x": 0.28,
+        "y": 0.5,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch4_strait_hs_whirlpool",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_strait_cliffs",
+      "kind": "inspect",
+      "label": "浓雾峭壁上的六道巨影 · 斯库拉",
+      "subtitle": "右舷湿黑断崖的高处浓雾剧烈翻涌，六道修长黑影正贴着岩缝缓缓探出颈项",
+      "polygon": "1130,75 1610,60 1635,390 1140,365",
+      "labelAnchor": {
+        "x": 1345,
+        "y": 175
+      },
+      "focusCamera": {
+        "x": 0.72,
+        "y": 0.26,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch4_strait_hs_cliffs",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_strait_philon",
+      "kind": "talk",
+      "label": "死压舵柄的老舵手 · 菲隆",
+      "subtitle": "老舵手双臂青筋暴起，死死抵住嘎吱作响的橡木舵柄，目光片刻不离你的手势",
+      "polygon": "385,635 745,645 765,1055 375,1055",
+      "labelAnchor": {
+        "x": 550,
+        "y": 650
+      },
+      "focusCamera": {
+        "x": 0.3,
+        "y": 0.78,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch4_strait_hs_philon",
+      "conditionVar": null
+    },
+    {
+      "id": "hs_strait_castor",
+      "kind": "talk",
+      "label": "右舷按剑护人的卡斯托",
+      "subtitle": "独臂老兵横盾护在右舷水手身前，指节发白地扣着青铜剑柄盯紧峭壁雾层",
+      "polygon": "1305,525 1615,540 1790,745 1785,1035 1295,1025",
+      "labelAnchor": {
+        "x": 1385,
+        "y": 495
+      },
+      "focusCamera": {
+        "x": 0.76,
+        "y": 0.74,
+        "zoom": 1.3
+      },
+      "inkKnot": "ch4_strait_hs_castor",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_strait_steady_castor"
+      ]
+    },
+    {
+      "id": "hs_strait_helm",
+      "kind": "travel",
+      "label": "船首罗盘海图指挥台",
+      "subtitle": "被海浪打湿的羊皮海图与黄铜指星盘压在船首木台上，全船人的生死悬于你的一念指令",
+      "polygon": "920,640 1230,645 1235,1055 910,1055",
+      "labelAnchor": {
+        "x": 1065,
+        "y": 575
+      },
+      "focusCamera": {
+        "x": 0.56,
+        "y": 0.76,
+        "zoom": 1.32
+      },
+      "inkKnot": "ch4_strait_hs_helm",
+      "conditionVar": null,
+      "associatedCheckIds": [
+        "chk_strait_impossible_chart"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "th_outis",
+    "name": "无名之身 Outis",
+    "englishName": "Nobody (Outis)",
+    "problemText": "你把伊塔卡之王、拉厄耳忒斯之子、特洛伊破城者全塞进了那句轻飘飘的“无名”里。骗局奏效了，巨兽在洞里嚎叫着无人害他——可你摸了摸自己的喉咙：要是哪天连你自己都忘了怎么念真名，这个空壳还能带谁回家？",
+    "solutionText": "名字不过是贴在陶罐上的标签。陶罐装的是酒还是毒药，要等倒出来才知道。你终于学会把荣耀当成一件随时能脱下来的外衣：在巨兽和风暴面前缩成一团影子，反而比亮出王冠活得更久。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "rhetoric": 2,
+      "logic": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：诡辩 +2，洞察 +1；解锁冷静设局的新视角。",
+    "chapter": 1
+  },
+  {
+    "id": "th_city_breaker_curse",
+    "name": "破城者的诅咒",
+    "englishName": "Curse of the City-Breaker",
+    "problemText": "那一嗓子吼出去的时候，全船老兵的欢呼像特洛伊陷落那夜一样滚烫，烫得你差点忘了天上有双海神之眼正在黑云里睁开。你赢回了一口气，也把一整个爱琴海的怒涛拴在了船尾。",
+    "solutionText": "算了吧，别假装自己是个温顺的渔夫了。你就是那个烧毁特洛伊的人，骨头里全是烟灰与不肯低头的铜锈。既然海神已经记下了你的姓氏，那就别指望风平浪静——把下巴抬起来，让下一道浪自己撞碎在船头上。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "empathy": -1
+    },
+    "internalizedModifiers": {
+      "authority": 2,
+      "halflife": 1
+    },
+    "effectSummary": "研究期：共情 -1｜定型后：权威 +2，血勇 +1；强化王者威压与战意。",
+    "chapter": 1
+  },
+  {
+    "id": "th_swallowed_salt",
+    "name": "咽下的盐",
+    "englishName": "Swallowed Salt",
+    "problemText": "悬崖上的辱骂像滚烫的铁钉往你耳朵里钻。你张了三次嘴，最后却把真名连同一口咸涩的海水一起咽回胃里。胃像被礁石划开似的疼，可你看了一眼菲隆渗血的双手——没人再因为你的面子死在今晚了。",
+    "solutionText": "英雄把屈辱喊成史诗，活人把屈辱嚼成盐粒咽进肚里。盐很苦，会蛰痛伤口，却也能防腐。今晚你失去了一段让吟游诗人传唱的狠话，换回了一条还能继续划向伊塔卡的木船。这笔账，你算得过来。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "endurance": 2,
+      "empathy": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：忍耐 +2，共情 +1；体格与定神上限获得扎实支撑。",
+    "chapter": 1
+  },
+  {
+    "id": "th_unruly_tongue",
+    "name": "失控的舌头",
+    "englishName": "The Unruly Tongue",
+    "problemText": "你明明知道闭嘴就能活命。你的脑子、你的手、甚至你的膝盖都已经决定低头划桨了——偏偏你的喉咙背叛了你，像一头被关了十年的野狼挣断缰绳，替你冲着悬崖嚎出了那个要命的真名。",
+    "solutionText": "原来你身体里住着的不止一个船长。每当你以为理智已经锁死了甲板，血肉深处那头从特洛伊火海里逃出来的野兽就会一把抢过舵轮。看清它、听见它在齿缝间磨牙，至少下次它要咬断绳索前，你能提前攥紧拳头。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "rhetoric": -1
+    },
+    "internalizedModifiers": {
+      "halflife": 1,
+      "inland": 2
+    },
+    "effectSummary": "研究期：诡辩 -1｜定型后：血勇 +1，内陆海 +2；直面内心失控的暗潮。",
+    "chapter": 1
+  },
+  {
+    "id": "th_warm_nest",
+    "name": "温柔乡的余温",
+    "englishName": "Afterglow of the Warm Nest",
+    "problemText": "你在艾艾亚岛的软榻上多睡了几个不知今夕的黄昏。壁炉暖得像永不熄灭的夏夜，蜂蜜酒顺着喉咙滑下去，连特洛伊的烟灰和伊塔卡的冷礁都跟着一起化开了。直到船锚长满藤壶、少年摔死在泥瓦檐下，你才发觉最致命的刀从来不是铁打的，而是温水。",
+    "solutionText": "别急着痛骂那段懒散的日子——你之所以差点沉进去，是因为这具破损的肉身真的累到骨缝里了。承认自己贪恋过一口热汤和一夜安眠，并不丢人；记牢那份甜得发腻的代价，往后再听见海上的软语歌声，你才分得清什么是归宿，什么是陷阱。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "electrochem": 1,
+      "empathy": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：食髓 +1，共情 +1；诚实直面肉身倦意与温水代价。",
+    "chapter": 2
+  },
+  {
+    "id": "th_half_sweater",
+    "name": "半截旧毛衣",
+    "englishName": "Half-Knitted Wool",
+    "problemText": "在冥河冷雾里，你终于没有再去死命抓她的衣袖。你站在原地，听她絮叨完那件领口拆了三次的暗红毛衣，听她说老父亲如今只肯睡在葡萄园的落叶堆里。等她退进灰雾时，你胸口像被人掏空了一块，却奇异地没有碎掉。",
+    "solutionText": "活人总以为抓得越紧越算爱，其实有些告别只能摊开空手去接。母亲没有等到你凯旋，但她留下的不是责骂，而是领口一圈怕扎着你的细软线头。把那半截没织完的暖意揣进胸口——剩下的路，你得带着它走回伊塔卡。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "halflife": -1
+    },
+    "internalizedModifiers": {
+      "empathy": 2,
+      "endurance": 1
+    },
+    "effectSummary": "研究期：血勇 -1｜定型后：共情 +2，忍耐 +1；以温柔松手承接无法挽回的别离。",
+    "chapter": 3
+  },
+  {
+    "id": "th_ungraspable_ash",
+    "name": "抓不住的灰",
+    "englishName": "Ungraspable Ash",
+    "problemText": "你扑空了三次，还是不信邪地伸出了第四次手。指尖穿过她单薄的肩头，母亲整个人像被冥风吹散的灶灰一样在你掌心炸裂成片。你的指甲缝里只剩下一点潮冷的灰白，连半缕羊毛的温度都没留住。",
+    "solutionText": "死人国不认你的眼泪，也不认伊塔卡之王的敕令。那一把抓空的冷灰彻底敲碎了你最后的侥幸：错过的十年就是十年，熄掉的灶火再也拨不燃。既然亡者留不住，就把眼睛擦干，盯紧海面上还喘着气的活人吧。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "empathy": -1
+    },
+    "internalizedModifiers": {
+      "inland": 2,
+      "logic": 1
+    },
+    "effectSummary": "研究期：共情 -1｜定型后：内陆海 +2，洞察 +1；在失去的冷灰中淬炼清醒视线。",
+    "chapter": 3
+  },
+  {
+    "id": "th_wax_oath",
+    "name": "蜂蜡与麻绳的誓言",
+    "englishName": "Oath of Wax and Hemp",
+    "problemText": "你把温热的蜂蜡揉进弟兄们的耳朵，再让他们用沾满海盐的粗麻绳把你死死捆在主桅上。勒进皮肉的麻绳火辣辣地疼，可比绳结更刺痛的，是你头一回向整条船承认：哪怕是特洛伊破城者，独自听见心底最深处的呼唤时，也会像傻瓜一样跳海。",
+    "solutionText": "真正的强悍从来不是假装自己刀枪不入，而是在风暴还没抬头之前，先替未来的弱点打好死结。你用麻绳锁住了双手，反而替自己保住了继续往前划的自由。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "halflife": -1
+    },
+    "internalizedModifiers": {
+      "endurance": 2,
+      "logic": 1
+    },
+    "effectSummary": "研究期：血勇 -1｜定型后：忍耐 +2，洞察 +1；以清醒边界约束失控冲动。",
+    "chapter": 4
+  },
+  {
+    "id": "th_mortal_boundary",
+    "name": "凡人的边界",
+    "englishName": "The Mortal Boundary",
+    "problemText": "在斯库拉与卡律布狄斯夹出的黑岩一线天里，你这辈子最引以为傲的脑子第一次彻底哑火。哪怕把十年的海图、风向、潮汐全算到极致，两颗骰子依然在半空裂成了一捧冷灰。没有零伤亡的奇迹，也没有全员生还的巧局。",
+    "solutionText": "此处无解，因为你不是神。神明站在云端掷下棋子，输赢都不用沾血；凡人只能站在漏水的甲板上，背着救不回来的名字继续往前走。承认自己救不了所有人，不是认输，而是终于学会像一个凡人那样承担重量。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "authority": -1
+    },
+    "internalizedModifiers": {
+      "empathy": 2,
+      "inland": 1
+    },
+    "effectSummary": "研究期：权威 -1｜定型后：共情 +2，内陆海 +1；直面凡人局限并背负真实代价。",
+    "chapter": 4
+  },
+  {
+    "id": "th_old_dog_tail",
+    "name": "粪堆旁摇动的尾巴",
+    "englishName": "Tail Wagging on the Dung Heap",
+    "problemText": "整座王宫的石阶上坐满饮酒哄笑的贵客，没人多看你这身破麻布一眼。唯有干草与粪堆旁那头生满蜱虫、连站都站不起来的瞎眼老狗，在闻见你身上二十年前留下的气味时，拼尽最后一口气把双耳垂了下来，极轻极慢地摇了摇尾巴。",
+    "solutionText": "二十年的风霜能改掉你的嗓音、压弯你的肩背、把伊塔卡之王磨成满脸皱纹的无名乞丐，却骗不过一只守着旧门坎等了半辈子的老猎犬。世上最沉的归乡凭证，既不是王冠，也不是史诗，而是那一下落进干草堆里的轻响。",
+    "stepsRequired": 4,
+    "researchModifiers": {
+      "rhetoric": -1
+    },
+    "internalizedModifiers": {
+      "empathy": 2,
+      "endurance": 1
+    },
+    "effectSummary": "研究期：诡辩 -1｜定型后：共情 +2，忍耐 +1；守住无声忠诚带来的滚烫温度。",
+    "chapter": 5
+  }
+]
